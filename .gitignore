@@ -3,3 +3,4 @@ results/
 __pycache__/
 *.pyc
 .DS_Store
+demos/local_data/
