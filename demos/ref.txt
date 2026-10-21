@@ -1,0 +1,64 @@
+TFPS
+@inproceedings{sunlearning,
+  title={Learning Pattern-Specific Experts for Time Series Forecasting Under Patch-level Distribution Shift},
+  author={Sun, Yanru and Xie, Zongxia and Eldele, Emadeldeen and Chen, Dongyue and Hu, Qinghua and Wu, Min},
+  booktitle={The Thirty-ninth Annual Conference on Neural Information Processing Systems}
+}
+
+LSINet
+@inproceedings{zhang2025lightweight,
+  title={A lightweight sparse interaction network for time series forecasting},
+  author={Zhang, Xu and Wang, Qitong and Wang, Peng and Wang, Wei},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume={39},
+  number={12},
+  pages={13304--13312},
+  year={2025}
+}
+
+
+TimeXer
+@inproceedings{wangtimexer,
+  title={TimeXer: Empowering Transformers for Time Series Forecasting with Exogenous Variables},
+  author={Wang, Yuxuan and Wu, Haixu and Dong, Jiaxiang and Qin, Guo and Zhang, Haoran and Liu, Yong and Qiu, Yunzhong and Wang, Jianmin and Long, Mingsheng},
+  booktitle={The Thirty-eighth Annual Conference on Neural Information Processing Systems}
+}
+
+SEMixer
+@inproceedings{zhang2026semixer,
+  title={SEMixer: Semantics Enhanced MLP-Mixer for Multiscale Mixing and Long-term Time Series Forecasting},
+  author={Zhang, Xu and Wang, Qitong and Wang, Peng and Wang, Wei},
+  booktitle={Proceedings of the ACM Web Conference 2026},
+  pages={5636--5647},
+  year={2026}
+}
+
+
+CATS
+
+@inproceedings{kim2024self,
+  title={Are Self-Attentions Effective for Time Series Forecasting?},
+  author={Kim, D and Park, J and Lee, J and Kim, H},
+  booktitle={38th Conference on Neural Information Processing Systems (NeurIPS 2024)},
+  year={2024}
+}
+
+
+PDF
+@inproceedings{dai2024periodicity,
+  title={Periodicity decoupling framework for long-term series forecasting},
+  author={Dai, Tao and Wu, Beiliang and Liu, Peiyuan and Li, Naiqi and Bao, Jigang and Jiang, Yong and Xia, Shu-Tao},
+  booktitle={The twelfth international conference on learning representations},
+  year={2024}
+}
+
+MLF
+@inproceedings{zhang2025multi,
+  title={Multi-period learning for financial time series forecasting},
+  author={Zhang, Xu and Huang, Zhengang and Wu, Yunzhi and Lu, Xun and Qi, Erpeng and Chen, Yunkai and Xue, Zhongya and Wang, Qitong and Wang, Peng and Wang, Wei},
+  booktitle={Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining V. 1},
+  pages={2848--2859},
+  year={2025}
+}
+
+

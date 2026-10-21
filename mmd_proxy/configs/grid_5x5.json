@@ -1,0 +1,305 @@
+{
+  "_comment": "5 corpora x 5 validation blocks uniformly downsampled from grid_31x31.json at source indices [0, 7, 15, 22, 30]. The test block remains reserved for one final evaluation per run.",
+  "_rejected": {
+    "m4-daily": "transposed (series per row) \u2014 not a wide time series",
+    "m4-hourly": "transposed (series per row) \u2014 not a wide time series",
+    "m4-monthly": "transposed (series per row) \u2014 not a wide time series",
+    "m4-quarterly": "transposed (series per row) \u2014 not a wide time series",
+    "m4-weekly": "transposed (series per row) \u2014 not a wide time series",
+    "m4-yearly": "transposed (series per row) \u2014 not a wide time series",
+    "monash_bitcoin": "2,136 windows in 0:8 < budget 4,536",
+    "monash_us_births": "4,312 windows in 0:8 < budget 4,536",
+    "national_illness": "966 steps < 1,920 needed for 10 blocks"
+  },
+  "name": "fair-grid-5x5",
+  "sweep": {
+    "train": [
+      [
+        "ETTh1",
+        "HUFL",
+        "0:8"
+      ],
+      [
+        "SWaT",
+        "P205",
+        "0:8"
+      ],
+      [
+        "monash_london_smart_meters",
+        "T1200",
+        "0:8"
+      ],
+      [
+        "monash_sunspot",
+        "T1",
+        "0:8"
+      ],
+      [
+        "weather",
+        "Tlog (degC)",
+        "0:8"
+      ]
+    ],
+    "val": [
+      [
+        "ETTh1",
+        "HUFL",
+        "8:9"
+      ],
+      [
+        "SWaT",
+        "P205",
+        "8:9"
+      ],
+      [
+        "monash_london_smart_meters",
+        "T1200",
+        "8:9"
+      ],
+      [
+        "monash_sunspot",
+        "T1",
+        "8:9"
+      ],
+      [
+        "weather",
+        "Tlog (degC)",
+        "8:9"
+      ]
+    ]
+  },
+  "val_candidates": [
+    [
+      "monash_oikolab_weather",
+      "T2",
+      "8:9"
+    ],
+    [
+      "PSM-data",
+      "feature_12",
+      "8:9"
+    ],
+    [
+      "SWaT",
+      "FIT501",
+      "8:9"
+    ],
+    [
+      "ETTh1",
+      "HULL",
+      "8:9"
+    ],
+    [
+      "monash_london_smart_meters",
+      "T1200",
+      "8:9"
+    ],
+    [
+      "monash_london_smart_meters",
+      "T354",
+      "8:9"
+    ],
+    [
+      "monash_traffic_hourly",
+      "T2",
+      "8:9"
+    ],
+    [
+      "monash_solar_10_minutes",
+      "T11",
+      "8:9"
+    ],
+    [
+      "monash_australian_electricity",
+      "T2",
+      "8:9"
+    ],
+    [
+      "monash_solar_10_minutes",
+      "T2",
+      "8:9"
+    ],
+    [
+      "traffic",
+      "574",
+      "8:9"
+    ],
+    [
+      "monash_australian_electricity",
+      "T1",
+      "8:9"
+    ],
+    [
+      "monash_traffic_hourly",
+      "T8",
+      "8:9"
+    ],
+    [
+      "monash_pedestrian_counts",
+      "T5",
+      "8:9"
+    ],
+    [
+      "SWaT",
+      "FIT101",
+      "8:9"
+    ],
+    [
+      "SWaT",
+      "AIT203",
+      "8:9"
+    ],
+    [
+      "exchange_rate",
+      "5",
+      "8:9"
+    ],
+    [
+      "electricity",
+      "214",
+      "8:9"
+    ],
+    [
+      "electricity",
+      "294",
+      "8:9"
+    ],
+    [
+      "exchange_rate",
+      "1",
+      "8:9"
+    ],
+    [
+      "weather",
+      "rain (mm)",
+      "8:9"
+    ],
+    [
+      "exchange_rate",
+      "2",
+      "8:9"
+    ],
+    [
+      "monash_wind_farms",
+      "T11",
+      "8:9"
+    ],
+    [
+      "PSM-data",
+      "feature_3",
+      "8:9"
+    ],
+    [
+      "SWaT",
+      " MV303",
+      "8:9"
+    ],
+    [
+      "monash_wind_farms",
+      "T12",
+      "8:9"
+    ],
+    [
+      "SWaT",
+      "AIT401",
+      "8:9"
+    ],
+    [
+      "SWaT",
+      "LIT301",
+      "8:9"
+    ],
+    [
+      "monash_kdd_cup_2018",
+      "T217",
+      "8:9"
+    ],
+    [
+      "SWaT",
+      "LIT401",
+      "8:9"
+    ],
+    [
+      "PSM-data",
+      "timestamp_(min)",
+      "8:9"
+    ]
+  ],
+  "study": {
+    "test": [
+      "ETTh1",
+      "OT",
+      "9:10"
+    ]
+  },
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "budget": 4536,
+    "budget_mode": "even",
+    "budget_seed": 0,
+    "overlap": "truncate",
+    "scale": "self"
+  },
+  "model": {
+    "name": "cats",
+    "d_model": 256,
+    "d_ff": 256,
+    "n_heads": 16,
+    "d_layers": 3,
+    "patch_len": 24,
+    "stride": 24,
+    "dropout": 0.2
+  },
+  "training": {
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "gpu": 0,
+    "keep_checkpoints": "last"
+  },
+  "selection": {
+    "ratio": 0.5,
+    "arms": [
+      "full",
+      "random",
+      "greats",
+      "mmd_batch",
+      "mmd_val"
+    ],
+    "options": {
+      "greats": {
+        "guiding_size": 32,
+        "start_step": 100,
+        "guide_mode": "random"
+      },
+      "mmd_batch": {
+        "against": "val",
+        "start_step": 100
+      }
+    },
+    "record": true
+  },
+  "distance": {
+    "repr": "revin",
+    "on": "xy",
+    "metric": "mmd2",
+    "extra_metrics": false,
+    "pool": 2000,
+    "n_samples": 500,
+    "repeats": 8,
+    "c2st": false
+  },
+  "report": {
+    "metric": "mse",
+    "summary": "selected"
+  }
+}

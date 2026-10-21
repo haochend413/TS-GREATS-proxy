@@ -1,0 +1,77 @@
+{
+  "_comment": "Which corpus is closest to the ETTh1:OT target, and which has a removable gap? One val, one test, 18 candidate corpora — 12 from Monash (tools/fetch_monash.py) and 6 from the LTSF collection as reference. Run the two offline stages over the whole thing; no GPU, no model, a few minutes:  run.py sweep --config configs/monash_gap.json --stages gap subset",
+
+  "_reading": "Two numbers per corpus. `headroom` = corpus->test / val->test: above 1 there is a gap for selection to close, and at 0.1 the corpus is already ten times closer to test than the val block is, so nothing guided by that val can help. `oracle recall` = how much of the test-oracle subset the val-aimed subset found, against a chance level of 0.5. A corpus wants both: a real gap, and a val that points at the right half of it. Those are the cells worth spending GPU on.",
+
+  "_budget": "4536 matches configs/grid_study.json so the two are directly comparable. monash_bitcoin (2,136 windows) and monash_us_births (4,312) cannot supply it and are left out rather than quietly compared at a smaller size; add them back with a lower data.budget if you want them.",
+
+  "_in_domain": "ETTh1:OT:0:8 is the in-domain reference — the same series the target is cut from, minus the val and test blocks. It is the number every foreign corpus has to beat, and its gap is drift alone.",
+
+  "name": "monash-gap",
+
+  "sweep": {
+    "train": [
+      ["ETTh1", "OT", "0:8"],
+      ["ETTh2", "OT", "0:8"],
+      ["electricity", 5, "0:8"],
+      ["traffic", 0, "0:8"],
+      ["weather", 3, "0:8"],
+      ["exchange_rate", 0, "0:8"],
+
+      ["monash_australian_electricity", 1, "0:8"],
+      ["monash_pedestrian_counts", 3, "0:8"],
+      ["monash_traffic_hourly", 5, "0:8"],
+      ["monash_solar_10_minutes", 2, "0:8"],
+      ["monash_oikolab_weather", 0, "0:8"],
+      ["monash_saugeen_river", 0, "0:8"],
+      ["monash_sunspot", 0, "0:8"],
+      ["monash_wind_farms", 0, "0:8"],
+      ["monash_kdd_cup_2018", 0, "0:8"],
+      ["monash_london_smart_meters", 0, "0:8"],
+      ["monash_solar_4_seconds", 0, "0:8"],
+      ["monash_wind_4_seconds", 0, "0:8"]
+    ],
+
+    "val": [
+      ["ETTh1", "OT", "8:9"]
+    ]
+  },
+
+  "study": {
+    "test": ["ETTh1", "OT", "9:10"]
+  },
+
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "budget": 4536,
+    "budget_mode": "even",
+    "budget_seed": 0,
+    "overlap": "truncate",
+    "scale": "self"
+  },
+
+  "model": {"name": "cats", "d_model": 256, "d_ff": 256, "n_heads": 16,
+            "d_layers": 3, "patch_len": 24, "stride": 24, "dropout": 0.2},
+
+  "training": {"epochs": 15, "batch_size": 32, "lr": 1e-4,
+               "seeds": [0, 1, 2], "gpu": 0},
+
+  "selection": {
+    "ratio": 0.5,
+    "arms": ["full", "random", "greats", "mmd_batch", "mmd_val"],
+    "options": {
+      "greats": {"guiding_size": 32, "start_step": 100, "guide_mode": "random"},
+      "mmd_batch": {"against": "val", "start_step": 100}
+    },
+    "record": true
+  },
+
+  "distance": {"repr": "revin", "on": "xy", "pool": 2000, "n_samples": 500,
+               "repeats": 8, "c2st": false},
+
+  "report": {"metric": "mse", "summary": "selected"}
+}

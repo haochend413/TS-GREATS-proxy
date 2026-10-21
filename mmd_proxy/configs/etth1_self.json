@@ -1,0 +1,41 @@
+{
+  "_comment": "In-domain: train on the first eight blocks of ETTh1:OT, validate on block 8, test on block 9. The easy setting — the corpus and the target are the same series, so the only gap between them is drift. Start here to check the pipeline; the interesting studies are the cross-domain ones.",
+
+  "name": "etth1-self",
+
+  "study": {
+    "train": ["ETTh1", "OT", "0:8"],
+    "val":   ["ETTh1", "OT", "8:9"],
+    "test":  ["ETTh1", "OT", "9:10"]
+  },
+
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "budget": null,
+    "overlap": "truncate",
+    "scale": "self"
+  },
+
+  "model": {"name": "cats", "d_model": 256, "d_ff": 256, "n_heads": 16,
+            "d_layers": 3, "patch_len": 24, "stride": 24, "dropout": 0.2},
+
+  "training": {"epochs": 15, "batch_size": 32, "lr": 1e-4, "seeds": [0], "gpu": 0},
+
+  "selection": {
+    "ratio": 0.5,
+    "arms": ["full", "random", "greats", "mmd_val"],
+    "options": {
+      "greats": {"guiding_size": 32, "start_step": 100, "guide_mode": "random"}
+    },
+    "record": true
+  },
+
+  "distance": {"repr": "revin", "on": "xy", "pool": 2000, "n_samples": 500,
+               "repeats": 8, "c2st": false},
+
+  "report": {"metric": "mse", "summary": "selected"}
+}

@@ -1,0 +1,77 @@
+{
+  "_comment": "Ported from demos/CATS/grid_study.json. The 10 training corpora and 10 validation blocks it declares are swept as a cross product against the one fixed test block: 100 cells, each an ordinary single-triple experiment in its own directory. `run.py sweep_status --config configs/grid_study.json` lists them.",
+
+  "_budget": "4536 is the faithful port of SOURCE.sh's `--budget min`: the largest window count every corpus can supply, set by exchange_rate:4 (4,536 windows over blocks 0:8 at seq96/pred96). Every corpus is subsampled to it, evenly spread over the whole series, so a cell's result cannot be 'this corpus simply had more data'. Raise it and the comparison across corpora stops being controlled.",
+
+  "_cost": "100 cells x 6 arms x 3 seeds = 1800 training runs. The `gap` and `subset` stages build no model and are not in that budget — sweep those over the whole grid first (no GPU, ~1h), read _sweep/figures/sweep_offline.png, then train the cells that turned out to have something to measure.",
+
+  "_note_swat": "SWaT:50 is the Normal/Attack label column — binary, so a large fraction of its windows are genuinely identical. MMD on it is close to degenerate and its cells should be read with that in mind; it is kept because the original grid had it.",
+
+  "name": "grid-study",
+
+  "sweep": {
+    "train": [
+      ["SWaT", 50, "0:8"],
+      ["ETTh1", 0, "0:8"],
+      ["ETTm2", 3, "0:8"],
+      ["SWaT", 0, "0:8"],
+      ["PSM-data", 0, "0:8"],
+      ["electricity", 5, "0:8"],
+      ["electricity", 160, "0:8"],
+      ["exchange_rate", 4, "0:8"],
+      ["ETTm2", 4, "0:8"],
+      ["ETTm1", 2, "0:8"]
+    ],
+
+    "val": [
+      ["ETTm1", "MULL", "8:9"],
+      ["SWaT", 3, "8:9"],
+      ["exchange_rate", 5, "8:9"],
+      ["weather", 5, "8:9"],
+      ["traffic", 5, "8:9"],
+      ["electricity", 5, "8:9"],
+      ["weather", 9, "8:9"],
+      ["traffic", 7, "8:9"],
+      ["ETTm2", 5, "8:9"],
+      ["SWaT", 8, "8:9"]
+    ]
+  },
+
+  "study": {
+    "test": ["ETTh1", 2, "9:10"]
+  },
+
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "budget": 4536,
+    "budget_mode": "even",
+    "budget_seed": 0,
+    "overlap": "truncate",
+    "scale": "self"
+  },
+
+  "model": {"name": "cats", "d_model": 256, "d_ff": 256, "n_heads": 16,
+            "d_layers": 3, "patch_len": 24, "stride": 24, "dropout": 0.2},
+
+  "training": {"epochs": 15, "batch_size": 32, "lr": 1e-4,
+               "seeds": [0, 1, 2], "gpu": 0},
+
+  "selection": {
+    "ratio": 0.5,
+    "arms": ["full", "random", "greats", "mmd_batch", "mmd_val"],
+    "options": {
+      "greats": {"guiding_size": 32, "start_step": 100, "guide_mode": "random"},
+      "mmd_batch": {"against": "val", "start_step": 100}
+    },
+    "record": true
+  },
+
+  "distance": {"repr": "revin", "on": "xy", "pool": 2000, "n_samples": 500,
+               "repeats": 8, "c2st": false},
+
+  "report": {"metric": "mse", "summary": "selected"}
+}

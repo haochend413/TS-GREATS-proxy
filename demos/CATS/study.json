@@ -1,0 +1,20 @@
+{
+  "_comment": "The default study for SOURCE.sh. Every entry is [dataset, channel, \"start:end\"] — a range of blocks, start inclusive and end exclusive, over the n_blocks equal chronological blocks each series is cut into (10 by default, so \"9:10\" is the last block and \"0:8\" the first eight). The range is optional on a training source and defaults to the whole series.",
+
+  "_sweep": "`train` and `val` are both sets and the sweep is their cross product: one run per (source, val), all scored on the one `test` block. `val` may be a single selector as below, a list of them, or a {name: selector} object. Note that a training source drawn from a val/test dataset loses the union of every val block and the test block, so adding vals over a series shrinks any training source drawn from it.",
+
+  "val":  ["ETTh1", "OT", "8:9"],
+  "test": ["ETTh1", "OT", "9:10"],
+
+  "train": [
+    ["ETTh1", "OT", "0:8"],
+    ["ETTh1", 1,    "0:8"],
+    ["ETTh2", "OT"],
+    ["ETTh2", 3],
+    ["ETTm1", "OT"],
+    ["electricity", 5],
+    ["traffic", 0],
+    ["weather", 3],
+    ["exchange_rate", 0]
+  ]
+}

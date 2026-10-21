@@ -1,0 +1,82 @@
+{
+  "n_cells": 1,
+  "plot_metrics": [
+    "mmd2"
+  ],
+  "failed": [],
+  "cells": [
+    {
+      "cell": 0,
+      "name": "ETTh1:OT:0:8 | val ETTh1:OT:8:9",
+      "out_dir": "results_check/dlinear",
+      "shared_dir": "results_check",
+      "corpus_to_test": -0.0010527759673067405,
+      "corpus_to_val": 0.0015265716497118165,
+      "val_to_test": 5.8232496501137154e-05,
+      "headroom": -18.07883966105046,
+      "dist": {
+        "corpus_to_test": {
+          "mmd2": {
+            "mean": -0.0010527759673067405,
+            "std": 0.0005043292736327118
+          }
+        },
+        "corpus_to_val": {
+          "mmd2": {
+            "mean": 0.0015265716497118165,
+            "std": 0.0009871885023740024
+          }
+        },
+        "val_to_test": {
+          "mmd2": {
+            "mean": 5.8232496501137154e-05,
+            "std": 0.0003630884546394478
+          }
+        }
+      },
+      "corpus": "ETTh1:OT:0:8",
+      "test_label": {
+        "data": "ETTh1",
+        "channel": "OT",
+        "column": "OT",
+        "start": 9,
+        "end": 10,
+        "label": "P9",
+        "blocks": [
+          9
+        ],
+        "n_blocks": 10,
+        "n": 17420,
+        "span": [
+          15678,
+          17420
+        ],
+        "n_windows": 1647
+      },
+      "val_label": {
+        "data": "ETTh1",
+        "channel": "OT",
+        "column": "OT",
+        "start": 8,
+        "end": 9,
+        "label": "P8",
+        "blocks": [
+          8
+        ],
+        "n_blocks": 10,
+        "n": 17420,
+        "span": [
+          13936,
+          15678
+        ],
+        "n_windows": 1647
+      }
+    }
+  ],
+  "correlations": {
+    "mmd_val_gain_vs_greats_gain": null,
+    "oracle_recall_vs_greats_gain": null,
+    "headroom_vs_greats_gain": null,
+    "headroom_vs_mmd_val_gain": null
+  }
+}

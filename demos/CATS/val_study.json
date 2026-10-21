@@ -1,0 +1,23 @@
+{
+  "_comment": "One training corpus, every block of the target series as a candidate validation set. Answers: which validation block should be picking my epochs? Selector shape everywhere is [dataset, channel, \"start:end\"] — a block range over the n_blocks (10) equal chronological blocks of that series, start inclusive, end exclusive.",
+
+  "_note": "`train` must NOT be drawn from the val/test series here: a source from that dataset loses the union of every val block and the test block, which for this study is the whole series. Train elsewhere, or narrow `val`.",
+
+  "train": [
+    ["electricity", "5"] 
+  ],
+
+  "val": [
+    ["ETTh1", "OT", "0:1"],
+    ["ETTh1", "OT", "1:2"],
+    ["ETTh1", "OT", "2:3"],
+    ["ETTh1", "OT", "3:4"],
+    ["ETTh1", "OT", "4:5"],
+    ["ETTh1", "OT", "5:6"],
+    ["ETTh1", "OT", "6:7"],
+    ["ETTh1", "OT", "7:8"],
+    ["ETTh1", "OT", "8:9"]
+  ],
+
+  "test": ["ETTh1", "OT", "9:10"]
+}

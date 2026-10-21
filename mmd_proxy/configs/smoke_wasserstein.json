@@ -1,0 +1,69 @@
+{
+  "_comment": "Compare MMD and balanced-target Wasserstein-2 selection. Run with a separate --out_dir.",
+  "name": "smoke",
+  "study": {
+    "train": [
+      "ETTh2",
+      "OT",
+      "0:8"
+    ],
+    "val": [
+      "ETTh1",
+      "OT",
+      "8:9"
+    ],
+    "test": [
+      "ETTh1",
+      "OT",
+      "9:10"
+    ]
+  },
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 48,
+    "label_len": 24,
+    "pred_len": 24,
+    "budget": 600
+  },
+  "model": {
+    "name": "dlinear"
+  },
+  "training": {
+    "epochs": 3,
+    "batch_size": 32,
+    "lr": 0.001,
+    "seeds": [
+      0
+    ]
+  },
+  "selection": {
+    "ratio": 0.5,
+    "arms": [
+      "random",
+      "greats",
+      "mmd_val",
+      "wasserstein_val",
+      "wasserstein_batch"
+    ],
+    "options": {
+      "greats": {
+        "guiding_size": 16,
+        "start_step": 2
+      }
+    },
+    "record": true
+  },
+  "distance": {
+    "repr": "revin",
+    "on": "xy",
+    "pool": 400,
+    "n_samples": 200,
+    "repeats": 4,
+    "c2st": false
+  },
+  "report": {
+    "metric": "mse",
+    "summary": "selected"
+  }
+}

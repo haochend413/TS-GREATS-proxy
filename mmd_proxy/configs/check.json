@@ -1,0 +1,46 @@
+{
+  "_comment": "A ~2-minute end-to-end check of the SOURCE experiment: three corpora chosen to span the gap range (in-domain, middle, far), one val, one test, the three arms that matter, a tiny model and two epochs. Proves the wiring and the selection; measures nothing. Run before committing GPU to wide_gap or grid_study.",
+
+  "_arms": "random = SOURCE's `baseline` (a random half of every batch). mmd_val = SOURCE's `mmd_opt_val` (train on the MMD-minimum subset chosen against val). greats = SOURCE's `greats` (online ghost-gradient selection guided by val). All three keep the same fraction, so they differ only in which windows.",
+
+  "name": "check",
+
+  "sweep": {
+    "train": [
+      ["ETTh1", "OT", "0:8"],
+      ["monash_traffic_hourly", "T11", "0:8"],
+      ["SWaT", "LIT401", "0:8"]
+    ],
+    "val": [["ETTh1", "OT", "8:9"]]
+  },
+
+  "study": { "test": ["ETTh1", "OT", "9:10"] },
+
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 48,
+    "label_len": 24,
+    "pred_len": 48,
+    "budget": 1200,
+    "budget_mode": "even",
+    "overlap": "truncate",
+    "scale": "self"
+  },
+
+  "model": { "name": "dlinear" },
+
+  "training": { "epochs": 2, "batch_size": 32, "lr": 1e-3, "seeds": [0], "gpu": 0 },
+
+  "selection": {
+    "ratio": 0.5,
+    "arms": ["random", "greats", "mmd_val"],
+    "options": { "greats": { "guiding_size": 16, "start_step": 2, "guide_mode": "random" } },
+    "record": true
+  },
+
+  "distance": { "repr": "revin", "on": "xy", "metric": "mmd2",
+                "extra_metrics": false, "pool": 600, "n_samples": 300, "repeats": 4 },
+
+  "report": { "metric": "mse", "summary": "selected" }
+}
