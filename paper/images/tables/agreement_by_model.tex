@@ -1,0 +1,16 @@
+\pgfplotstabletypeset[
+  paper table,
+  fixed, fixed zerofill, precision=3,
+  columns/model/.style={string type,column type=l,column name=Model},
+  columns/mmd/.style={column name=MMD-Val},
+  columns/wasserstein/.style={column name=Wasserstein-Val},
+]{
+model,mmd,wasserstein
+CATS,0.532,0.418
+DLinear,0.317,0.472
+LSINet,0.515,0.456
+SEMixer,0.578,0.681
+TimeXer,0.614,0.591
+MLF,0.427,0.561
+PDF,0.409,0.519
+}

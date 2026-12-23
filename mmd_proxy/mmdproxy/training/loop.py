@@ -120,6 +120,15 @@ def train_arm(arm, selector, bundle, ctx, cfg, seed, out_dir, device,
     os.makedirs(ckpt_dir, exist_ok=True)
     keep_ckpt = t_cfg.get('keep_checkpoints', 'all')
 
+    interval = t_cfg.get('overlap_every_steps', 0) if arm == 'greats' else 0
+    if type(interval) is not int or interval < 0:
+        raise ValueError('training.overlap_every_steps must be a nonnegative integer')
+    probe = None
+    if interval:
+        from ..selection.overlap import OverlapProbe
+        probe = OverlapProbe(model, selector, ctx, ckpt_dir, batch_size)
+    final_step = len(train_loader) * t_cfg['epochs']
+
     # Positions are recorded against the *corpus*, not against this arm's
     # narrowed view of it, so every arm's record is indexed the same way and two
     # arms' choices are directly comparable as sets.
@@ -160,6 +169,9 @@ def train_arm(arm, selector, bundle, ctx, cfg, seed, out_dir, device,
             scheduler.step()
             epoch_losses.append(loss.item())
             step += 1
+
+            if probe is not None and (step % interval == 0 or step == final_step):
+                probe.observe(model, step)
 
             if rec is not None:
                 p = positions if to_corpus is None else to_corpus[positions]
@@ -250,6 +262,9 @@ def train_arm(arm, selector, bundle, ctx, cfg, seed, out_dir, device,
         'epochs': rows,
         'summary': summarize(rows, cfg.report['metric'], policy),
     }
+    if probe is not None:
+        probe.save(len(train_loader))
+        out['overlap_record'] = os.path.join(ckpt_dir, 'overlap.npz')
     if pool_positions is not None:
         np.savez_compressed(os.path.join(ckpt_dir, 'pool_selection.npz'),
                             positions=np.asarray(pool_positions, dtype=np.int32),

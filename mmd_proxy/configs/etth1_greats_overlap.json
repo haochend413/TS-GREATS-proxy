@@ -1,0 +1,80 @@
+{
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "budget": 4536,
+    "val_budget": 504,
+    "test_budget": 504,
+    "budget_mode": "even",
+    "budget_seed": 0,
+    "overlap": "truncate",
+    "scale": "self"
+  },
+  "training": {
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "gpu": 0,
+    "keep_checkpoints": "last",
+    "overlap_every_steps": 100
+  },
+  "selection": {
+    "ratio": 0.5,
+    "arms": [
+      "greats"
+    ],
+    "options": {
+      "greats": {
+        "guiding_size": 32,
+        "start_step": 100,
+        "guide_mode": "random"
+      }
+    },
+    "record": true
+  },
+  "distance": {
+    "repr": "revin",
+    "on": "xy",
+    "metric": "mmd2",
+    "extra_metrics": false,
+    "pool": 2000,
+    "n_samples": 500,
+    "repeats": 8,
+    "c2st": false,
+    "gamma": 0.002754022885868292
+  },
+  "report": {
+    "metric": "mse",
+    "summary": "selected"
+  },
+  "name": "etth1-ot-greats-overlap",
+  "study": {
+    "train": [
+      "ETTh1",
+      "OT",
+      "0:8"
+    ],
+    "val": [
+      "ETTh1",
+      "OT",
+      "8:9"
+    ],
+    "test": [
+      "ETTh1",
+      "OT",
+      "9:10"
+    ]
+  },
+  "model": {
+    "name": "dlinear"
+  },
+  "out_dir": "../../output/etth1_greats_overlap"
+}

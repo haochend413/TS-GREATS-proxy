@@ -76,6 +76,21 @@ def source_means(points, gap, benefit, source_key):
     return sorted(means)
 
 
+def average_ranks(values):
+    """Assign the average rank to tied observations."""
+    ordered = sorted(range(len(values)), key=values.__getitem__)
+    ranks = [0.0] * len(values)
+    start = 0
+    while start < len(values):
+        end = start + 1
+        while end < len(values) and values[ordered[end]] == values[ordered[start]]:
+            end += 1
+        for index in ordered[start:end]:
+            ranks[index] = (start + end + 1) / 2
+        start = end
+    return ranks
+
+
 def summarize(points, gap, benefit, source_key):
     x = [p[gap] for p in points]
     y = [p[benefit] for p in points]
@@ -86,6 +101,7 @@ def summarize(points, gap, benefit, source_key):
         'n_settings': len(points),
         'n_distinct_sources': len(mean_x),
         'pearson_r': pearson,
+        'spearman_rho': statistics.correlation(average_ranks(x), average_ranks(y)),
         'r_squared': pearson ** 2,
         'slope': fit.slope,
         'intercept': fit.intercept,

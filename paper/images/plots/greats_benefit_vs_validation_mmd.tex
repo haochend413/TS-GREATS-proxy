@@ -1,19 +1,21 @@
 \begin{tikzpicture}
 \begin{groupplot}[
   paper plot,
-  group style={group size=4 by 2,horizontal sep=1.15cm,vertical sep=.95cm,
+  group style={group size=2 by 4,horizontal sep=.85cm,vertical sep=.55cm,
     xticklabels at=edge bottom},
-  width=.172\textwidth,height=2.75cm,scale only axis,
-  xmin=-0.0107571,xmax=0.216563,xtick distance=0.05,ymajorgrids,
+  width=.33\columnwidth,height=1.35cm,scale only axis,
+  tick label style={font=\fontsize{5.5}{6.5}\selectfont},
+  title style={font=\fontsize{6}{7}\selectfont},
+  xmin=-0.0107571,xmax=0.216563,xtick distance=0.1,ymajorgrids,
   xticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2},
 ]
 % CATS
 \nextgroupplot[
-  title={\textbf{CATS}\enspace\mbox{\fontsize{5}{6}\selectfont $r=-0.66$\enspace$R^2=0.44$}},
+  title={\textbf{CATS}\enspace\mbox{\fontsize{6}{7}\selectfont $\rho=-0.58$}},
   ymin=-0.134865,ymax=0.0499317,ytick distance=0.05,
   yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2}]
 \addplot[gray,forget plot] coordinates {(-0.0107571,0) (0.216563,0)};
-\addplot[forget plot,only marks,mark=*,mark size=1.4pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotcats}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.95pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotcats}] coordinates {
   (0.000506519,-0.00111632) (0.000506519,0.00535678) (0.000506519,0.0100794) (0.000506519,0.0175099) (0.000506519,0.0190518) (0.000506519,0.0231191) (0.000506519,0.0313081)
   (0.0134765,-0.00649124) (0.0134765,0.00377317) (0.0134765,0.00983917) (0.0134765,0.0169135) (0.0134765,0.0170029) (0.0134765,0.023834) (0.0134765,0.0284287)
   (0.0624516,-0.00915236) (0.0624516,0.00254434) (0.0624516,0.00555384) (0.0624516,0.0149515) (0.0624516,0.0173238) (0.0624516,0.0220618) (0.0624516,0.0320481)
@@ -23,16 +25,16 @@
   (0.205299,-0.116982) (0.205299,-0.0497015) (0.205299,-0.0466437) (0.205299,-0.0445715) (0.205299,-0.0310963) (0.205299,0.00617007) (0.205299,0.00975161)
 };
 \addplot[forget plot,black,densely dashed,semithick] coordinates {(0.000506519,0.0205464) (0.205299,-0.0341426)};
-\addplot[forget plot,only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}] coordinates {
+\addplot[forget plot,only marks,mark=diamond*,mark size=1.65pt,mark options={draw=black,fill=white}] coordinates {
   (0.000506519,0.0150441) (0.0134765,0.0133286) (0.0624516,0.0121902) (0.0664301,-0.00182896) (0.076182,0.00972033) (0.10829,-0.00691037) (0.205299,-0.0390104)
 };
 % DLinear
 \nextgroupplot[
-  title={\textbf{DLinear}\enspace\mbox{\fontsize{5}{6}\selectfont $r=-0.53$\enspace$R^2=0.28$}},
+  title={\textbf{DLinear}\enspace\mbox{\fontsize{6}{7}\selectfont $\rho=-0.35$}},
   ymin=-0.0631734,ymax=0.0137629,ytick distance=0.02,
   yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2}]
 \addplot[gray,forget plot] coordinates {(-0.0107571,0) (0.216563,0)};
-\addplot[forget plot,only marks,mark=*,mark size=1.4pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotdlinear}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.95pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotdlinear}] coordinates {
   (0.000506519,-0.00157973) (0.000506519,-0.00117161) (0.000506519,0.000318174) (0.000506519,0.000680128) (0.000506519,0.000962964) (0.000506519,0.0013415) (0.000506519,0.00256141)
   (0.0134765,-0.00447532) (0.0134765,-0.00333339) (0.0134765,-0.0015933) (0.0134765,-0.000882633) (0.0134765,-0.000690154) (0.0134765,-0.000316833) (0.0134765,0.000294131)
   (0.0624516,-0.000512846) (0.0624516,-0.000456761) (0.0624516,-0.00025189) (0.0624516,-0.000231804) (0.0624516,-7.34339e-05) (0.0624516,0.000185511) (0.0624516,0.000899406)
@@ -42,16 +44,16 @@
   (0.205299,-0.055728) (0.205299,-0.0281548) (0.205299,-0.0179359) (0.205299,-0.0163233) (0.205299,-0.00205681) (0.205299,-0.00149304) (0.205299,0.001664)
 };
 \addplot[forget plot,black,densely dashed,semithick] coordinates {(0.000506519,0.00284065) (0.205299,-0.0135615)};
-\addplot[forget plot,only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}] coordinates {
+\addplot[forget plot,only marks,mark=diamond*,mark size=1.65pt,mark options={draw=black,fill=white}] coordinates {
   (0.000506519,0.000444691) (0.0134765,-0.00157107) (0.0624516,-6.31171e-05) (0.0664301,-0.00125218) (0.076182,-0.000534773) (0.10829,-0.00236776) (0.205299,-0.0171468)
 };
 % LSINet
 \nextgroupplot[
-  title={\textbf{LSINet}\enspace\mbox{\fontsize{5}{6}\selectfont $r=-0.70$\enspace$R^2=0.49$}},
+  title={\textbf{LSINet}\enspace\mbox{\fontsize{6}{7}\selectfont $\rho=-0.53$}},
   ymin=-0.059876,ymax=0.032478,ytick distance=0.025,
   yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=3}]
 \addplot[gray,forget plot] coordinates {(-0.0107571,0) (0.216563,0)};
-\addplot[forget plot,only marks,mark=*,mark size=1.4pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotlsinet}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.95pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotlsinet}] coordinates {
   (0.000506519,-0.00190786) (0.000506519,-0.0003317) (0.000506519,0.00209693) (0.000506519,0.00577977) (0.000506519,0.00782797) (0.000506519,0.0140247) (0.000506519,0.0212356)
   (0.0134765,-0.00484326) (0.0134765,-0.00243995) (0.0134765,-0.000602163) (0.0134765,0.00868043) (0.0134765,0.0113333) (0.0134765,0.01238) (0.0134765,0.0212713)
   (0.0624516,-0.00111052) (0.0624516,-0.000394644) (0.0624516,0.000894985) (0.0624516,0.0112957) (0.0624516,0.0144422) (0.0624516,0.0191195) (0.0624516,0.0235406)
@@ -61,16 +63,16 @@
   (0.205299,-0.0509385) (0.205299,-0.0494317) (0.205299,-0.0471004) (0.205299,-0.0364428) (0.205299,-0.0320087) (0.205299,-0.00267001) (0.205299,-0.00222154)
 };
 \addplot[forget plot,black,densely dashed,semithick] coordinates {(0.000506519,0.0133293) (0.205299,-0.0255558)};
-\addplot[forget plot,only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}] coordinates {
+\addplot[forget plot,only marks,mark=diamond*,mark size=1.65pt,mark options={draw=black,fill=white}] coordinates {
   (0.000506519,0.00696077) (0.0134765,0.00653994) (0.0624516,0.00968396) (0.0664301,-0.00346585) (0.076182,0.00901031) (0.10829,-0.00434036) (0.205299,-0.0315448)
 };
 % SEMixer
 \nextgroupplot[
-  title={\textbf{SEMixer}\enspace\mbox{\fontsize{5}{6}\selectfont $r=-0.67$\enspace$R^2=0.45$}},
+  title={\textbf{SEMixer}\enspace\mbox{\fontsize{6}{7}\selectfont $\rho=-0.50$}},
   ymin=-0.0783006,ymax=0.0421408,ytick distance=0.05,
   yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2}]
 \addplot[gray,forget plot] coordinates {(-0.0107571,0) (0.216563,0)};
-\addplot[forget plot,only marks,mark=*,mark size=1.4pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotsemixer}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.95pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotsemixer}] coordinates {
   (0.000506519,-0.00173534) (0.000506519,-0.000172672) (0.000506519,0.00239562) (0.000506519,0.00241308) (0.000506519,0.00532877) (0.000506519,0.0285136) (0.000506519,0.0287816)
   (0.0134765,-0.00750581) (0.0134765,-0.0027181) (0.0134765,-0.00120349) (0.0134765,0.00552048) (0.0134765,0.0119845) (0.0134765,0.0264366) (0.0134765,0.0280204)
   (0.0624516,-0.00185797) (0.0624516,-0.000347762) (0.0624516,0.000434472) (0.0624516,0.00984413) (0.0624516,0.0110276) (0.0624516,0.0292442) (0.0624516,0.0304852)
@@ -80,16 +82,16 @@
   (0.205299,-0.066645) (0.205299,-0.0592035) (0.205299,-0.0488763) (0.205299,-0.0488367) (0.205299,-0.0350517) (0.205299,-0.00039917) (0.205299,0.003769)
 };
 \addplot[forget plot,black,densely dashed,semithick] coordinates {(0.000506519,0.0159136) (0.205299,-0.031368)};
-\addplot[forget plot,only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}] coordinates {
+\addplot[forget plot,only marks,mark=diamond*,mark size=1.65pt,mark options={draw=black,fill=white}] coordinates {
   (0.000506519,0.00936067) (0.0134765,0.0086478) (0.0624516,0.0112614) (0.0664301,-0.00386525) (0.076182,0.00982502) (0.10829,-0.00952512) (0.205299,-0.0364634)
 };
 % TimeXer
 \nextgroupplot[
-  title={\textbf{TimeXer}\enspace\mbox{\fontsize{5}{6}\selectfont $r=-0.66$\enspace$R^2=0.44$}},
+  title={\textbf{TimeXer}\enspace\mbox{\fontsize{6}{7}\selectfont $\rho=-0.52$}},
   ymin=-0.0708489,ymax=0.0299068,ytick distance=0.05,
   yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2}]
 \addplot[gray,forget plot] coordinates {(-0.0107571,0) (0.216563,0)};
-\addplot[forget plot,only marks,mark=*,mark size=1.4pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plottimexer}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.95pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plottimexer}] coordinates {
   (0.000506519,-0.000393852) (0.000506519,-5.91653e-05) (0.000506519,0.000264788) (0.000506519,0.00469799) (0.000506519,0.00523868) (0.000506519,0.00762136) (0.000506519,0.0170322)
   (0.0134765,-0.00133322) (0.0134765,-0.000260865) (0.0134765,-2.45546e-06) (0.0134765,0.00119421) (0.0134765,0.00476437) (0.0134765,0.00572989) (0.0134765,0.0201563)
   (0.0624516,-0.00185206) (0.0624516,-0.000258351) (0.0624516,0.000205863) (0.0624516,0.00142348) (0.0624516,0.00496013) (0.0624516,0.00592707) (0.0624516,0.0197184)
@@ -99,16 +101,16 @@
   (0.205299,-0.0610984) (0.205299,-0.0600652) (0.205299,-0.0544048) (0.205299,-0.0316358) (0.205299,-0.0114422) (0.205299,0.000219814) (0.205299,0.000265096)
 };
 \addplot[forget plot,black,densely dashed,semithick] coordinates {(0.000506519,0.00973642) (0.205299,-0.0260071)};
-\addplot[forget plot,only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}] coordinates {
+\addplot[forget plot,only marks,mark=diamond*,mark size=1.65pt,mark options={draw=black,fill=white}] coordinates {
   (0.000506519,0.00491458) (0.0134765,0.00432117) (0.0624516,0.0043035) (0.0664301,-0.00523093) (0.076182,0.00326845) (0.10829,-0.00460071) (0.205299,-0.0311659)
 };
 % MLF
 \nextgroupplot[
-  title={\textbf{MLF}\enspace\mbox{\fontsize{5}{6}\selectfont $r=-0.49$\enspace$R^2=0.24$}},
+  title={\textbf{MLF}\enspace\mbox{\fontsize{6}{7}\selectfont $\rho=-0.54$}},
   ymin=-0.271508,ymax=0.051903,ytick distance=0.1,
-  yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=1},legend style={at={(1.12,-.45)},anchor=north,legend columns=3}]
+  yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=1}]
 \addplot[gray,forget plot] coordinates {(-0.0107571,0) (0.216563,0)};
-\addplot[forget plot,only marks,mark=*,mark size=1.4pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotmlf}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.95pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotmlf}] coordinates {
   (0.000506519,-0.00273266) (0.000506519,0.000553045) (0.000506519,0.00276435) (0.000506519,0.00762203) (0.000506519,0.00951052) (0.000506519,0.0119773) (0.000506519,0.0206052)
   (0.0134765,-0.00850341) (0.0134765,-0.001323) (0.0134765,0.00107748) (0.0134765,0.00207131) (0.0134765,0.0072983) (0.0134765,0.00962823) (0.0134765,0.0177048)
   (0.0624516,-0.00503227) (0.0624516,-0.00138825) (0.0624516,-0.00073866) (0.0624516,-8.63996e-05) (0.0624516,0.00816128) (0.0624516,0.00987125) (0.0624516,0.0178548)
@@ -118,22 +120,16 @@
   (0.205299,-0.24021) (0.205299,-0.0483963) (0.205299,-0.0423286) (0.205299,-0.0318733) (0.205299,-0.023912) (0.205299,0.001908) (0.205299,0.00226411)
 };
 \addplot[forget plot,black,densely dashed,semithick] coordinates {(0.000506519,0.0144841) (0.205299,-0.0485471)};
-\addplot[forget plot,only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}] coordinates {
+\addplot[forget plot,only marks,mark=diamond*,mark size=1.65pt,mark options={draw=black,fill=white}] coordinates {
   (0.000506519,0.00718568) (0.0134765,0.00399339) (0.0624516,0.00409169) (0.0664301,-0.00235254) (0.076182,-0.000438564) (0.10829,-0.0192847) (0.205299,-0.0546497)
 };
-\addlegendimage{only marks,mark=*,mark size=1.4pt,mark options={draw=white,line width=.15pt,fill=gray}}
-\addlegendentry{Individual training--guide setting}
-\addlegendimage{black,densely dashed,semithick}
-\addlegendentry{Linear fit}
-\addlegendimage{only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}}
-\addlegendentry{Guide mean}
 % PDF
 \nextgroupplot[
-  title={\textbf{PDF}\enspace\mbox{\fontsize{5}{6}\selectfont $r=-0.69$\enspace$R^2=0.48$}},
+  title={\textbf{PDF}\enspace\mbox{\fontsize{6}{7}\selectfont $\rho=-0.49$}},
   ymin=-0.0653378,ymax=0.0151526,ytick distance=0.025,
   yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=3}]
 \addplot[gray,forget plot] coordinates {(-0.0107571,0) (0.216563,0)};
-\addplot[forget plot,only marks,mark=*,mark size=1.4pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotpdf}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.95pt,opacity=.68,mark options={draw=white,line width=.15pt,fill=plotpdf}] coordinates {
   (0.000506519,-0.00255638) (0.000506519,-0.000210122) (0.000506519,0.000228326) (0.000506519,0.000472432) (0.000506519,0.00108305) (0.000506519,0.00522263) (0.000506519,0.00534485)
   (0.0134765,-0.00817687) (0.0134765,-0.00448245) (0.0134765,-0.00189844) (0.0134765,0.000580152) (0.0134765,0.0011273) (0.0134765,0.00128242) (0.0134765,0.00178793)
   (0.0624516,-0.00858503) (0.0624516,-0.002924) (0.0624516,-0.0017255) (0.0624516,-0.000935851) (0.0624516,8.05748e-05) (0.0624516,0.0067529) (0.0624516,0.00705945)
@@ -143,16 +139,16 @@
   (0.205299,-0.0575484) (0.205299,-0.0570634) (0.205299,-0.0564488) (0.205299,-0.0420429) (0.205299,-0.0336277) (0.205299,-0.000495462) (0.205299,0.00112589)
 };
 \addplot[forget plot,black,densely dashed,semithick] coordinates {(0.000506519,0.00571438) (0.205299,-0.0299145)};
-\addplot[forget plot,only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}] coordinates {
+\addplot[forget plot,only marks,mark=diamond*,mark size=1.65pt,mark options={draw=black,fill=white}] coordinates {
   (0.000506519,0.00136926) (0.0134765,-0.00139714) (0.0624516,-3.96357e-05) (0.0664301,-0.00519436) (0.076182,-0.00227004) (0.10829,-0.00935879) (0.205299,-0.0351573)
 };
 % All models
 \nextgroupplot[
-  title={\textbf{All models}\enspace\mbox{\fontsize{5}{6}\selectfont $r=-0.56$\enspace$R^2=0.32$}},
+  title={\textbf{All models}\enspace\mbox{\fontsize{6}{7}\selectfont $\rho=-0.49$}},
   ymin=-0.272881,ymax=0.0647191,ytick distance=0.1,
   yticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=1}]
 \addplot[gray,forget plot] coordinates {(-0.0107571,0) (0.216563,0)};
-\addplot[forget plot,only marks,mark=*,mark size=.9pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotcats}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.65pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotcats}] coordinates {
   (0.000506519,-0.00111632) (0.000506519,0.00535678) (0.000506519,0.0100794) (0.000506519,0.0175099) (0.000506519,0.0190518) (0.000506519,0.0231191) (0.000506519,0.0313081)
   (0.0134765,-0.00649124) (0.0134765,0.00377317) (0.0134765,0.00983917) (0.0134765,0.0169135) (0.0134765,0.0170029) (0.0134765,0.023834) (0.0134765,0.0284287)
   (0.0624516,-0.00915236) (0.0624516,0.00254434) (0.0624516,0.00555384) (0.0624516,0.0149515) (0.0624516,0.0173238) (0.0624516,0.0220618) (0.0624516,0.0320481)
@@ -161,7 +157,7 @@
   (0.10829,-0.0297307) (0.10829,-0.00915836) (0.10829,-0.00898687) (0.10829,-0.00852147) (0.10829,-0.00657854) (0.10829,0.00537638) (0.10829,0.00922699)
   (0.205299,-0.116982) (0.205299,-0.0497015) (0.205299,-0.0466437) (0.205299,-0.0445715) (0.205299,-0.0310963) (0.205299,0.00617007) (0.205299,0.00975161)
 };
-\addplot[forget plot,only marks,mark=*,mark size=.9pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotdlinear}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.65pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotdlinear}] coordinates {
   (0.000506519,-0.00157973) (0.000506519,-0.00117161) (0.000506519,0.000318174) (0.000506519,0.000680128) (0.000506519,0.000962964) (0.000506519,0.0013415) (0.000506519,0.00256141)
   (0.0134765,-0.00447532) (0.0134765,-0.00333339) (0.0134765,-0.0015933) (0.0134765,-0.000882633) (0.0134765,-0.000690154) (0.0134765,-0.000316833) (0.0134765,0.000294131)
   (0.0624516,-0.000512846) (0.0624516,-0.000456761) (0.0624516,-0.00025189) (0.0624516,-0.000231804) (0.0624516,-7.34339e-05) (0.0624516,0.000185511) (0.0624516,0.000899406)
@@ -170,7 +166,7 @@
   (0.10829,-0.0106068) (0.10829,-0.00633142) (0.10829,-0.00627186) (0.10829,-0.00215015) (0.10829,-0.000111258) (0.10829,0.00257973) (0.10829,0.00631742)
   (0.205299,-0.055728) (0.205299,-0.0281548) (0.205299,-0.0179359) (0.205299,-0.0163233) (0.205299,-0.00205681) (0.205299,-0.00149304) (0.205299,0.001664)
 };
-\addplot[forget plot,only marks,mark=*,mark size=.9pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotlsinet}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.65pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotlsinet}] coordinates {
   (0.000506519,-0.00190786) (0.000506519,-0.0003317) (0.000506519,0.00209693) (0.000506519,0.00577977) (0.000506519,0.00782797) (0.000506519,0.0140247) (0.000506519,0.0212356)
   (0.0134765,-0.00484326) (0.0134765,-0.00243995) (0.0134765,-0.000602163) (0.0134765,0.00868043) (0.0134765,0.0113333) (0.0134765,0.01238) (0.0134765,0.0212713)
   (0.0624516,-0.00111052) (0.0624516,-0.000394644) (0.0624516,0.000894985) (0.0624516,0.0112957) (0.0624516,0.0144422) (0.0624516,0.0191195) (0.0624516,0.0235406)
@@ -179,7 +175,7 @@
   (0.10829,-0.0138861) (0.10829,-0.0105152) (0.10829,-0.00782278) (0.10829,-0.00505992) (0.10829,-0.00124044) (0.10829,0.00277525) (0.10829,0.00536671)
   (0.205299,-0.0509385) (0.205299,-0.0494317) (0.205299,-0.0471004) (0.205299,-0.0364428) (0.205299,-0.0320087) (0.205299,-0.00267001) (0.205299,-0.00222154)
 };
-\addplot[forget plot,only marks,mark=*,mark size=.9pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotsemixer}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.65pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotsemixer}] coordinates {
   (0.000506519,-0.00173534) (0.000506519,-0.000172672) (0.000506519,0.00239562) (0.000506519,0.00241308) (0.000506519,0.00532877) (0.000506519,0.0285136) (0.000506519,0.0287816)
   (0.0134765,-0.00750581) (0.0134765,-0.0027181) (0.0134765,-0.00120349) (0.0134765,0.00552048) (0.0134765,0.0119845) (0.0134765,0.0264366) (0.0134765,0.0280204)
   (0.0624516,-0.00185797) (0.0624516,-0.000347762) (0.0624516,0.000434472) (0.0624516,0.00984413) (0.0624516,0.0110276) (0.0624516,0.0292442) (0.0624516,0.0304852)
@@ -188,7 +184,7 @@
   (0.10829,-0.0262026) (0.10829,-0.0194002) (0.10829,-0.014558) (0.10829,-0.0141164) (0.10829,-0.00306304) (0.10829,0.00394246) (0.10829,0.00672202)
   (0.205299,-0.066645) (0.205299,-0.0592035) (0.205299,-0.0488763) (0.205299,-0.0488367) (0.205299,-0.0350517) (0.205299,-0.00039917) (0.205299,0.003769)
 };
-\addplot[forget plot,only marks,mark=*,mark size=.9pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plottimexer}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.65pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plottimexer}] coordinates {
   (0.000506519,-0.000393852) (0.000506519,-5.91653e-05) (0.000506519,0.000264788) (0.000506519,0.00469799) (0.000506519,0.00523868) (0.000506519,0.00762136) (0.000506519,0.0170322)
   (0.0134765,-0.00133322) (0.0134765,-0.000260865) (0.0134765,-2.45546e-06) (0.0134765,0.00119421) (0.0134765,0.00476437) (0.0134765,0.00572989) (0.0134765,0.0201563)
   (0.0624516,-0.00185206) (0.0624516,-0.000258351) (0.0624516,0.000205863) (0.0624516,0.00142348) (0.0624516,0.00496013) (0.0624516,0.00592707) (0.0624516,0.0197184)
@@ -197,7 +193,7 @@
   (0.10829,-0.014817) (0.10829,-0.00896331) (0.10829,-0.00872312) (0.10829,-0.00181192) (0.10829,0.000315776) (0.10829,0.000324918) (0.10829,0.00146967)
   (0.205299,-0.0610984) (0.205299,-0.0600652) (0.205299,-0.0544048) (0.205299,-0.0316358) (0.205299,-0.0114422) (0.205299,0.000219814) (0.205299,0.000265096)
 };
-\addplot[forget plot,only marks,mark=*,mark size=.9pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotmlf}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.65pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotmlf}] coordinates {
   (0.000506519,-0.00273266) (0.000506519,0.000553045) (0.000506519,0.00276435) (0.000506519,0.00762203) (0.000506519,0.00951052) (0.000506519,0.0119773) (0.000506519,0.0206052)
   (0.0134765,-0.00850341) (0.0134765,-0.001323) (0.0134765,0.00107748) (0.0134765,0.00207131) (0.0134765,0.0072983) (0.0134765,0.00962823) (0.0134765,0.0177048)
   (0.0624516,-0.00503227) (0.0624516,-0.00138825) (0.0624516,-0.00073866) (0.0624516,-8.63996e-05) (0.0624516,0.00816128) (0.0624516,0.00987125) (0.0624516,0.0178548)
@@ -206,7 +202,7 @@
   (0.10829,-0.117077) (0.10829,-0.0145527) (0.10829,-0.00671817) (0.10829,-0.00619771) (0.10829,-0.00217863) (0.10829,0.00380925) (0.10829,0.00792204)
   (0.205299,-0.24021) (0.205299,-0.0483963) (0.205299,-0.0423286) (0.205299,-0.0318733) (0.205299,-0.023912) (0.205299,0.001908) (0.205299,0.00226411)
 };
-\addplot[forget plot,only marks,mark=*,mark size=.9pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotpdf}] coordinates {
+\addplot[forget plot,only marks,mark=*,mark size=.65pt,opacity=.4,mark options={draw=white,line width=.15pt,fill=plotpdf}] coordinates {
   (0.000506519,-0.00255638) (0.000506519,-0.000210122) (0.000506519,0.000228326) (0.000506519,0.000472432) (0.000506519,0.00108305) (0.000506519,0.00522263) (0.000506519,0.00534485)
   (0.0134765,-0.00817687) (0.0134765,-0.00448245) (0.0134765,-0.00189844) (0.0134765,0.000580152) (0.0134765,0.0011273) (0.0134765,0.00128242) (0.0134765,0.00178793)
   (0.0624516,-0.00858503) (0.0624516,-0.002924) (0.0624516,-0.0017255) (0.0624516,-0.000935851) (0.0624516,8.05748e-05) (0.0624516,0.0067529) (0.0624516,0.00705945)
@@ -216,12 +212,12 @@
   (0.205299,-0.0575484) (0.205299,-0.0570634) (0.205299,-0.0564488) (0.205299,-0.0420429) (0.205299,-0.0336277) (0.205299,-0.000495462) (0.205299,0.00112589)
 };
 \addplot[forget plot,black,densely dashed,semithick] coordinates {(0.000506519,0.011795) (0.205299,-0.0298709)};
-\addplot[forget plot,only marks,mark=diamond*,mark size=2.4pt,mark options={draw=black,fill=white}] coordinates {
+\addplot[forget plot,only marks,mark=diamond*,mark size=1.65pt,mark options={draw=black,fill=white}] coordinates {
   (0.000506519,0.00646854) (0.0134765,0.00483753) (0.0624516,0.00591828) (0.0664301,-0.00331286) (0.076182,0.00408296) (0.10829,-0.0080554) (0.205299,-0.0350198)
 };
 \end{groupplot}
-\path (group c1r1.north west) -- (group c1r2.south west)
-  node[midway,xshift=-1.2cm,rotate=90,font=\footnotesize] {GREATS benefit (MSE)};
-\path (group c2r2.south east) -- (group c3r2.south west)
-  node[midway,yshift=-.78cm,font=\footnotesize] {Guide-to-test MMD$^2$};
+\path (group c1r1.north west) -- (group c1r4.south west)
+  node[midway,xshift=-.93cm,rotate=90,font=\scriptsize] {GREATS benefit (MSE)};
+\path (group c1r4.south west) -- (group c2r4.south east)
+  node[midway,yshift=-.55cm,font=\scriptsize] {Guide-to-test MMD$^2$};
 \end{tikzpicture}

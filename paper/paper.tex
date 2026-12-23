@@ -149,64 +149,78 @@ windows, respectively. A pretraining setting
 $c=(\mathcal D_{\mathrm{tr}},\mathcal D_{\mathrm{val}},
 \mathcal D_{\mathrm{te}})$ specifies which data are available for
 training, which data guide selection, and where we evaluate the
-pretrained model. The three sets may come from different time periods
-or different series. We evaluate the pretrained model directly on the
-test windows without further fine-tuning.
+pretrained model.
 
-\subsection{Data Selection for Pretraining}
+\subsection{Data Selection and Its Benefit}
 \label{sec:data-selection}
-
-Under a fixed training budget, a selection rule determines which
-windows from $\mathcal D_{\mathrm{tr}}$ contribute to each update in
-\cref{eq:pretraining-loss}. An offline rule selects a subset before
-pretraining and draws batches from it throughout training. An online
-rule selects a batch from a new set of candidates at each update.
-
-We use random selection $R$ as the baseline. It samples uniformly
-from each candidate batch. A guided rule also uses a validation set,
-which we call the \emph{guide}, to decide which candidates to retain.
-Our online guided rule $G$ uses the gradient-alignment component of
-GREATS \citep{wang2024greats}. At update $j$, let $g_j(w)$ be the
-loss gradient for window $w$ with respect to the parameters used for
-scoring, and let $V_j$ be a batch of guide windows. The rule retains
-the candidates with the highest scores
-\begin{equation}
- s_j(w)=\left\langle g_j(w),\,
- \frac{1}{|V_j|}\sum_{v\in V_j}g_j(v)\right\rangle .
- \label{eq:alignment}
-\end{equation}
-Thus the guide influences which training windows update the model.
-Only the selected training windows enter the optimization loss.
-
-\subsection{Benefit of Data Selection}
 \label{sec:selection-benefit}
 
-For a fixed architecture and setting $c$, let
-$\widehat\theta_a(c)$ denote the parameters obtained by pretraining
-with selection rule $a$. Its test error is
-$L_a(c)=\mathcal L(\widehat\theta_a(c);\mathcal D_{\mathrm{te}})$.
-We define the benefit of data selection as the reduction in test
-MSE relative to random selection. We also report the percentage
-reduction,
-\begin{align}
- H_a(c)&=L_R(c)-L_a(c), \label{eq:selection-help}\\
- B_a(c)&=100\,H_a(c)/L_R(c). \label{eq:relative-benefit}
-\end{align}
-A positive $H_a(c)$ indicates that selection improves forecasting
-accuracy, while a negative value indicates that it hurts accuracy.
-We match the model, seed, optimizer, training schedule, and number of
-retained windows across methods. We compute each benefit within a
-setting before averaging across settings.
+Data selection aims to improve model performance under a fixed
+training budget by selecting informative training windows. At each
+update $j$, a selection method $a$ selects a batch
+$\mathcal B_j^a\subseteq\mathcal D_{\mathrm{tr}}$ of $k$ windows
+for the pretraining loss in \cref{eq:pretraining-loss}. We focus on
+online gradient-based selection, where the selected windows depend on
+the current model and a validation set used as the guide. For example,
+GREATS \citep{wang2024greats} ranks candidate windows by their gradient
+alignment with the guide. We use uniform random selection $R$ as our
+baseline. Let $L_a(c)$ denote test MSE after pretraining with method
+$a$ under setting $c$. We define the benefit of data selection as
+$H_a(c)=L_R(c)-L_a(c)$, and its relative benefit as
+$B_a(c)=100H_a(c)/L_R(c)$ in percent. Positive benefit indicates
+improved forecasting performance under the same training budget.
 
-\subsection{Comparison of Data Selection Methods}
-\label{sec:selection-comparison}
+\subsection{Distribution Gap}
+\label{sec:distribution-gap}
 
-For two methods $A$ and $B$, we compare paired benefits
-$\{(H_A(c),H_B(c))\}_{c\in\mathcal C}$ across a collection of
-settings $\mathcal C$. We measure agreement in direction by the
-fraction of pairs with the same sign, error in magnitude by the mean
-of $|H_A(c)-H_B(c)|$, and agreement in ordering by the Spearman
-correlation between the two sets of benefits.
+We define the distribution gap $D(\mathcal D_1,\mathcal D_2)$
+as the discrepancy between the window distributions of two
+time-series datasets. For distance computation, we normalize each
+forecasting window $w=(x,y)$ using its own mean and variance,
+\begin{equation}
+ z=\frac{w-\operatorname{Mean}(w)}
+ {\sqrt{\operatorname{Var}(w)+10^{-5}}}\in\mathbb R^{\ell+h}.
+\end{equation}
+Let $A=\{a_i\}_{i=1}^n$ and $B=\{b_j\}_{j=1}^m$ denote the
+resulting sets of normalized windows. We measure their distribution
+gap using two metrics.
+
+\paragraph{Maximum mean discrepancy.}
+MMD measures the discrepancy between distributions through
+kernel similarities~\citep{gretton2012kernel}. Using the RBF kernel
+$k(z,z')=\exp(-\gamma\lVert z-z'\rVert_2^2)$, the unbiased
+estimator of squared MMD is
+\begin{equation}
+\begin{aligned}
+ \widehat D_{\mathrm{MMD}}(A,B)
+ ={}&\frac{1}{n(n-1)}
+ \sum_{\substack{i,i'=1\\i\ne i'}}^n k(a_i,a_{i'})\\
+ &+\frac{1}{m(m-1)}
+ \sum_{\substack{j,j'=1\\j\ne j'}}^m k(b_j,b_{j'})\\
+ &-\frac{2}{nm}
+ \sum_{i=1}^n\sum_{j=1}^m k(a_i,b_j).
+\end{aligned}
+\label{eq:distribution-gap}
+\end{equation}
+The estimator compares within-distribution and cross-distribution
+similarities and can take slightly negative values. We use a fixed
+$\gamma\simeq2.7540\times10^{-3}$ throughout.
+
+\paragraph{Wasserstein distance.}
+The Wasserstein-2 distance measures the minimum transport cost
+between two empirical distributions~\citep{peyre2018transport}.
+For $\mu_A=n^{-1}\sum_i\delta_{a_i}$ and
+$\mu_B=m^{-1}\sum_j\delta_{b_j}$,
+\begin{equation}
+ W_2^2(\mu_A,\mu_B)
+ =\min_{\pi\in\Pi_{n,m}}
+ \sum_{i=1}^n\sum_{j=1}^m
+ \pi_{ij}\lVert a_i-b_j\rVert_2^2,
+\label{eq:wasserstein-gap}
+\end{equation}
+where $\Pi_{n,m}$ contains nonnegative transport matrices with
+row sums $1/n$ and column sums $1/m$. We report $W_2$ and
+minimize $W_2^2$ for data selection.
 
 \section{Distribution Gaps in Time Series Pretraining}
 \label{sec:motivation}
@@ -239,16 +253,16 @@ then covers seven training sources, seven guides, and seven models.
 \subsection{Training--Test Gap and Pretraining Performance}
 \label{sec:data-effects}
 
-\begin{figure*}[t]
+\begin{figure}[t]
  \centering
  \input{images/plots/random_test_mse_vs_training_mmd.tex}
  \caption{Training--test MMD$^2$ and test MSE after pretraining with
  random selection. Each panel shows 49 settings for one model or all 343 settings
- pooled. Diamonds average over guides at each training source. Many dots
+ pooled. Dots denote individual settings and diamonds average over guides at each training source. Many dots
  overlap because random selection ignores the guide. Dashed lines are
  least-squares fits. The vertical scales vary by panel.}
  \label{fig:training-shift}
-\end{figure*}
+\end{figure}
 
 We first vary the training source and measure $L_R(c)$, the test
 MSE under random selection. Since the random rule ignores the guide,
@@ -269,15 +283,15 @@ therefore depends on the range of sources.
 \subsection{Guide--Test Gap and the Benefit of Data Selection}
 \label{sec:guide-shift}
 
-\begin{figure*}[t]
+\begin{figure}[t]
  \centering
  \input{images/plots/greats_benefit_vs_validation_mmd.tex}
  \caption{Guide--test MMD$^2$ and the reduction in test MSE from
  GREATS on the same $7\times7$ grid. Values above zero indicate an improvement over random selection.
- Each diamond averages over training sources for one guide. Dashed lines
+ Dots denote individual settings. Each diamond averages over training sources for one guide. Dashed lines
  fit the individual settings. The rightmost guide is SWaT LIT301.}
  \label{fig:guide-shift}
-\end{figure*}
+\end{figure}
 
 \begin{table}[t]
  \centering
@@ -351,84 +365,6 @@ The study in \cref{sec:motivation} compares each
 source to the test set. For proxy training, we instead measure the
 gap between the selected training windows and the observed guide.
 This gap is available before pretraining begins.
-
-\subsection{Distribution Gap Metrics}
-\label{sec:distribution-gap}
-
-\paragraph{Window representation.}
-We represent time-series datasets as
-collections of normalized forecasting windows to measure
-their distribution gap in terms of temporal patterns.
-For each forecasting example, we concatenate the input
-and observed forecast target into a window $w$, normalize
-it by its own mean and standard deviation, and flatten
-it into a vector $z\in\R^d$,
-\begin{equation}
-    z = \operatorname{flatten}\left(
-    \frac{w-\operatorname{Mean}(w)}
-    {\sqrt{\operatorname{Var}(w)+10^{-5}}}
-    \right).
-\end{equation}
-In our univariate study, the input and forecast lengths
-are both 96, resulting in $d=192$. This normalization
-emphasizes temporal shape.
-During data selection, we construct these representations
-using only the training and validation datasets.
-
-\paragraph{Maximum mean discrepancy.}
-Maximum mean discrepancy (MMD) measures
-the distribution gap between two datasets by comparing
-the kernel similarities within and between their
-forecasting windows~\citep{gretton2012kernel}.
-For represented window sets $A=\{a_i\}_{i=1}^{n}$ and
-$B=\{b_j\}_{j=1}^{m}$, we define an RBF kernel
-\begin{equation}
-    k(z,z')=\exp\!\left(
-        -\gamma\lVert z-z'\rVert_2^2
-    \right).
-\end{equation}
-The unbiased empirical squared MMD is given by
-\begin{equation}
-\begin{aligned}
- \widehat D_{\mathrm{MMD}}(A,B)
- ={}&\frac{1}{n(n-1)}
- \sum_{\substack{i,i'=1\\i\ne i'}}^n k(a_i,a_{i'})\\
- &+\frac{1}{m(m-1)}
- \sum_{\substack{j,j'=1\\j\ne j'}}^m k(b_j,b_{j'})\\
- &-\frac{2}{nm}
- \sum_{i=1}^n\sum_{j=1}^m k(a_i,b_j).
-\end{aligned}
-\label{eq:distribution-gap}
-\end{equation}
-The first two terms measure within-distribution kernel
-similarities, while the third term measures the similarity
-between the two distributions. We use a shared kernel
-parameter $\gamma\simeq2.7540\times10^{-3}$ throughout
-our experiments. As an unbiased estimator,
-\cref{eq:distribution-gap} can take slightly negative values.
-
-\paragraph{Wasserstein distance.}
-Wasserstein distance measures the
-distribution gap between two time-series datasets through
-the minimum transportation cost required to transform
-one empirical window distribution into the other~\citep{peyre2018transport}.
-Let $\mu_A=n^{-1}\sum_i\delta_{a_i}$ and
-$\mu_B=m^{-1}\sum_j\delta_{b_j}$ be the uniform empirical
-distributions of window sets $A$ and $B$, respectively.
-Let $\Pi_{n,m}$ contain nonnegative transport matrices
-whose row sums are $1/n$ and column sums are $1/m$.
-The squared Wasserstein-2 distance is given by
-\begin{equation}
- W_2^2(\mu_A,\mu_B)
- =\min_{\pi\in\Pi_{n,m}}
- \sum_{i=1}^n\sum_{j=1}^m
- \pi_{ij}\lVert a_i-b_j\rVert_2^2.
-\label{eq:wasserstein-gap}
-\end{equation}
-We report $W_2$
-when measuring the distribution gap between datasets
-and minimize the squared transportation cost during
-data selection.
 
 \subsection{Distribution-Based Data Selection}
 \label{sec:proxy-design}
@@ -507,17 +443,17 @@ online gradient-based data selection using the forecasting
 benefit achieved by training on the subset selected by our offline method.
 Let $P$ denote an offline distribution-based selection
 method and $G$ denote an online gradient-based selection
-method. For each forecasting setting $c\in\mathcal{C}$,
+method. For each forecasting setting $c$,
 we train a forecasting model on the subset selected by
 $P$ and compute its benefit $H_P(c)$ relative to random
-selection following \cref{eq:selection-help}. We use this benefit
+selection following \cref{sec:selection-benefit}. We use this benefit
 as our estimate of $H_G(c)$,
 \begin{equation}
     \widehat H_G^{(P)}(c)=H_P(c)=L_R(c)-L_P(c).
     \label{eq:proxy-objective}
 \end{equation}
-We evaluate this approximation using the agreement
-criteria defined in \cref{sec:selection-comparison}. Estimating the
+We evaluate this approximation using sign agreement, mean absolute
+benefit error, and Spearman rank correlation across settings. Estimating the
 benefit still requires pretraining and evaluating the proxy on a
 held-out historical period.
 
@@ -573,21 +509,21 @@ with 16 windows per update (\cref{app:experimental-protocol}).
 \subsection{Agreement Across Settings}
 \label{sec:main-results}
 
-\begin{figure}[t]
+\begin{table}[t]
  \centering
- \input{images/plots/agreement_by_model.tex}
- \caption{Spearman correlation of each proxy's benefit with GREATS
- benefit across the 64 settings for each architecture. Both axes of
- comparison use MSE reductions relative to the same random run.}
- \label{fig:model-agreement}
-\end{figure}
+ \caption{Spearman correlation between each proxy's benefit and GREATS
+ benefit across 64 settings per architecture. Benefits use the same
+ random-selection baseline.}
+ \label{tab:model-agreement}
+ \input{images/tables/agreement_by_model.tex}
+\end{table}
 
 We evaluate each proxy against the measured GREATS benefit for the same
 architecture, training source, and guide. We first ask whether the
 proxy ranks the settings in the same order as GREATS. Spearman
 correlations between $H_P$ and $H_G$ range from 0.317 to 0.614 for
 MMD-Val and from 0.418 to 0.681 for Wasserstein-Val
-(\cref{fig:model-agreement}). Pooling all 448 pairs gives 0.480 and
+(\cref{tab:model-agreement}). Pooling all 448 pairs gives 0.480 and
 0.502, respectively.
 
 The two uses of distance give different results. Guide-to-test

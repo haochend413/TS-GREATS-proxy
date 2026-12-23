@@ -254,6 +254,8 @@ class Config:
             model=self.model,
             training={k: self.training[k] for k in
                       ('epochs', 'batch_size', 'lr', 'pool_batch')},
+            **({'overlap_every_steps': self.training['overlap_every_steps']}
+               if self.training.get('overlap_every_steps') else {}),
             selection_options=self.selection.get('options', {}),
             report={k: self.report[k] for k in ('metric', 'summary')},
         )
