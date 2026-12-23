@@ -1,0 +1,16 @@
+\pgfplotstabletypeset[
+  paper table,
+  columns/position/.style={column name=Position},
+  columns/training/.style={string type,column type=l,column name={Training source (blocks 0--7)}},
+  columns/guide/.style={string type,column type=l,column name={Guide (block 8)}},
+]{
+position,training,guide
+1,ETTh1: OT,Oikolab weather: T2
+2,Oikolab weather: T6,Traffic: 790
+3,PSM: feature\_0,PSM: feature\_0
+4,Electricity: 187,Electricity: 187
+5,PSM: feature\_2,Wind farms: T11
+6,PSM: feature\_1,SWaT: FIT504
+7,Exchange rate: 5,SWaT: LIT301
+8,PSM: timestamp\_(min),PSM: timestamp\_(min)
+}

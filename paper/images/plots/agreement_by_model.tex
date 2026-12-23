@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{axis}[
+  paper plot,ybar,bar width=9.5pt,
+  width=.84\columnwidth,height=4.3cm,scale only axis,
+  ymin=0,ymax=.75,ytick distance=.2,ymajorgrids,
+  ylabel={Spearman agreement with GREATS},
+  symbolic x coords={CATS,DLinear,LSINet,SEMixer,TimeXer,MLF,PDF},xtick=data,enlarge x limits=.1,
+  xticklabel style={rotate=35,anchor=north east,inner sep=1pt},
+  nodes near coords,
+  every node near coord/.append style={font=\fontsize{4.6}{5}\selectfont,text=black,inner sep=1.5pt,
+    /pgf/number format/.cd,fixed,fixed zerofill,precision=2},
+  legend style={at={(.5,1.02)},anchor=south,legend columns=2},
+  legend image code/.code={\fill[#1,draw=none] (0cm,-.07cm) rectangle (.25cm,.07cm);},
+]
+\addplot[draw=none,fill=plotmmdval] coordinates {
+  (CATS,0.5316) (DLinear,0.3174) (LSINet,0.5146) (SEMixer,0.5778) (TimeXer,0.6143) (MLF,0.4266) (PDF,0.4091)
+};
+\addlegendentry{MMD-Val}
+\addplot[draw=none,fill=plotwval] coordinates {
+  (CATS,0.4181) (DLinear,0.4725) (LSINet,0.4562) (SEMixer,0.6806) (TimeXer,0.5906) (MLF,0.5611) (PDF,0.5195)
+};
+\addlegendentry{Wasserstein-Val}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\pgfplotstabletypeset[
+  paper table,
+  fixed, fixed zerofill, precision=3, empty cells with={---},
+  columns/method/.style={string type,column type=l,column name=Method},
+  columns/runtime/.style={column name=Run time},
+  columns/subset/.style={column name=Subset},
+  columns/total/.style={column name=With random},
+]{
+method,runtime,subset,total
+GREATS,11.214,,17.188
+MMD-Val,7.362,0.012,13.349
+Wasserstein-Val,7.319,0.116,13.408
+}

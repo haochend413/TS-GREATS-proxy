@@ -1,0 +1,14 @@
+\pgfplotstabletypeset[
+  paper table,
+  fixed, fixed zerofill, precision=3, showpos,
+  columns/source/.style={string type,column type=l,column name=Source},
+  columns/distance/.style={string type,column type=l,column name=Distance},
+  columns/full/.style={column name={$8\times8$}},
+  columns/reduced/.style={column name={$7\times7$}},
+]{
+source,distance,full,reduced
+Training,MMD$^2$,+0.619,+0.467
+Training,$W_2$,+0.327,+0.359
+Guide,MMD$^2$,-0.395,-0.562
+Guide,$W_2$,-0.100,-0.075
+}

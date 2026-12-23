@@ -1,0 +1,55 @@
+\begin{tikzpicture}
+\begin{axis}[
+  paper plot,width=.47\textwidth,height=5.2cm,scale only axis,
+  xmin=-.012,xmax=.288,ymin=-15,ymax=69,xtick distance=.05,ytick distance=10,grid=major,
+  xticklabel style={/pgf/number format/.cd,fixed,fixed zerofill,precision=2},
+  xlabel={Guide-to-test MMD$^2$},ylabel={Test MSE change vs.\ random (\%)},
+  legend style={at={(.02,.98)},anchor=north west,cells={anchor=west}},
+]
+\addplot[black,densely dashed,forget plot] coordinates {(-.012,0) (.288,0)};
+% CATS
+\addplot[lightgray,mark=*,mark size=1pt] coordinates {
+  (0.000506519,-11.4109) (0.0134765,-9.90243) (0.0624516,-8.92716) (0.0664301,1.47053)
+  (0.076182,-6.89702) (0.10829,5.5615) (0.205299,30.7847) (0.273639,-0.882959)
+};
+\addlegendentry{Individual models}
+% DLinear
+\addplot[lightgray,mark=*,mark size=1pt,forget plot] coordinates {
+  (0.000506519,-0.343134) (0.0134765,1.50645) (0.0624516,0.062877) (0.0664301,1.29783)
+  (0.076182,0.467727) (0.10829,2.35363) (0.205299,16.4631) (0.273639,20.2848)
+};
+% LSINet
+\addplot[lightgray,mark=*,mark size=1pt,forget plot] coordinates {
+  (0.000506519,-5.5268) (0.0134765,-5.05425) (0.0624516,-7.78207) (0.0664301,2.99243)
+  (0.076182,-7.1908) (0.10829,3.49425) (0.205299,26.9306) (0.273639,6.00989)
+};
+% SEMixer
+\addplot[lightgray,mark=*,mark size=1pt,forget plot] coordinates {
+  (0.000506519,-7.10853) (0.0134765,-6.29896) (0.0624516,-8.58917) (0.0664301,2.94469)
+  (0.076182,-7.41368) (0.10829,7.52524) (0.205299,30.0173) (0.273639,11.7299)
+};
+% TimeXer
+\addplot[lightgray,mark=*,mark size=1pt,forget plot] coordinates {
+  (0.000506519,-4.10994) (0.0134765,-3.54749) (0.0624516,-3.5267) (0.0664301,4.35949)
+  (0.076182,-2.5879) (0.10829,3.91959) (0.205299,26.9406) (0.273639,5.69622)
+};
+% MLF
+\addplot[lightgray,mark=*,mark size=1pt,forget plot] coordinates {
+  (0.000506519,-6.10415) (0.0134765,-3.1832) (0.0624516,-3.29228) (0.0664301,2.1671)
+  (0.076182,0.674008) (0.10829,16.6956) (0.205299,47.9578) (0.273639,65.0153)
+};
+% PDF
+\addplot[lightgray,mark=*,mark size=1pt,forget plot] coordinates {
+  (0.000506519,-1.16338) (0.0134765,1.4302) (0.0624516,0.1899) (0.0664301,4.68609)
+  (0.076182,2.24552) (0.10829,8.41831) (0.205299,32.1454) (0.273639,13.0721)
+};
+\addplot[plotmmdval,very thick,mark=*,mark size=1.8pt] coordinates {
+  (0.000506519,-5.10954) (0.0134765,-3.57852) (0.0624516,-4.55209) (0.0664301,2.84545)
+  (0.076182,-2.95745) (0.10829,6.85259) (0.205299,30.1771) (0.273639,17.275)
+};
+\addlegendentry{Mean across models}
+\node[font=\scriptsize,text=plotmmdval,anchor=north west] at (axis cs:.003,-8.5) {Weather T2};
+\node[font=\scriptsize,text=plotmmdval,anchor=south east] at (axis cs:.202,33) {LIT301};
+\node[font=\scriptsize,text=plotmmdval,anchor=north east] at (axis cs:.262,14) {PSM clock};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\pgfplotstabletypeset[
+  paper table,
+  columns/model/.style={string type,column type=l,column name=Model},
+  columns/n/.style={column name={$n$}},
+  columns/greats/.style={column name=GREATS,fixed,fixed zerofill,precision=2,showpos},
+  columns/mmd/.style={column name=MMD-Val,fixed,fixed zerofill,precision=2,showpos},
+  columns/w2/.style={column name=W2-Val,fixed,fixed zerofill,precision=2,showpos},
+  columns/signs/.style={string type,column name={Sign agree. (MMD / W2)}},
+]{
+model,n,greats,mmd,w2,signs
+CATS,64,+0.03,-3.77,-8.63,64.1 / 54.7
+DLinear,64,-5.26,-1.48,-2.50,59.4 / 57.8
+LSINet,64,-1.73,-8.59,-9.78,70.3 / 67.2
+SEMixer,64,-2.85,-8.84,-10.54,71.9 / 76.6
+TimeXer,64,-3.39,-10.06,-14.94,76.6 / 67.2
+MLF,64,-14.99,-11.80,-15.79,67.2 / 70.3
+PDF,64,-7.63,-5.99,-14.03,70.3 / 67.2
+}
