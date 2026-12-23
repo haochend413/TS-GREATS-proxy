@@ -1,7 +1,6 @@
 """Read-only full-corpus GREATS ranking at a training checkpoint."""
 
 import copy
-import csv
 from pathlib import Path
 
 import numpy as np
@@ -27,7 +26,7 @@ class OverlapProbe:
         guide = GuidingPool(ctx.bundle.val, selector.guiding_size, 'random', ctx.seed)
         self.guide = guide.sample()
         self.guide_ids = guide.last_indices
-        self.steps, self.selections, self.counts = [], [], []
+        self.steps, self.selections = [], []
 
     def observe(self, model, step):
         device = torch.device(self.ctx.device)
@@ -51,32 +50,11 @@ class OverlapProbe:
             chosen = np.argsort(-scores, kind='stable')[:self.k]
         self.steps.append(step)
         self.selections.append(chosen)
-        self.counts.append(len(np.intersect1d(chosen, self.reference)))
 
     def save(self, steps_per_epoch):
-        from matplotlib.figure import Figure
+        from ..experiment.overlap_report import write_report
 
-        pct = 100 * np.asarray(self.counts) / len(self.reference)
-        np.savez_compressed(self.directory / 'overlap.npz', steps=self.steps,
-                            mmd_positions=self.reference, greats_positions=self.selections,
-                            val_guide_positions=self.guide_ids)
-        with (self.directory / 'overlap.csv').open('w', newline='') as f:
-            writer = csv.writer(f)
-            writer.writerow(['optimizer_step', 'epoch', 'step_in_epoch', 'shared_windows',
-                             'selected_windows', 'overlap_percent'])
-            for step, count, value in zip(self.steps, self.counts, pct):
-                epoch, i = divmod(step - 1, steps_per_epoch)
-                writer.writerow([step, epoch + 1, i + 1, count, self.k, value])
-        fig = Figure(figsize=(9, 4), layout='constrained')
-        ax = fig.subplots()
-        for step in range(steps_per_epoch, self.steps[-1] + 1, steps_per_epoch):
-            ax.axvline(step, color='0.9', lw=0.7)
-        ax.axhline(100 * self.k / self.size, color='0.45', ls='--', label='Random expectation')
-        ax.plot(self.steps, pct, '.-', label='GREATS agreement with MMD-val')
-        ax.set(xlabel='Optimizer step', ylabel='Overlap (%)', ylim=(0, 100),
-               title=f'{self.ctx.cfg.model["name"]} · seed {self.ctx.seed}')
-        axis = ax.secondary_xaxis('top', functions=(lambda s: s / steps_per_epoch,
-                                                    lambda e: e * steps_per_epoch))
-        axis.set_xlabel('Epoch')
-        ax.legend()
-        fig.savefig(self.directory / 'overlap.png', dpi=160)
+        path = self.directory / 'overlap.npz'
+        np.savez_compressed(path, steps=self.steps, mmd_positions=self.reference,
+                            greats_positions=self.selections, val_guide_positions=self.guide_ids)
+        write_report(path, steps_per_epoch, self.size)
