@@ -1,0 +1,136 @@
+{
+  "source": "results/_sweep/matrix_distances_47c872ce18d49449.json",
+  "test": "ETTh1:OT:9:10",
+  "ordering": "ascending raw unbiased MMD squared, separately for train and validation",
+  "axes": "MMD squared on left; Wasserstein-2 on right; same scales across panels",
+  "distances": [
+    {
+      "role": "train",
+      "selector": "ETTh1:OT:0:8",
+      "scores": {
+        "mmd": -0.00011646232393958122,
+        "wasserstein": 10.94250186425796
+      }
+    },
+    {
+      "role": "train",
+      "selector": "exchange_rate:5:0:8",
+      "scores": {
+        "mmd": 0.008938136140687059,
+        "wasserstein": 11.321045264471854
+      }
+    },
+    {
+      "role": "train",
+      "selector": "PSM-data:feature_2:0:8",
+      "scores": {
+        "mmd": 0.026343692453500878,
+        "wasserstein": 12.810127697531115
+      }
+    },
+    {
+      "role": "train",
+      "selector": "monash_oikolab_weather:T6:0:8",
+      "scores": {
+        "mmd": 0.05861441836406023,
+        "wasserstein": 14.555707954367175
+      }
+    },
+    {
+      "role": "train",
+      "selector": "electricity:187:0:8",
+      "scores": {
+        "mmd": 0.07286703868021971,
+        "wasserstein": 15.802922100853145
+      }
+    },
+    {
+      "role": "train",
+      "selector": "PSM-data:feature_0:0:8",
+      "scores": {
+        "mmd": 0.11803220809836801,
+        "wasserstein": 13.214330463931034
+      }
+    },
+    {
+      "role": "train",
+      "selector": "PSM-data:feature_1:0:8",
+      "scores": {
+        "mmd": 0.1370448575865042,
+        "wasserstein": 14.305896584361424
+      }
+    },
+    {
+      "role": "train",
+      "selector": "PSM-data:timestamp_(min):0:8",
+      "scores": {
+        "mmd": 0.273638534117862,
+        "wasserstein": 15.083965089798266
+      }
+    },
+    {
+      "role": "val",
+      "selector": "monash_oikolab_weather:T2:8:9",
+      "scores": {
+        "mmd": 0.0005065194592789313,
+        "wasserstein": 11.771563293932005
+      }
+    },
+    {
+      "role": "val",
+      "selector": "SWaT:FIT504:8:9",
+      "scores": {
+        "mmd": 0.013476498126540615,
+        "wasserstein": 14.901303758889116
+      }
+    },
+    {
+      "role": "val",
+      "selector": "traffic:790:8:9",
+      "scores": {
+        "mmd": 0.06245162011678984,
+        "wasserstein": 14.491864413456607
+      }
+    },
+    {
+      "role": "val",
+      "selector": "PSM-data:feature_0:8:9",
+      "scores": {
+        "mmd": 0.06643009300485658,
+        "wasserstein": 12.455224125141944
+      }
+    },
+    {
+      "role": "val",
+      "selector": "electricity:187:8:9",
+      "scores": {
+        "mmd": 0.07618203778869981,
+        "wasserstein": 15.995519191218833
+      }
+    },
+    {
+      "role": "val",
+      "selector": "monash_wind_farms:T11:8:9",
+      "scores": {
+        "mmd": 0.10828973586986512,
+        "wasserstein": 12.90962606200993
+      }
+    },
+    {
+      "role": "val",
+      "selector": "SWaT:LIT301:8:9",
+      "scores": {
+        "mmd": 0.2052989729251724,
+        "wasserstein": 14.851160566229463
+      }
+    },
+    {
+      "role": "val",
+      "selector": "PSM-data:timestamp_(min):8:9",
+      "scores": {
+        "mmd": 0.27363858879508274,
+        "wasserstein": 15.083962994903676
+      }
+    }
+  ]
+}

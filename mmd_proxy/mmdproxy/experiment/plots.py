@@ -15,6 +15,10 @@ import matplotlib.pyplot as plt
 # Longest prefix wins, so `mmd_batch` is not coloured as `mmd_b...` by whichever
 # `mmd_*` key happened to be first.
 C = {'wasserstein_val': '#3266B0', 'wasserstein_batch': '#8A4EA8',
+     'wasserstein_val_no_window_norm': '#8856A7',
+     'mmd_val_no_window_norm': '#C17C16',
+     'mmd_val_history_norm': '#008B8B',
+     'wasserstein_val_history_norm': '#CC79A7',
      'greats': '#C44E52', 'mmd_val': '#2E7D32',
      'mmd_batch': '#DDA15E', 'attr_val': '#8FBF8F',
      'random': '#999999', 'full': '#555555', 'pool': '#333333'}

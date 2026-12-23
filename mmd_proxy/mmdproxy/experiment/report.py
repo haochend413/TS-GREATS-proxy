@@ -65,7 +65,9 @@ def _overlap(kept, reference, n_pool):
 # ---------------------------------------------------------------------------
 
 def window_agreement(results, subsets, arms=('greats', 'mmd_batch', 'random',
-                           'wasserstein_val', 'wasserstein_batch')):
+                           'wasserstein_val', 'wasserstein_batch',
+                           'mmd_val_no_window_norm', 'wasserstein_val_no_window_norm',
+                           'mmd_val_history_norm', 'wasserstein_val_history_norm')):
     """Per arm, per epoch: how much of each MMD subset the arm's corpus covers.
 
     `random` is in the default list on purpose — it is the control, and its
@@ -156,7 +158,9 @@ def score_agreement(results, shared_dir, arm='greats'):
 
 def distribution_movement(cfg, bundle, results, gap, subsets, out_dir,
                           arms=('greats', 'mmd_batch', 'random',
-                           'wasserstein_val', 'wasserstein_batch')):
+                           'wasserstein_val', 'wasserstein_batch',
+                           'mmd_val_no_window_norm', 'wasserstein_val_no_window_norm',
+                           'mmd_val_history_norm', 'wasserstein_val_history_norm')):
     """Where each arm's corpus actually ended up, per epoch.
 
     Reference points come with it in the same kernel: the pool it started from
@@ -182,7 +186,8 @@ def distribution_movement(cfg, bundle, results, gap, subsets, out_dir,
                              d.get('extra_metrics', False))[m]
                 for w, T in targets.items()}
 
-    out = {'metric': m, 'gamma': gamma, 'reference': {}}
+    out = {'metric': m, 'gamma': gamma, 'repr': d['repr'], 'on': d['on'],
+           'reference': {}}
     out['reference']['pool'] = dist(np.arange(len(bundle.train)), 'pool')
     for name, sub in (subsets or {}).get('subsets', {}).items():
         out['reference'][name] = dist(np.asarray(sub['positions']), name)
@@ -298,7 +303,9 @@ def print_report(doc, cfg):
     if w:
         print('\n1. WINDOWS   how much of each offline subset an arm\'s corpus '
               'covers (last epoch)', flush=True)
-        shown = [r for r in ('mmd_val', 'attr_val', 'wasserstein_val')
+        shown = [r for r in ('mmd_val', 'attr_val', 'wasserstein_val',
+                            'mmd_val_no_window_norm', 'wasserstein_val_no_window_norm',
+                            'mmd_val_history_norm', 'wasserstein_val_history_norm')
                  if any((_last(rows) or {}).get(r) for rows in w.values())]
         print('   ' + f'{"run":<22}' + ''.join(f'{"vs " + r:>20}' for r in shown),
               flush=True)

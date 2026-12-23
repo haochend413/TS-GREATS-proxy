@@ -33,7 +33,7 @@ from torch.utils.data import Subset
 
 from ..spec import resolve_span, sel_name, span_label, train_name
 from .series import CACHE_DIR, load_series
-from .windows import (ConcatSubset, MultiSpanDataset, SpanDataset, pick_indices,
+from .windows import (ConcatSubset, MultiSpanDataset, SpanDataset, WindowSubset, pick_indices,
                       resolve_window_parts, split_budget, windows_of)
 
 
@@ -43,7 +43,8 @@ class Bundle:
     def __init__(self, train_sels, val, test, seq_len=96, label_len=48,
                  pred_len=96, n_blocks=10, data_path=None, cache_dir=CACHE_DIR,
                  budget=None, budget_mode='even', seed=0, overlap='truncate',
-                 scale='self', context=False, held_out=None):
+                 scale='self', context=False, held_out=None,
+                 val_budget=None, test_budget=None):
         self.seq_len, self.label_len, self.pred_len = seq_len, label_len, pred_len
         self.n_blocks, self.context, self.overlap = n_blocks, context, overlap
         # Blocks the *study* evaluates on, beyond this triple's own val and
@@ -58,6 +59,10 @@ class Bundle:
                          for k, v in (held_out or {}).items()}
         self.budget_mode, self.seed, self.scale = budget_mode, seed, scale
         self.data_path, self.cache_dir = data_path, cache_dir
+        self.val_budget, self.test_budget = val_budget, test_budget
+        for key, value in (('val_budget', val_budget), ('test_budget', test_budget)):
+            if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+                raise ValueError(f'{key} must be a positive integer or None')
         self.train_sels = list(train_sels)
         self.val_sel, self.test_sel = val, test
         self.enc_in = 1
@@ -180,6 +185,14 @@ class Bundle:
                 f'spans {ds.span[1] - ds.span[0]} steps but a window needs '
                 f'seq_len + pred_len = {self.seq_len + self.pred_len}.')
         ds.asked, ds.kept_blocks = (a, b), list(range(a, b))
+        quota = self.val_budget if what == 'val' else self.test_budget
+        if quota is not None:
+            if len(ds) < quota:
+                raise SystemExit(f'{what} {sel_name(sel)} has {len(ds):,} windows, '
+                                 f'below data.{what}_budget={quota:,}')
+            indices = pick_indices(len(ds), quota, self.budget_mode,
+                                   np.random.default_rng(self.seed))
+            ds = WindowSubset(ds, indices)
         return ds
 
     def _pool(self, sel):
@@ -216,7 +229,7 @@ class Bundle:
         if which == 'train':
             return windows_of(self.train, on=on, pool=pool, positions=positions)
         ds = self.val if which == 'val' else self.test
-        return ds.window_array(on=on, pool=pool)
+        return ds.window_array(on=on, pool=pool, indices=positions)
 
     def restricted(self, positions):
         """The training corpus narrowed to `positions` — what an offline selector
@@ -242,7 +255,8 @@ class Bundle:
         return dict(data=sel.data, channel=sel.channel, column=ser['col'],
                     start=a, end=b, label=span_label(a, b), blocks=ds.kept_blocks,
                     n_blocks=self.n_blocks, n=ser['n'], span=list(ds.span),
-                    n_windows=len(ds))
+                    n_windows=len(ds), n_available=getattr(ds, 'n_available', len(ds)),
+                    budget=self.val_budget if ds is self.val else self.test_budget)
 
     def meta(self):
         return dict(
@@ -260,11 +274,13 @@ class Bundle:
                                              'test')[1],
                             label=span_label(*resolve_span(
                                 self.test_sel, self.n_blocks, 'test')),
-                            held_out=True, materialized=False)),
+                            held_out=True, materialized=False,
+                            budget=self.test_budget)),
             geometry=dict(seq_len=self.seq_len, label_len=self.label_len,
                           pred_len=self.pred_len, n_blocks=self.n_blocks,
                           overlap=self.overlap, scale=self.scale,
                           context=self.context, budget_mode=self.budget_mode,
+                          val_budget=self.val_budget, test_budget=self.test_budget,
                           held_out={k: sorted(v) for k, v in
                                     sorted(self.held_out.items())}))
 
@@ -292,6 +308,9 @@ class Bundle:
 
 def build_bundle(cfg):
     """A Bundle from a resolved Config."""
+    if cfg.data.get('prepared_root'):
+        from .prepared import PreparedBundle
+        return PreparedBundle(cfg)
     return Bundle(
         cfg.train_sels, cfg.val_sel, cfg.test_sel,
         seq_len=cfg.data['seq_len'], label_len=cfg.data['label_len'],
@@ -300,4 +319,5 @@ def build_bundle(cfg):
         budget=cfg.data['budget'], budget_mode=cfg.data['budget_mode'],
         seed=cfg.data['budget_seed'], overlap=cfg.data['overlap'],
         scale=cfg.data['scale'], context=cfg.data['context'],
-        held_out=cfg.data.get('held_out'))
+        held_out=cfg.data.get('held_out'),
+        val_budget=cfg.data.get('val_budget'), test_budget=cfg.data.get('test_budget'))

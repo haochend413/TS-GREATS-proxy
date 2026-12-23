@@ -76,7 +76,8 @@ def build_args():
                         'Lets one invocation extend an experiment, or split it '
                         'across GPUs.')
     p.add_argument('--seeds', type=int, nargs='+', default=None,
-                   help='train: which seeds to run. Default: training.seeds.')
+                   help='train: which seeds to run; matrix: which saved seeds '
+                        'to plot. Default: all configured/saved seeds.')
     p.add_argument('--greats_diversity', '--greats-diversity',
                    dest='greats_diversity', action='store_true',
                    help='Enable the GREATS identity-Hessian diversity '
@@ -102,6 +103,10 @@ def build_args():
                    help='matrix: the arm the others are counted against — the '
                         'panel titles, the gain column, and the quantity the '
                         'matrix_delta_* figures plot (arm minus this).')
+    m.add_argument('--sort-by', '--sort_by', choices=['auto', 'mmd', 'wasserstein', 'config'],
+                   default='auto', help='matrix: order both axes by increasing distance '
+                   'to fixed test. Auto matches the proxy comparison; both proxies '
+                   'produce two ordered versions. Config restores the original order.')
     m.add_argument('--delta_arms', type=str, nargs=2, default=None,
                    metavar='ARM',
                    help='matrix: the two arms whose gains over the baseline the '
@@ -142,6 +147,9 @@ def build_args():
     g.add_argument('--stop_on_error', action='store_true',
                    help='sweep: abort on the first failing cell instead of '
                         'recording it and carrying on.')
+    p.add_argument('--resume', action='store_true',
+                   help='train/sweep: reuse completed arm-and-seed runs in '
+                        'results.json and train only missing runs.')
     g.add_argument('--plot_every', type=int, default=1, metavar='N',
                    help='sweep: refresh _sweep/sweep.json and live figures '
                         'after every N completed cells (default: 1; 0 disables '
@@ -199,6 +207,24 @@ def main():
         if args.out_dir:
             doc['out_dir'] = args.out_dir
         if args.stage == 'matrix':
+            # Training configs overlay the frozen experiment, just as train_grid
+            # does. Resolve paths before cells construct Config without source.
+            prepared = (doc.get('data') or {}).get('prepared_root')
+            if prepared:
+                import json
+                from pathlib import Path
+                from mmdproxy.config import _merge
+                from mmdproxy.data.prepared import load_manifest
+                config_base = Path(args.config).resolve().parent if args.config else Path.cwd()
+                data_root = (config_base / prepared).resolve()
+                manifest = load_manifest(data_root)
+                saved = json.loads((data_root / manifest['config_file']).read_text())
+                if (doc.get('model') or {}).get('name', saved['model']['name']) != saved['model']['name']:
+                    saved['model'] = {}
+                doc = _merge(saved, doc)
+                doc['data']['prepared_root'] = str(data_root)
+                if not args.out_dir and doc.get('out_dir'):
+                    doc['out_dir'] = str((config_base / doc['out_dir']).resolve())
             # The val axis needs a study to hang off, and a sweep file leaves
             # study.train/val empty — so the first candidate stands in while the
             # geometry is resolved. Nothing here trains on it.
@@ -214,10 +240,10 @@ def main():
             cfg = Config(cell)
             cfg.describe()
             matrix.run(doc, cfg, trains=args.trains, vals=args.vals,
-                       arms=args.arms, summary=args.summary,
+                       arms=args.arms, seeds=args.seeds, summary=args.summary,
                        baseline=args.baseline, delta_arms=args.delta_arms,
                        max_trains=args.max_trains, max_vals=args.max_vals,
-                       dpi=args.dpi, free_y=args.free_y)
+                       dpi=args.dpi, free_y=args.free_y, sort_by=args.sort_by)
             return
         if args.stage == 'sweep_status':
             sweep.status(doc, args.cells, args.trains, args.vals, args.max_cells)
@@ -229,7 +255,7 @@ def main():
                   log_every=args.log_every,
                   no_distribution=args.no_distribution,
                   keep_going=not args.stop_on_error,
-                  plot_every=args.plot_every)
+                  plot_every=args.plot_every, resume=args.resume)
         return
 
     doc = load_doc(args.config, args.assignments)
@@ -264,7 +290,8 @@ def main():
         subset.run(cfg, bundle, log_every=args.log_every, force=args.force)
     if stage in ('train', 'all'):
         print('\n== 3. train ==', flush=True)
-        train.run(cfg, bundle, out_dir, args.arms, args.seeds)
+        train.run(cfg, bundle, out_dir, args.arms, args.seeds,
+                  resume=args.resume)
     if stage == 'last_eval':
         print('\n== post-hoc final-checkpoint evaluation ==', flush=True)
         last_eval.run(cfg, bundle, out_dir, args.arms, args.seeds)

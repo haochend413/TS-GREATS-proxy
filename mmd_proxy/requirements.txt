@@ -4,5 +4,6 @@ pandas>=2.0
 scikit-learn>=1.3
 scipy>=1.10
 matplotlib>=3.7
+einops>=0.6
 # Only needed when data.path is unset and a dataset CSV has to be fetched.
 datasets>=2.14

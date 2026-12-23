@@ -109,6 +109,10 @@ def held_out_blocks(doc, vals):
 
 def iter_representations(selectors, role, doc, held_out, pool):
     """Yield (candidate index, representation), reading each CSV only once."""
+    if (doc.get('data') or {}).get('prepared_root'):
+        from mmdproxy.data.prepared import prepared_representations
+        yield from prepared_representations(selectors, role, doc, pool)
+        return
     geom = _merge(DEFAULTS['data'], doc.get('data') or {})
     distance = _merge(DEFAULTS['distance'], doc.get('distance') or {})
     if distance['repr'] != 'revin':
@@ -127,7 +131,18 @@ def iter_representations(selectors, role, doc, held_out, pool):
         for index, sel in group:
             column = resolve_channel(sel.channel, columns)
             raw = pd.to_numeric(frame[column], errors='coerce').to_numpy(
-                dtype=np.float32)[:, None]
+                dtype=np.float64)[:, None]
+            # Quota-controlled studies must use the same numeric windows as
+            # Bundle, including its train-only series scaler before RevIN.
+            quota_study = any(geom.get(k) is not None for k in ('val_budget', 'test_budget'))
+            if quota_study and geom.get('scale', 'self') != 'none':
+                from sklearn.preprocessing import StandardScaler
+                fit_blocks = [k for k in range(len(blocks))
+                              if k not in held_out.get(sel.data, set())]
+                fit_blocks = fit_blocks or list(range(len(blocks)))
+                fit_on = np.concatenate([raw[blocks[k][0]:blocks[k][1]] for k in fit_blocks])
+                raw = StandardScaler().fit(fit_on).transform(raw)
+            raw = raw.astype(np.float32)
             a, b = resolve_span(sel, geom['n_blocks'], role)
             block_ids = list(range(a, b))
             if role == 'train' and geom['overlap'] != 'allow':
@@ -138,16 +153,16 @@ def iter_representations(selectors, role, doc, held_out, pool):
                                  geom['context']) for k in block_ids]
             ds = MultiSpanDataset(spans)
             indices = None
-            # Match Bundle exactly: data.budget limits the training corpus,
-            # while validation/test remain complete evaluation distributions.
-            # Apply any analysis pool only *after* this corpus is constructed.
-            budget = geom.get('budget')
-            if role == 'train' and budget not in (None, 'max', 'all'):
+            # Match Bundle's split quotas before any distance-analysis pool.
+            budget_key = {'train': 'budget', 'val': 'val_budget',
+                          'test': 'test_budget', 'anchor': 'test_budget'}[role]
+            budget = geom.get(budget_key)
+            if budget not in (None, 'max', 'all'):
                 asked = int(budget)
                 if len(ds) < asked:
                     raise SystemExit(
-                        f'train candidate {sel_name(sel)} has only {len(ds):,} '
-                        f'windows after holdout truncation, below data.budget '
+                        f'{role} candidate {sel_name(sel)} has only {len(ds):,} '
+                        f'windows after holdout truncation, below data.{budget_key} '
                         f'{asked:,}')
                 rng = np.random.default_rng(int(geom.get('budget_seed', 0)))
                 indices = pick_indices(len(ds), asked,

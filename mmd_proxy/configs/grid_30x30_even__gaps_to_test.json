@@ -1,0 +1,470 @@
+{
+  "warning": "TEST-INFORMED DIAGNOSTIC: study.test is directly used as the common distribution reference.",
+  "config": "/home/hd9/TSFM-Data-Mixture/mmd_proxy/configs/grid_30x30_even.json",
+  "data_path": "/home/hd9/TSFM-Data-Mixture/demos/local_data",
+  "test": "ETTh1:OT:9:10",
+  "gamma": 0.002754022885868292,
+  "gamma_source": "configured",
+  "pool": 2000,
+  "n_samples": 500,
+  "repeats": 8,
+  "seed": 0,
+  "counts": {
+    "train": 30,
+    "val": 30,
+    "total": 60
+  },
+  "summary": {
+    "train": {
+      "n": 30,
+      "min": 0.0002785486540186205,
+      "q10": 0.05743382086350538,
+      "median": 0.11264305244993698,
+      "mean": 0.13102992997341895,
+      "q90": 0.18775980791039792,
+      "max": 0.5823666452832743
+    },
+    "val": {
+      "n": 30,
+      "min": 0.0024532973578283573,
+      "q10": 0.058419878901348386,
+      "median": 0.11331496135315364,
+      "mean": 0.1337211010743487,
+      "q90": 0.2117573699707658,
+      "max": 0.5822024260805394
+    },
+    "combined": {
+      "n": 60,
+      "min": 0.0002785486540186205,
+      "q10": 0.05743382086350538,
+      "median": 0.11264305244993698,
+      "mean": 0.1323755155238838,
+      "q90": 0.2117573699707658,
+      "max": 0.5823666452832743
+    }
+  },
+  "train": [
+    {
+      "role": "train",
+      "index": 0,
+      "candidate": "ETTh1:OT:0:8",
+      "mmd2": 0.0002785486540186205,
+      "mmd2_std": 0.0003168431793740842
+    },
+    {
+      "role": "train",
+      "index": 1,
+      "candidate": "monash_pedestrian_counts:T11:0:8",
+      "mmd2": 0.02112099579402195,
+      "mmd2_std": 0.0008368849035606734
+    },
+    {
+      "role": "train",
+      "index": 2,
+      "candidate": "traffic:143:0:8",
+      "mmd2": 0.04037467135056065,
+      "mmd2_std": 0.0007770271988824446
+    },
+    {
+      "role": "train",
+      "index": 3,
+      "candidate": "monash_oikolab_weather:T6:0:8",
+      "mmd2": 0.05932928192049923,
+      "mmd2_std": 0.001017249600270619
+    },
+    {
+      "role": "train",
+      "index": 15,
+      "candidate": "electricity:214:0:8",
+      "mmd2": 0.07004260638939275,
+      "mmd2_std": 0.001053151044336332
+    },
+    {
+      "role": "train",
+      "index": 14,
+      "candidate": "monash_wind_farms:T2:0:8",
+      "mmd2": 0.07054847577632344,
+      "mmd2_std": 0.002484927092023648
+    },
+    {
+      "role": "train",
+      "index": 16,
+      "candidate": "electricity:187:0:8",
+      "mmd2": 0.07259194138793386,
+      "mmd2_std": 0.0011038033274460759
+    },
+    {
+      "role": "train",
+      "index": 13,
+      "candidate": "traffic:502:0:8",
+      "mmd2": 0.07314562365710589,
+      "mmd2_std": 0.0012542190689206045
+    },
+    {
+      "role": "train",
+      "index": 17,
+      "candidate": "electricity:294:0:8",
+      "mmd2": 0.075089366395786,
+      "mmd2_std": 0.001062502839130308
+    },
+    {
+      "role": "train",
+      "index": 12,
+      "candidate": "monash_pedestrian_counts:T4:0:8",
+      "mmd2": 0.07628733872607248,
+      "mmd2_std": 0.0011716171683267284
+    },
+    {
+      "role": "train",
+      "index": 4,
+      "candidate": "monash_pedestrian_counts:T3:0:8",
+      "mmd2": 0.07721303625764714,
+      "mmd2_std": 0.0010846394220311046
+    },
+    {
+      "role": "train",
+      "index": 5,
+      "candidate": "SWaT:AIT203:0:8",
+      "mmd2": 0.0935335547860315,
+      "mmd2_std": 0.005965369035104295
+    },
+    {
+      "role": "train",
+      "index": 18,
+      "candidate": "SWaT:FIT501:0:8",
+      "mmd2": 0.09696478272566764,
+      "mmd2_std": 0.001787835817842424
+    },
+    {
+      "role": "train",
+      "index": 11,
+      "candidate": "monash_wind_farms:T11:0:8",
+      "mmd2": 0.10564197799137293,
+      "mmd2_std": 0.0038243155396198106
+    },
+    {
+      "role": "train",
+      "index": 6,
+      "candidate": "PSM-data:feature_0:0:8",
+      "mmd2": 0.1118969871088907,
+      "mmd2_std": 0.008277835817340887
+    },
+    {
+      "role": "train",
+      "index": 19,
+      "candidate": "PSM-data:feature_2:0:8",
+      "mmd2": 0.11338911779098326,
+      "mmd2_std": 0.0019379036619547347
+    },
+    {
+      "role": "train",
+      "index": 7,
+      "candidate": "exchange_rate:4:0:8",
+      "mmd2": 0.1299530997475043,
+      "mmd2_std": 0.0029438345832792476
+    },
+    {
+      "role": "train",
+      "index": 9,
+      "candidate": "SWaT:P205:0:8",
+      "mmd2": 0.14484223277241792,
+      "mmd2_std": 0.004407184855583842
+    },
+    {
+      "role": "train",
+      "index": 20,
+      "candidate": "SWaT:AIT401:0:8",
+      "mmd2": 0.14810257177716654,
+      "mmd2_std": 0.0021564420785006306
+    },
+    {
+      "role": "train",
+      "index": 10,
+      "candidate": "SWaT:AIT501:0:8",
+      "mmd2": 0.14950073586195844,
+      "mmd2_std": 0.0018647918104520783
+    },
+    {
+      "role": "train",
+      "index": 21,
+      "candidate": "SWaT:P101:0:8",
+      "mmd2": 0.15560841630649597,
+      "mmd2_std": 0.003543911575456758
+    },
+    {
+      "role": "train",
+      "index": 8,
+      "candidate": "PSM-data:feature_3:0:8",
+      "mmd2": 0.16110379193712254,
+      "mmd2_std": 0.0033758139353966834
+    },
+    {
+      "role": "train",
+      "index": 22,
+      "candidate": "SWaT: MV303:0:8",
+      "mmd2": 0.16218593065599513,
+      "mmd2_std": 0.0026002513263639706
+    },
+    {
+      "role": "train",
+      "index": 23,
+      "candidate": "PSM-data:feature_1:0:8",
+      "mmd2": 0.16579575362103868,
+      "mmd2_std": 0.00314463886288942
+    },
+    {
+      "role": "train",
+      "index": 24,
+      "candidate": "SWaT:FIT504:0:8",
+      "mmd2": 0.16675488230673255,
+      "mmd2_std": 0.0011625936445479313
+    },
+    {
+      "role": "train",
+      "index": 25,
+      "candidate": "monash_wind_farms:T12:0:8",
+      "mmd2": 0.17231629975810003,
+      "mmd2_std": 0.0017709803952851882
+    },
+    {
+      "role": "train",
+      "index": 26,
+      "candidate": "exchange_rate:5:0:8",
+      "mmd2": 0.18487318810113842,
+      "mmd2_std": 0.0009380722304993032
+    },
+    {
+      "role": "train",
+      "index": 27,
+      "candidate": "SWaT:LIT301:0:8",
+      "mmd2": 0.213739386193733,
+      "mmd2_std": 0.017704166249680513
+    },
+    {
+      "role": "train",
+      "index": 28,
+      "candidate": "SWaT:LIT401:0:8",
+      "mmd2": 0.2363066581675829,
+      "mmd2_std": 0.004481662878102488
+    },
+    {
+      "role": "train",
+      "index": 29,
+      "candidate": "PSM-data:timestamp_(min):0:8",
+      "mmd2": 0.5823666452832743,
+      "mmd2_std": 0.012090760581992177
+    }
+  ],
+  "val": [
+    {
+      "role": "val",
+      "index": 0,
+      "candidate": "monash_oikolab_weather:T2:8:9",
+      "mmd2": 0.0024532973578283573,
+      "mmd2_std": 0.0009067897673310039
+    },
+    {
+      "role": "val",
+      "index": 1,
+      "candidate": "monash_pedestrian_counts:T10:8:9",
+      "mmd2": 0.022416996560560204,
+      "mmd2_std": 0.0008542040475215693
+    },
+    {
+      "role": "val",
+      "index": 2,
+      "candidate": "traffic:574:8:9",
+      "mmd2": 0.04019778542409415,
+      "mmd2_std": 0.000747631827760119
+    },
+    {
+      "role": "val",
+      "index": 3,
+      "candidate": "traffic:790:8:9",
+      "mmd2": 0.06044455595437663,
+      "mmd2_std": 0.0009716177853854306
+    },
+    {
+      "role": "val",
+      "index": 15,
+      "candidate": "electricity:267:8:9",
+      "mmd2": 0.07600037451550448,
+      "mmd2_std": 0.0009191746206818583
+    },
+    {
+      "role": "val",
+      "index": 14,
+      "candidate": "monash_pedestrian_counts:T3:8:9",
+      "mmd2": 0.07699565043143976,
+      "mmd2_std": 0.001325970589281988
+    },
+    {
+      "role": "val",
+      "index": 16,
+      "candidate": "electricity:187:8:9",
+      "mmd2": 0.07725055266894285,
+      "mmd2_std": 0.0008785863516701511
+    },
+    {
+      "role": "val",
+      "index": 13,
+      "candidate": "electricity:294:8:9",
+      "mmd2": 0.07760122864226877,
+      "mmd2_std": 0.0008579962436115589
+    },
+    {
+      "role": "val",
+      "index": 17,
+      "candidate": "monash_pedestrian_counts:T4:8:9",
+      "mmd2": 0.07993316691470569,
+      "mmd2_std": 0.001518527318192257
+    },
+    {
+      "role": "val",
+      "index": 4,
+      "candidate": "exchange_rate:1:8:9",
+      "mmd2": 0.081520348401048,
+      "mmd2_std": 0.005343688641797789
+    },
+    {
+      "role": "val",
+      "index": 12,
+      "candidate": "SWaT:FIT501:8:9",
+      "mmd2": 0.08921286221522773,
+      "mmd2_std": 0.0012161130698424888
+    },
+    {
+      "role": "val",
+      "index": 11,
+      "candidate": "exchange_rate:2:8:9",
+      "mmd2": 0.09070547725442393,
+      "mmd2_std": 0.0055921228009261905
+    },
+    {
+      "role": "val",
+      "index": 18,
+      "candidate": "weather:rain (mm):8:9",
+      "mmd2": 0.09148825892851459,
+      "mmd2_std": 0.0024228496793563693
+    },
+    {
+      "role": "val",
+      "index": 5,
+      "candidate": "exchange_rate:4:8:9",
+      "mmd2": 0.10358440451086023,
+      "mmd2_std": 0.001546260638049293
+    },
+    {
+      "role": "val",
+      "index": 19,
+      "candidate": "monash_wind_farms:T11:8:9",
+      "mmd2": 0.10899431307730487,
+      "mmd2_std": 0.004303734403178375
+    },
+    {
+      "role": "val",
+      "index": 6,
+      "candidate": "PSM-data:feature_0:8:9",
+      "mmd2": 0.11763560962900241,
+      "mmd2_std": 0.006136467093002529
+    },
+    {
+      "role": "val",
+      "index": 10,
+      "candidate": "PSM-data:feature_3:8:9",
+      "mmd2": 0.1261211584267802,
+      "mmd2_std": 0.0029058714988668163
+    },
+    {
+      "role": "val",
+      "index": 7,
+      "candidate": "PSM-data:feature_1:8:9",
+      "mmd2": 0.14209530432563844,
+      "mmd2_std": 0.005186983450763604
+    },
+    {
+      "role": "val",
+      "index": 20,
+      "candidate": "SWaT:AIT401:8:9",
+      "mmd2": 0.1512489902634414,
+      "mmd2_std": 0.002689523556590832
+    },
+    {
+      "role": "val",
+      "index": 9,
+      "candidate": "SWaT:P205:8:9",
+      "mmd2": 0.15268462866047358,
+      "mmd2_std": 0.0047873515279076755
+    },
+    {
+      "role": "val",
+      "index": 21,
+      "candidate": "SWaT:P101:8:9",
+      "mmd2": 0.15465601912366314,
+      "mmd2_std": 0.0038866953862884525
+    },
+    {
+      "role": "val",
+      "index": 8,
+      "candidate": "SWaT:AIT501:8:9",
+      "mmd2": 0.15489216189895685,
+      "mmd2_std": 0.0006371429240229318
+    },
+    {
+      "role": "val",
+      "index": 22,
+      "candidate": "SWaT: MV303:8:9",
+      "mmd2": 0.16177847497627745,
+      "mmd2_std": 0.0037433221781565397
+    },
+    {
+      "role": "val",
+      "index": 23,
+      "candidate": "SWaT:FIT504:8:9",
+      "mmd2": 0.16359594698469476,
+      "mmd2_std": 0.0009687286141710959
+    },
+    {
+      "role": "val",
+      "index": 24,
+      "candidate": "monash_wind_farms:T12:8:9",
+      "mmd2": 0.18039373801689443,
+      "mmd2_std": 0.002611638202920615
+    },
+    {
+      "role": "val",
+      "index": 25,
+      "candidate": "exchange_rate:5:8:9",
+      "mmd2": 0.18809079969309395,
+      "mmd2_std": 0.0019349406185113342
+    },
+    {
+      "role": "val",
+      "index": 27,
+      "candidate": "monash_kdd_cup_2018:T217:8:9",
+      "mmd2": 0.21157021250779262,
+      "mmd2_std": 0.01455953222974445
+    },
+    {
+      "role": "val",
+      "index": 26,
+      "candidate": "SWaT:LIT301:8:9",
+      "mmd2": 0.21344178713752454,
+      "mmd2_std": 0.01905878140742413
+    },
+    {
+      "role": "val",
+      "index": 28,
+      "candidate": "SWaT:LIT401:8:9",
+      "mmd2": 0.23242650164858691,
+      "mmd2_std": 0.01683091488602964
+    },
+    {
+      "role": "val",
+      "index": 29,
+      "candidate": "PSM-data:timestamp_(min):8:9",
+      "mmd2": 0.5822024260805394,
+      "mmd2_std": 0.017914380893545783
+    }
+  ]
+}

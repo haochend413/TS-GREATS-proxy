@@ -5,9 +5,9 @@ scatter. Both throw away what a grid is for — the shape of each row and each
 column — so a corpus that only helps against certain val blocks, or a val block
 that ruins every corpus, is invisible in them.
 
-This stage draws the grid itself. Nothing is trained and nothing is measured: it
-reads the `results.json` each cell already wrote and plots the number every arm
-is judged by.
+This stage draws the grid itself. Nothing is trained: it ranks sources by
+full-window distance to the fixed test, then reads the `results.json` each cell
+already wrote and plots the number every arm is judged by.
 
     matrix_by_train.png   one panel per training corpus, x = the val blocks
     matrix_by_val.png     one panel per val block,       x = the corpora
@@ -29,6 +29,7 @@ neighbour is a real statement rather than a difference of scaling.
 """
 
 import os
+import csv
 
 import numpy as np
 
@@ -36,11 +37,15 @@ from ..config import Config
 from ..spec import sel_name, slug
 from . import io
 from . import sweep as sweep_stage
+from . import matrix_order
 from .plots import _color
 
 # Drawn in this order when present, so `random` — the null every other arm is
 # read against — is underneath the arms being judged.
-ARM_ORDER = ['full', 'random', 'greats', 'mmd_batch', 'mmd_val', 'attr_val']
+ARM_ORDER = ['full', 'random', 'greats', 'mmd_batch', 'mmd_val',
+             'mmd_val_history_norm', 'wasserstein_val_history_norm',
+             'mmd_val_no_window_norm', 'wasserstein_val',
+             'wasserstein_val_no_window_norm', 'wasserstein_batch', 'attr_val']
 
 
 # ---------------------------------------------------------------------------
@@ -56,7 +61,7 @@ def summary_key(summary, metric):
 
 
 def read_grid(doc, trains=None, vals=None, max_trains=None, max_vals=None,
-              summary='selected'):
+              summary='selected', seeds=None):
     """({train names}, {val names}, {(train, val): runs}, [cells with nothing]).
 
     Cells are enumerated exactly as `sweep` enumerates them — same cross
@@ -86,7 +91,13 @@ def read_grid(doc, trains=None, vals=None, max_trains=None, max_vals=None,
             missing.append({'cell': i, 'train': tn, 'val': vn,
                             'why': f'no {artifact} in {cfg.out_dir}'})
             continue
-        rows[(tn, vn)] = {'cell': i, 'out_dir': cfg.out_dir, 'runs': res['runs']}
+        selected = (res['runs'] if seeds is None else
+                    [r for r in res['runs'] if r.get('seed', 0) in seeds])
+        if not selected:
+            missing.append({'cell': i, 'train': tn, 'val': vn,
+                            'why': f'no runs for seeds {seeds} in {cfg.out_dir}'})
+            continue
+        rows[(tn, vn)] = {'cell': i, 'out_dir': cfg.out_dir, 'runs': selected}
 
     if max_trains:
         train_names = train_names[:int(max_trains)]
@@ -368,12 +379,22 @@ def delta_agreement(delta, pair, train_names, val_names, table=None, base=None):
     removed — see `_split_baseline`, and read the two together.
     """
     a, b = (delta[pair[0]]['mean'], delta[pair[1]]['mean'])
+    def case(name, x, y):
+        ok = np.isfinite(x) & np.isfinite(y)
+        n = int(ok.sum())
+        result = spearman(x, y)
+        if result is not None:
+            return {'name': name, 'reason': None, **result}
+        reason = ('fewer than 4 paired cells' if n < 4 else
+                  'constant gains for one or both methods')
+        return {'name': name, 'n': n, 'spearman': None, 'p': None,
+                'pearson': None, 'reason': reason}
     out = {
         'arms': list(pair),
         'overall': spearman(a, b),
-        'per_train': [{'name': t, **(spearman(a[i], b[i]) or {})}
+        'per_train': [case(t, a[i], b[i])
                       for i, t in enumerate(train_names)],
-        'per_val': [{'name': v, **(spearman(a[:, j], b[:, j]) or {})}
+        'per_val': [case(v, a[:, j], b[:, j])
                     for j, v in enumerate(val_names)],
     }
     if table is not None and base is not None:
@@ -451,11 +472,86 @@ def plot_delta_spearman(doc, path, pair, dpi=130):
 
     fig.suptitle(f'do {pair[0]} and {pair[1]} help in the same places?   |   '
                  f'model {doc["model"]}   |   both measured as '
-                 f'(arm − {doc["baseline"]}) on test {doc["metric"]}',
+                 f'(arm − {doc["baseline"]}) on test {doc["metric"]}'
+                 + (f'   |   seeds {doc["seeds"]}'
+                    if doc.get('seeds') is not None else ''),
                  fontsize=11)
     fig.savefig(path, dpi=dpi, bbox_inches='tight')
     plt.close(fig)
     return os.path.basename(path)
+
+
+def plot_case_spearman(doc, path, panel_axis, dpi=130):
+    """One paired-gain scatter per fixed train (0) or fixed validation (1)."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+
+    agreement = doc['delta_spearman']
+    pair = agreement['arms']
+    a, b = (doc['_delta'][arm]['mean'] for arm in pair)
+    rows = agreement['per_train' if panel_axis == 0 else 'per_val']
+    nrow, ncol = _grid_shape(len(rows))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(3.5*ncol, 3.0*nrow+1),
+                             squeeze=False, layout='constrained')
+    for i, row in enumerate(rows):
+        ax = axes.flat[i]
+        x = a[i, :] if panel_axis == 0 else a[:, i]
+        y = b[i, :] if panel_axis == 0 else b[:, i]
+        ok = np.isfinite(x) & np.isfinite(y)
+        ax.axhline(0, color='#aaaaaa', lw=.7)
+        ax.axvline(0, color='#aaaaaa', lw=.7)
+        ax.scatter(x[ok], y[ok], s=26, color='#2E7D32', alpha=.8)
+        if ok.any():
+            lim = max(1e-12, float(np.max(np.abs(np.r_[x[ok], y[ok]])))*1.15)
+            ax.plot([-lim, lim], [-lim, lim], '--', color='#777777', lw=.8)
+            ax.set_xlim(-lim, lim)
+            ax.set_ylim(-lim, lim)
+        if row.get('spearman') is None:
+            note = f"Spearman undefined | n={row['n']}\n{row['reason']}"
+        else:
+            note = f"Spearman {row['spearman']:+.3f} | p={row['p']:.3g} | n={row['n']}"
+        ax.set_title(row['name']+'\n'+note, fontsize=7)
+        ax.set_xlabel(f"{pair[0]} − {doc['baseline']} test {doc['metric']}", fontsize=7)
+        ax.set_ylabel(f"{pair[1]} − {doc['baseline']} test {doc['metric']}", fontsize=7)
+        ax.tick_params(labelsize=7)
+        ax.grid(alpha=.2)
+    for ax in list(axes.flat)[len(rows):]:
+        ax.set_visible(False)
+    setting = 'one training source, all validation sources' if panel_axis == 0 else 'one validation source, all training sources'
+    fig.suptitle(f"{setting}\n{doc['model']} | {doc['summary']} checkpoint | "
+                 f"{pair[0]} vs {pair[1]} | negative delta = improvement", fontsize=11)
+    fig.savefig(path, dpi=dpi, bbox_inches='tight')
+    plt.close(fig)
+    return os.path.basename(path)
+
+
+def write_case_spearman(doc, root):
+    """Export overall and per-case statistics beside the matrix JSON."""
+    agreement = doc.get('delta_spearman')
+    if not agreement:
+        return None
+    pair = agreement['arms']
+    fields = ['model', 'summary', 'test_metric', 'baseline', 'x_arm', 'y_arm',
+              'scope', 'name', 'spearman', 'p', 'pearson', 'n', 'reason']
+    path = os.path.join(root, f"matrix_spearman_cases__{doc['tag']}.csv")
+    with open(path, 'w', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        overall = agreement['overall']
+        if overall is None:
+            x, y = (np.asarray(doc['delta'][arm], dtype=float) for arm in pair)
+            n = int((np.isfinite(x) & np.isfinite(y)).sum())
+            overall = {'n': n, 'reason': 'fewer than 4 paired cells' if n < 4 else
+                       'constant gains for one or both methods'}
+        for scope, rows in [('overall', [dict(name='all cells', **overall)]),
+                            ('fixed_train', agreement['per_train']),
+                            ('fixed_val', agreement['per_val'])]:
+            for row in rows:
+                writer.writerow({'model': doc['model'], 'summary': doc['summary'],
+                                 'test_metric': doc['metric'], 'baseline': doc['baseline'],
+                                 'x_arm': pair[0], 'y_arm': pair[1], 'scope': scope, **row})
+    return path
 
 
 def plot_delta_spearman_overall(doc, path, pair, dpi=150):
@@ -520,22 +616,28 @@ def draw(doc, root, dpi=130, free_y=False):
     base, metric, t, m = (doc['baseline'], doc['metric'], doc['test'],
                           doc['model'])
     # Keep the summary in the name so the artifact states exactly what it plots.
-    tag = f'{slug(m)}__{doc["summary"]}'
+    tag = doc['tag']
+    seed_note = (f'   |   seeds {doc["seeds"]}'
+                 if doc.get('seeds') is not None else '')
     what = (f'model {m}   |   test {metric} of the {doc["summary"]}-epoch '
-            f'model   |   test {t}')
+            f'model   |   test {t}{seed_note}')
+    ordering = doc.get('ordering', {}).get('metric', 'config')
+    order_note = ('' if ordering == 'config' else
+                  f' (increasing {"MMD²" if ordering == "mmd" else "Wasserstein W₂"} to test)')
+    what += order_note
     made = [
         _panels(table, tn, vn,
                 os.path.join(fig_dir, f'matrix_by_train__{tag}.png'),
                 0, base,
                 'one panel per TRAINING CORPUS — every validation block along x'
                 f'\n{what}   |   {len(tn)} corpora × {len(vn)} vals',
-                'validation block', f'test {metric}', not free_y, dpi),
+                'validation block' + order_note, f'test {metric}', not free_y, dpi),
         _panels(table, vn, tn,
                 os.path.join(fig_dir, f'matrix_by_val__{tag}.png'),
                 1, base,
                 'one panel per VALIDATION BLOCK — every training corpus along x'
                 f'\n{what}   |   {len(vn)} vals × {len(tn)} corpora',
-                'training corpus', f'test {metric}', not free_y, dpi),
+                'training corpus' + order_note, f'test {metric}', not free_y, dpi),
     ]
     if not delta:
         return made
@@ -548,7 +650,7 @@ def draw(doc, root, dpi=130, free_y=False):
     # leaves the effect and nothing else, and puts every panel on one axis
     # around zero.
     dwhat = (f'model {m}   |   (arm − {base}) on test {metric}, '
-             f'{doc["summary"]} epoch   |   test {t}')
+             f'{doc["summary"]} epoch   |   test {t}{seed_note}')
     made += [
         _panels(delta, tn, vn,
                 os.path.join(fig_dir, f'matrix_delta_by_train__{tag}.png'),
@@ -556,7 +658,7 @@ def draw(doc, root, dpi=130, free_y=False):
                 'GAIN OVER BASELINE, one panel per TRAINING CORPUS — every '
                 f'validation block along x\n{dwhat}   |   below 0 = guiding '
                 f'beat {base}',
-                'validation block', f'test {metric} − {base}', not free_y, dpi,
+                'validation block' + order_note, f'test {metric} − {base}', not free_y, dpi,
                 hline=0.0),
         _panels(delta, vn, tn,
                 os.path.join(fig_dir, f'matrix_delta_by_val__{tag}.png'),
@@ -564,13 +666,16 @@ def draw(doc, root, dpi=130, free_y=False):
                 'GAIN OVER BASELINE, one panel per VALIDATION BLOCK — every '
                 f'training corpus along x\n{dwhat}   |   below 0 = guiding '
                 f'beat {base}',
-                'training corpus', f'test {metric} − {base}', not free_y, dpi,
+                'training corpus' + order_note, f'test {metric} − {base}', not free_y, dpi,
                 hline=0.0),
     ]
     if doc.get('delta_spearman'):
         made.append(plot_delta_spearman(
             doc, os.path.join(fig_dir, f'matrix_delta_spearman__{tag}.png'),
             doc['delta_spearman']['arms'], dpi))
+        for axis, suffix in [(0, 'by_train'), (1, 'by_val')]:
+            made.append(plot_case_spearman(
+                doc, os.path.join(fig_dir, f'matrix_spearman_{suffix}__{tag}.png'), axis, dpi))
     return made
 
 
@@ -599,7 +704,7 @@ def print_summary(doc):
     agr = doc.get('delta_spearman')
     if agr and agr.get('overall'):
         o, (x, y) = agr['overall'], agr['arms']
-        pos = [g['spearman'] for g in agr['per_train'] if 'spearman' in g]
+        pos = [g['spearman'] for g in agr['per_train'] if g.get('spearman') is not None]
         sp = agr.get('overall_split_baseline')
         print(f'\n  do ({x} − {base}) and ({y} − {base}) agree cell by cell?'
               f'\n    spearman {o["spearman"]:+.3f}   pearson '
@@ -613,9 +718,9 @@ def print_summary(doc):
     print(line, flush=True)
 
 
-def run(doc, cfg, out_dir=None, trains=None, vals=None, arms=None,
+def run(doc, cfg, out_dir=None, trains=None, vals=None, arms=None, seeds=None,
         summary=None, baseline='random', delta_arms=None, max_trains=None,
-        max_vals=None, dpi=130, free_y=False):
+        max_vals=None, dpi=130, free_y=False, sort_by='auto'):
     """Read every cell of the grid, then draw it panelled both ways round."""
     root = out_dir or os.path.join(os.path.dirname(cfg.shared_dir), '_sweep')
     io.ensure(root)
@@ -623,8 +728,60 @@ def run(doc, cfg, out_dir=None, trains=None, vals=None, arms=None,
     summary = summary or cfg.report.get('summary', 'selected')
     key = summary_key(summary, metric)
 
+    seeds = sorted(set(int(s) for s in seeds)) if seeds is not None else None
     tn, vn, rows, missing = read_grid(doc, trains, vals, max_trains, max_vals,
-                                      summary)
+                                      summary, seeds)
+    available = {r['arm'] for got in rows.values() for r in got['runs']}
+    use = set(arms) if arms else available
+    if sort_by == 'auto':
+        # An explicit agreement pair identifies the comparison being plotted.
+        comparison = set(delta_arms) if delta_arms else use
+        metrics = [metric for metric in ('mmd', 'wasserstein')
+                   if any(proxy in comparison for proxy in
+                          (metric + '_val', metric + '_val_no_window_norm',
+                           metric + '_val_history_norm'))]
+        if not metrics and 'mmd_batch' in comparison:
+            metrics = ['mmd']
+    elif sort_by == 'config':
+        metrics = []
+    elif sort_by in ('mmd', 'wasserstein'):
+        metrics = [sort_by]
+    else:
+        raise ValueError('sort_by must be auto, config, mmd, or wasserstein')
+    scores, definition = (matrix_order.measure(doc, cfg, tn, vn, metrics, root)
+                          if metrics else ({}, {}))
+    made = {}
+    for ordering in metrics or [None]:
+        trains_ordered = matrix_order.ordered(tn, 'train', ordering, scores) if ordering else tn
+        vals_ordered = matrix_order.ordered(vn, 'val', ordering, scores) if ordering else vn
+        ordering_info = {'metric': ordering or 'config', 'direction': 'ascending',
+                         **definition,
+                         'train_distances': {t: scores[('train', t)][ordering] for t in trains_ordered}
+                                            if ordering else {},
+                         'val_distances': {v: scores[('val', v)][ordering] for v in vals_ordered}
+                                          if ordering else {}}
+        destination = (os.path.join(root, 'comparisons', ordering + '_val',
+                                   slug(str(cfg.model.get('name', 'cats'))))
+                       if len(metrics) > 1 else root)
+        pair = delta_arms
+        if pair is None and ordering:
+            proxy = ordering + '_val'
+            if proxy not in use and proxy + '_no_window_norm' in use:
+                proxy += '_no_window_norm'
+            elif proxy not in use and proxy + '_history_norm' in use:
+                proxy += '_history_norm'
+            if 'greats' in use and proxy in use:
+                pair = ['greats', proxy]
+        made[ordering or 'config'] = _write_matrix(
+            cfg, destination, trains_ordered, vals_ordered, rows, missing,
+            key, arms, seeds, summary, baseline, pair, dpi, free_y, ordering_info)
+    return next(iter(made.values())) if len(made) == 1 else made
+
+
+def _write_matrix(cfg, root, tn, vn, rows, missing, key, arms, seeds, summary,
+                  baseline, delta_arms, dpi, free_y, ordering):
+    io.ensure(root)
+    metric = cfg.report['metric']
     table = tabulate(tn, vn, rows, key, arms)
     if baseline not in table:
         baseline = list(table)[0]
@@ -645,12 +802,16 @@ def run(doc, cfg, out_dir=None, trains=None, vals=None, arms=None,
                  if len(pair) == 2 else None)
 
     model = str(cfg.model.get('name', 'cats'))
+    tag = f'{slug(model)}__{summary}'
+    if seeds is not None:
+        tag += '__seeds' + '-'.join(map(str, seeds))
     out = {
         'model': model,
         'metric': metric, 'summary': summary, 'key': key,
+        'seeds': seeds, 'tag': tag,
         'baseline': baseline, 'arms': list(table),
         'test': sel_name(cfg.test_sel),
-        'trains': tn, 'vals': vn,
+        'trains': tn, 'vals': vn, 'ordering': ordering,
         'n_cells_read': len(rows),
         'holes': missing,
         'loss': {a: table[a]['mean'].tolist() for a in table},
@@ -666,7 +827,8 @@ def run(doc, cfg, out_dir=None, trains=None, vals=None, arms=None,
                 'cells_won': wins(table, a, baseline)}
             for a in table if a != baseline},
     }
-    p = io.write(root, f'matrix__{slug(model)}__{summary}.json', out)
+    p = io.write(root, f'matrix__{tag}.json', out)
+    write_case_spearman(out, root)
     out['_table'] = table          # arrays for the figures; not part of the file
     out['_delta'] = delta
     print_summary(out)

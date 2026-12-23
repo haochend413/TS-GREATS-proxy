@@ -9,6 +9,7 @@ from .base import BatchSelector, PoolSelector
 
 class WassersteinPoolSelector(PoolSelector):
     name, reads_val = 'wasserstein_val', True
+    representation = None
 
     def __init__(self, ratio=0.5, seed=0, against='val', target_seed=0,
                  max_cost_mb=512):
@@ -30,17 +31,31 @@ class WassersteinPoolSelector(PoolSelector):
     def select_pool(self, ctx):
         if self._preset is not None:
             return self._preset, None
+        if self.representation is not None:
+            ctx = ctx.with_representation(self.representation)
         R, keep = ctx.pool_repr()
         out = select(R, ctx.target('val'), self.ratio, self.target_seed,
                      self.max_cost_mb)
         self.result = {k: v for k, v in out.items() if k != 'positions'}
+        self.result.update(repr=ctx.repr_name, on=ctx.cfg.distance['on'])
         self.result['target_positions'] = out['target_positions'].tolist()
         return keep[out['positions']], None
 
     def info(self):
         return {**super().info(), 'ratio': self.ratio,
                 'target_seed': self.target_seed, 'max_cost_mb': self.max_cost_mb,
+                **({'repr': self.representation} if self.representation else {}),
                 **(self.result or {})}
+
+
+class WassersteinNoWindowNormSelector(WassersteinPoolSelector):
+    name = 'wasserstein_val_no_window_norm'
+    representation = 'raw'
+
+
+class WassersteinHistoryNormSelector(WassersteinPoolSelector):
+    name = 'wasserstein_val_history_norm'
+    representation = 'history'
 
 
 class WassersteinBatchSelector(BatchSelector):

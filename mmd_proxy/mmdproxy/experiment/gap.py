@@ -81,10 +81,12 @@ def run(cfg, bundle, out_dir=None, force=False):
     return doc
 
 
-def gamma_from(out_dir, fallback=None):
-    """The shared bandwidth `gap` fitted, or `fallback` when it has not run."""
-    doc = io.read(out_dir, 'gap.json')
+def gamma_from(out_dir, fallback=None, cfg=None):
+    """Use a pinned bandwidth, otherwise read a compatible gap-stage cache."""
+    if fallback is not None:
+        return float(fallback), 'configured distance.gamma'
+    doc = (io.check_fingerprint(out_dir, 'gap.json', cfg, 'data_fingerprint')
+           if cfg is not None else io.read(out_dir, 'gap.json'))
     if doc and np.isfinite(doc.get('gamma', np.nan)):
         return float(doc['gamma']), 'gap.json'
-    return fallback, ('configured distance.gamma (no gap.json)'
-                      if fallback is not None else 'not available (no gap.json)')
+    return None, 'not available (no gap.json)'

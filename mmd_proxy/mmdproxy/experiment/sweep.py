@@ -196,6 +196,34 @@ def grid_gamma(doc, root, force=False):
     d = doc.get('distance') or {}
     if d.get('gamma') is not None:
         return float(d['gamma']), 'pinned in the config'
+    if (doc.get('data') or {}).get('prepared_root'):
+        import json
+        from pathlib import Path
+        from ..data.prepared import load_manifest, prepared_representations
+        manifest = load_manifest(doc['data']['prepared_root'])
+        saved = json.loads((Path(doc['data']['prepared_root']) / manifest['config_file']).read_text())
+        if all(d.get(k, default) == saved['distance'].get(k, default)
+               for k, default in (('repr', 'revin'), ('on', 'xy'))):
+            return float(manifest['gamma']), 'fitted during data generation'
+        # Prepared arrays contain dataset-scaled values, not representations.
+        # A representation change can reuse the arrays, but not their old
+        # automatically fitted kernel bandwidth.
+        from ..distance import shared_gamma
+        trains, vals, _ = _axis_sels(doc)
+        key = {'prepared_id': manifest['dataset_id'],
+               'repr': d.get('repr', 'revin'), 'on': d.get('on', 'xy'),
+               'pool': d.get('pool', 2000), 'seed': d.get('seed', 0), 'cap': 4000,
+               'selectors': [sel_name(x) for x in trains + vals]}
+        cached = io.read(root, 'kernel.json')
+        if cached and not force and cached.get('key') == key:
+            return float(cached['gamma']), f'cached in {io.path(root, "kernel.json")}'
+        reps = [R for selectors, role in ((trains, 'train'), (vals, 'val'))
+                for _, R in prepared_representations(selectors, role, doc, key['pool'])]
+        gamma = float(shared_gamma(reps, key['seed'], cap=key['cap']))
+        io.ensure(root)
+        io.write(root, 'kernel.json', {'gamma': gamma, 'key': key,
+                                     'n_fitted_on': len(reps), 'skipped': []})
+        return gamma, 'fitted on prepared train + validation with the new representation'
 
     from ..data.series import load_series
     from ..data.windows import MultiSpanDataset, SpanDataset
@@ -283,7 +311,7 @@ def _results_root(cell_doc):
 def run(doc, stages=('gap', 'subset'), indices=None, trains=None, vals=None,
         limit=None, dry_run=False, arms=None, seeds=None, states=('init', 1, 5),
         probe_batches=40, force=False, log_every=0, no_distribution=False,
-        keep_going=True, plot_every=1):
+        keep_going=True, plot_every=1, resume=False):
     """Run a sweep with an automatic append-only console log."""
     chosen = select_cells(cells(doc), indices, trains, vals, limit)
     if not chosen:
@@ -298,7 +326,8 @@ def run(doc, stages=('gap', 'subset'), indices=None, trains=None, vals=None,
             print(f'live log -> {log_path}', flush=True)
             return _run(doc, stages, indices, trains, vals, limit, dry_run,
                         arms, seeds, states, probe_batches, force, log_every,
-                        no_distribution, keep_going, plot_every, chosen, root)
+                        no_distribution, keep_going, plot_every, resume,
+                        chosen, root)
     except BaseException as e:
         # KeyboardInterrupt is deliberately included: a monitor should say the
         # run stopped instead of leaving a permanently "running" status file.
@@ -318,7 +347,7 @@ def _now():
 def _run(doc, stages=('gap', 'subset'), indices=None, trains=None, vals=None,
          limit=None, dry_run=False, arms=None, seeds=None, states=('init', 1, 5),
          probe_batches=40, force=False, log_every=0, no_distribution=False,
-         keep_going=True, plot_every=1, chosen=None, root=None):
+         keep_going=True, plot_every=1, resume=False, chosen=None, root=None):
     """Run `stages` over the selected cells, then write the aggregate."""
     bad = [s for s in stages if s not in STAGES]
     if bad:
@@ -398,11 +427,11 @@ def _run(doc, stages=('gap', 'subset'), indices=None, trains=None, vals=None,
                 def training_progress(event):
                     current = {'cell': i, 'name': name, 'stage': 'train'}
                     current.update(event)
-                    if event.get('event') == 'run_completed':
+                    if event.get('event') in ('run_completed', 'run_skipped'):
                         live['training_runs_completed'] += 1
                     save_live(current=current)
                 train_stage.run(cfg, bundle, cfg.out_dir, arms, seeds,
-                                progress=training_progress)
+                                progress=training_progress, resume=resume)
             if 'last_eval' in stages:
                 save_live(current={'cell': i, 'name': name,
                                    'stage': 'last_eval'})
@@ -477,13 +506,12 @@ def _cell_row(i, name, cfg):
             got = (s.get('subsets') or {}).get(k) or {}
             row[f'{k}_closed_to_val'] = got.get('closed_to_val')
     rep = io.read(cfg.out_dir, 'report.json')
-    # Training writes results after every (arm, seed), before the report stage.
-    # Derive the outcome directly so the live sweep plot can advance as soon as
-    # a cell has comparable arms, without waiting for a later report command.
-    if not rep:
-        results = io.read(cfg.out_dir, 'results.json')
-        outcome = report_stage.outcomes(cfg, results) if results else None
-        rep = {'outcome': outcome} if outcome else None
+    # Training writes results after every (arm, seed). Prefer their current
+    # outcomes over a report that may predate newly trained arms.
+    results = io.read(cfg.out_dir, 'results.json')
+    outcome = report_stage.outcomes(cfg, results) if results else None
+    if outcome:
+        rep = dict(rep or {}, outcome=outcome)
     if rep:
         o = rep.get('outcome') or {}
         for arm, cell in (o.get('arms') or {}).items():
@@ -566,6 +594,10 @@ def aggregate(doc, done, failed=(), out_dir=None, quiet=False):
         # what would make the whole grid unnecessary next time.
         'correlations': {
             'mmd_val_gain_vs_greats_gain': _corr(rows, 'gain_mmd_val', 'gain_greats'),
+            'mmd_val_no_window_norm_gain_vs_greats_gain': _corr(
+                rows, 'gain_mmd_val_no_window_norm', 'gain_greats'),
+            'wasserstein_val_no_window_norm_gain_vs_greats_gain': _corr(
+                rows, 'gain_wasserstein_val_no_window_norm', 'gain_greats'),
         },
     }
     io.write(root, 'sweep.json', summary)

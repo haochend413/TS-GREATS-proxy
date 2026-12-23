@@ -48,6 +48,10 @@ windows, which is the whole experiment.
 | `mmd_val` | once, offline | MMD²-minimum subset of the corpus vs val | val |
 | `wasserstein_val` | once, offline | balanced-target Wasserstein-2 matching | val |
 | `wasserstein_batch` | per batch | balanced-target Wasserstein-2 matching | val |
+| `mmd_val_no_window_norm` | once, offline | MMD selection without per-window normalization | val |
+| `wasserstein_val_no_window_norm` | once, offline | Wasserstein selection without per-window normalization | val |
+| `mmd_val_history_norm` | once, offline | MMD with history-only normalization statistics | val |
+| `wasserstein_val_history_norm` | once, offline | Wasserstein with history-only normalization statistics | val |
 
 `greats` and `mmd_val` are the two the question is about. `random` is the null;
 `full` says what selection costs; and
@@ -61,6 +65,81 @@ backward compatibility. Add `--greats_diversity` (or
 paper's identity-Hessian greedy correction (`diversity_weight=1.0`). Use a
 different `--out_dir` from a raw-GREATS run: the selected windows and trained
 models are different experiments.
+
+## Distance selection without window normalization
+
+Use the separate methods `mmd_val_no_window_norm` and
+`wasserstein_val_no_window_norm` to select on dataset-standardized windows
+without extra per-window normalization. The original `mmd_val` and
+`wasserstein_val` continue using the configured representation (`revin` by
+default). The new methods force `raw` only within their own selectors, so all
+four methods can coexist in the same results folder. There is no global
+`--no-window-norm` flag.
+
+For a single experiment, the `train` stage can choose its subsets directly:
+
+```bash
+python run.py train --config configs/cross_domain.json \
+  --arms mmd_val_no_window_norm wasserstein_val_no_window_norm --resume
+```
+
+For the frozen grid, from the repository root:
+
+```bash
+python mmd_proxy/tools/train_grid.py \
+  --config mmd_proxy/configs/grid_8x8_training.json \
+  --methods mmd_val_no_window_norm wasserstein_val_no_window_norm \
+  --output results/grid_8x8_proxy_4536_504_504 --stages train --resume
+```
+
+These method names also work in config `selection.arms`, `all`, `subset`,
+`sweep`, and `run_grid_8x8_proxy.sh --methods ...`. To resume every method at
+once, list the existing and new methods together: completed method/seed runs
+are skipped. Selecting only the new methods also retains earlier results.
+Use the same models, training settings, prepared data, and results root as the
+existing experiment. Dataset or optimizer changes still fail fingerprint checks.
+
+Dataset scaling, model normalization, training inputs, and GREATS scoring stay
+unchanged. The global `distance.repr` and shared/pinned MMD bandwidth are
+preserved; the additional MMD arm changes only its window representation.
+Wasserstein does not use a kernel bandwidth. Method-specific options inherit
+the base method's options and can be overridden under their own names.
+
+`subsets.json` gains separate entries for the new methods, each recording
+`repr=raw`. Their checkpoints use their full method names, and their metrics
+are appended to the existing `results.json`. The raw MMD attraction is stored
+separately as `attraction_val_no_window_norm.npz`; existing selections and
+attraction files are retained. Reports and matrices include the new methods.
+Distribution diagnostics continue to use the experiment's configured
+representation as a common ruler for all methods; the report records that
+representation explicitly.
+
+## History-only normalization methods
+
+`mmd_val_history_norm` and `wasserstein_val_history_norm` normalize each
+example's history and future using the historical input's per-channel mean and
+population variance (`sqrt(var + 1e-5)`). Future values never determine these
+statistics. If `distance.on` is `x` or `y`, normalization still uses the full
+history before choosing the requested coordinates.
+
+These are additional selection methods: training inputs, model normalization,
+the shared/pinned MMD bandwidth, and the global diagnostic representation stay
+unchanged. They inherit options from `mmd_val` / `wasserstein_val`, store their
+own subset entries and checkpoints, and can extend existing results with
+`--resume`. The MMD attraction cache is `attraction_val_history_norm.npz`.
+
+```bash
+python mmd_proxy/tools/train_grid.py \
+  --config mmd_proxy/configs/grid_8x8_training.json \
+  --models cats dlinear lsinet semixer timexer mlf pdf \
+  --methods mmd_val_history_norm wasserstein_val_history_norm \
+  --output results/grid_8x8_proxy_4536_504_504 \
+  --stages train --resume --reuse-shared-data
+```
+
+The command above is run from the repository root. As with the other variants,
+distribution diagnostic plots use the experiment's configured representation
+as a common comparison; the selector records its own `repr=history` separately.
 
 ## The stages
 
@@ -195,12 +274,81 @@ scatter, which throws away the thing a grid is for — the shape of each row and
 each column. A corpus that only helps against certain val blocks, or a val block
 that ruins every corpus, is invisible in both.
 
-`matrix` draws the grid. It trains nothing and measures nothing: it reads the
-`results.json` every cell already wrote.
+`matrix` draws the grid from saved `results.json` files. It trains nothing.
+Proxy comparisons order training and validation sources independently by
+increasing distance to the fixed test: MMD² for MMD graphs, Wasserstein W₂ for
+Wasserstein graphs. Both panel order and categorical x-axis order follow these
+rankings in raw-loss, delta, and per-source correlation figures. Losses, paired
+seed differences, and correlations retain their original values.
+
+The distances use all configured used windows and the same representation,
+kernel, and exact distance definitions as `tools/plot_grid_data.py`. Frozen-data
+distances are cached for reuse across models and recorded with the axis order
+in each matrix JSON. `--sort-by config` restores config order; `--sort-by mmd`
+or `--sort-by wasserstein` explicitly chooses one distance. The default `auto`
+uses `--delta_arms` when supplied, otherwise the proxy arms being plotted.
+When both proxies are included, it writes separate versions under
+`_sweep/comparisons/{mmd_val,wasserstein_val}/<model>/`, each containing its own
+`figures/` directory and matrix JSON. A single-proxy command keeps the usual
+`_sweep/figures/` destination.
 
 ```bash
 python run.py matrix --config configs/grid_study.json     # seconds, no GPU
 ```
+
+For the frozen 8×8 experiment, from the repository root:
+
+```bash
+python mmd_proxy/run.py matrix \
+  --config mmd_proxy/configs/grid_8x8_training.json \
+  --set model.name=dlinear --seeds 0 \
+  --arms random greats mmd_val wasserstein_val
+```
+
+Repeat with `--set model.name=cats` for CATS. The first call computes source
+distances; subsequent calls reuse the frozen-data distance cache.
+
+Matrix generation also writes two per-case scatter figures:
+
+- `matrix_spearman_by_train__<tag>.png`: one panel per fixed training source,
+  comparing GREATS and proxy deltas across all available validation sources.
+- `matrix_spearman_by_val__<tag>.png`: one panel per fixed validation source,
+  comparing those deltas across all available training sources.
+
+The statistic is Spearman between `(greats − random)` and `(proxy − random)`
+test losses, matching the overall agreement calculation. Baseline differences
+are paired by seed and then averaged within each cell. Each panel reports rho,
+p-value, and the number of paired finite cells; fewer than four paired cells
+or constant gains produce an explicit undefined result. In a complete 8×8 grid,
+each per-case correlation uses eight cells. Point positions show gains, while
+the panels follow the existing distance ordering. The original summary bars
+remain available.
+
+`matrix_spearman_cases__<tag>.csv` beside each matrix JSON contains the overall,
+fixed-train, and fixed-validation statistics, including undefined reasons. The
+same statistics are under `delta_spearman.per_train` and `.per_val` in the JSON.
+With both proxies present, MMD and Wasserstein each get their own outputs.
+`--delta_arms ARM ARM` can select a different two-method comparison.
+
+For every supported single-channel model and all four experiment methods, using
+the already-evaluated last checkpoints:
+
+```bash
+for model in cats dlinear lsinet semixer timexer mlf pdf; do
+  python mmd_proxy/run.py matrix \
+    --config mmd_proxy/configs/grid_8x8_training.json \
+    --out_dir results/grid_8x8_proxy_4536_504_504 \
+    --set model.name="$model" --seeds 0 \
+    --arms random greats mmd_val wasserstein_val \
+    --summary last
+done
+```
+
+Use `--summary selected` for validation-selected checkpoints, or omit `--seeds`
+to average all available seeds. The command reads saved results without model
+evaluation or retraining. Missing results remain holes; they do not become zero
+gains. A baseline compared with itself has constant zero deltas, so the useful
+comparisons here are each proxy against GREATS with random as the baseline.
 
 To draw only the overall selected-checkpoint Spearman scatter—without the two
 bar panels or any of the other matrix figures—run:
@@ -683,3 +831,288 @@ Outcome tables and distribution/overlap reports include these arms. Existing
 MMD distances and GREATS-versus-MMD score diagnostics retain their original
 meaning; they are not relabeled as Wasserstein metrics. To compare grid-level
 outcome gains, pass `--delta_arms greats wasserstein_val` to `matrix`.
+
+## Fixed split quotas for the 8×8 proxy study
+
+`configs/grid_8x8_proxy.json` retains the same eight training selectors, eight
+validation selectors, and `ETTh1:OT:9:10` test selector. Its data section now has:
+
+```json
+"budget": 4536,
+"val_budget": 504,
+"test_budget": 504,
+"budget_mode": "even",
+"budget_seed": 0
+```
+
+These are **window counts**; every window still has 96 input and 96 forecast
+time steps. Quotas select evenly spread windows within the configured blocks.
+Validation guidance and checkpoint evaluation share the same 504-window subset.
+The test is the same deterministic 504-window subset across cells, models, and
+training seeds. A validation/test source with too few windows raises an error.
+Without these new quota fields, other configs keep their existing full-split
+evaluation behavior. Their default data fingerprints are unchanged. Setting a
+quota changes the fingerprint, so old gap/subset/training caches cannot be
+silently reused.
+
+From the **repository root**, calculate the eight training-to-test and eight
+validation-to-test MMD² gaps over all windows inside these quotas:
+
+```bash
+python mmd_proxy/tools/plot_gaps_to_test.py \
+  --config mmd_proxy/configs/grid_8x8_proxy.json \
+  --exact --compact \
+  --output results/grid_8x8_proxy_4536_504_504/_sweep/gaps_to_test.png
+```
+
+This preserves the existing RevIN representation and pinned kernel bandwidth.
+`--exact` uses all 4,536/504/504 quota-selected windows, bypassing the additional
+`distance.pool` and bootstrap subsampling. It produces a labeled two-panel PNG,
+a CSV of the 16 gaps, and a JSON recording window counts and data settings.
+The unbiased MMD² estimator can be slightly negative near zero. The diagnostic
+uses test observations as its reference; it does not feed those observations
+into selectors or train a model. Do not use these test gaps to tune the study.
+
+For a CPU-only run append `--device cpu`; otherwise `--exact` uses CUDA when
+available. `--data_path /absolute/path/to/local_data` overrides the CSV location.
+To redraw a saved result without reading datasets, use `--from_json <result.json>
+--compact --output <figure.png>`.
+
+`bash run_grid_8x8_proxy.sh` is now training-only: it expects the prepared
+data artifact described below and writes quota-controlled runs under
+`results/grid_8x8_proxy_4536_504_504/`. It runs all four arms (random, GREATS,
+Wasserstein, MMD) for CATS and DLinear. The previous
+uncapped-evaluation runs are a different experiment and need to be rerun for
+this protocol; the gap calculation alone does not retrain them.
+
+## Modular workflow: generate data, then train the grid
+
+The data artifact is the interface between the two stages. Run these commands
+from the **repository root**.
+
+**1. Generate the data once.**
+
+```bash
+python mmd_proxy/tools/prepare_grid_data.py \
+  --config mmd_proxy/configs/grid_8x8_proxy.json \
+  --output prepared_data/grid_8x8_4536_504_504
+```
+
+This saves exactly eight training datasets (4,536 windows each), eight validation
+datasets (504 each), and one fixed ETTh1 test dataset (504). Windows include the
+scaled input/target values and the time features used by the models. Sampling,
+block exclusions, and scaler fitting happen here. Test creation is an explicit
+part of generation; training still loads test arrays lazily for evaluation.
+No model is built or trained during generation.
+
+The artifact contains `train_00.npz` through `train_07.npz`, `val_00.npz` through
+`val_07.npz`, `test.npz`, `manifest.json`, and `experiment.json`. The manifest
+records geometry, split counts, selector identities, file checksums, and a
+dataset ID. Each split is stored once and reused across cells, models, arms,
+and seeds. The same command also computes the 16 gaps from these **saved arrays**
+and writes `gaps_to_test.png`, CSV, and JSON alongside them. Pass `--no-gaps` to
+skip this diagnostic, `--device cpu` to use CPU for gaps, or `--data-path` to
+relocate the input CSVs. An existing nonempty output directory is never replaced;
+use a new directory when regenerating a data design.
+
+**2. Train from that artifact.**
+
+```bash
+python mmd_proxy/tools/train_grid.py \
+  --data prepared_data/grid_8x8_4536_504_504 \
+  --output results/grid_8x8_proxy_4536_504_504 \
+  --models cats dlinear --resume
+```
+
+The training stage does not read CSVs, sample datasets, or fit scalers. It loads
+the saved windows, forms the 8×8 cross product, and uses the existing selectors,
+optimizer loop, checkpoint policy, and evaluation code. Offline subset selection
+is a training-method operation and remains here; it does not redefine the data
+artifact. Results retain the data ID so runs can be traced to the same data.
+Changing models, seeds, epochs, learning rate, or selection rules does not require
+generating the datasets again. Changing quotas, geometry, or held-out blocks
+requires a new artifact; conflicting settings or changed data files are rejected.
+
+Useful training options:
+
+```bash
+# Inspect the schedule without training.
+python mmd_proxy/tools/train_grid.py \
+  --data prepared_data/grid_8x8_4536_504_504 \
+  --output results/grid_8x8_proxy_4536_504_504 --dry-run
+
+# Run a selected cell with one seed/model.
+python mmd_proxy/tools/train_grid.py \
+  --data prepared_data/grid_8x8_4536_504_504 \
+  --output results/grid_8x8_proxy_4536_504_504 \
+  --models dlinear --cells 0 --seeds 0 --resume
+```
+
+`--arms`, `--epochs`, repeatable `--set training.lr=...`, `--stages`, and
+`--plot-every` expose the existing experiment controls. Defaults run `gap`,
+`subset`, and `train`; the gap here is train-to-validation for selectors, distinct
+from the generation-stage test-reference diagnostic. With both models, four
+arms, and three configured seeds, the complete schedule is 1,536 training runs.
+`bash run_grid_8x8_proxy.sh` is a convenience wrapper for stage 2 only; `DATA_DIR`
+and `OUT_DIR` can override its defaults.
+
+The data directory is portable: copy the entire artifact to another machine and
+pass its new path to `--data`. The training entry point resolves paths there;
+raw CSVs are unnecessary. `prepared_data/` is ignored by Git, as is `results/`.
+The raw-CSV entry points remain available for existing experiments.
+
+### Control the prepared-data grid run
+
+The prepared-data entry point uses the existing experiment sweep driver. Its
+controls are configurable rather than hardcoded. A training-only example is
+`configs/grid_8x8_training.json`; it points to the data artifact but does not
+repeat its quotas, split definitions, or scaler settings.
+
+From the repository root:
+
+```bash
+python mmd_proxy/tools/train_grid.py \
+  --config mmd_proxy/configs/grid_8x8_training.json \
+  --models cats dlinear \
+  --methods random greats wasserstein_val mmd_val \
+  --seeds 0 1 2 --resume --dry-run
+```
+
+Remove `--dry-run` to run it. The config supplies data/output paths and training
+settings; `--data` and `--output` can override those paths. Relative paths in the
+config resolve from the config directory; CLI paths resolve from the working
+directory. `--config` may also be an existing full experiment config: provide
+`--data` if that config does not specify a prepared data directory.
+
+| Control | Meaning |
+|---|---|
+| `--config FILE` | Overlay a training/experiment config on the saved experiment |
+| `--models cats dlinear` | Models to run; `--model` is an alias |
+| `--methods greats mmd_val` | Methods to run; `--arms` remains an alias |
+| `--seeds 0 2 7` | Explicit seed IDs; `--seed` is an alias |
+| `--num-seeds 5` | Seeds 0–4, as an alternative to `--seeds` |
+| `--cells 0 7 15` | Only these grid cells, numbered in the dry-run listing |
+| `--trains electricity --vals SWaT` | Filter source/validation names |
+| `--max-cells 4` | Limit the selected cells |
+| `--epochs 15 --gpu 1` | Override epoch count and CUDA device index |
+| `--set training.lr=0.0002` | Other existing config overrides; repeatable |
+| `--stages gap subset train` | Which existing experiment stages to execute |
+| `--resume` | Reuse completed method/seed runs and fill missing ones |
+| `--reuse-shared-data` | Explicitly reuse caches and resume model results across a prepared-data ID difference, when every other fingerprint setting matches |
+| `--no-resume` | Rerun requested method/seed runs |
+| `--dry-run` | Validate data compatibility and list the requested schedule |
+| `--keep-going` | Record failed cells and continue |
+
+Precedence is **saved experiment < supplied config < `--set` < explicit flags**.
+Seeds and methods selected by flags are saved in each effective run config.
+With `--config`, omitting `--models` uses its top-level `models` list when
+present, otherwise its `model.name`. An explicit `--set model.name=...` selects
+one model, and `--models ...` takes precedence over both. Without
+`--config`, the original CATS+DLinear default is preserved, unless `model.name`
+is explicitly changed with `--set`. When switching models, unrelated architecture
+fields are cleared; explicit `--set model.*` overrides are still applied.
+
+Data compatibility is checked before a dry run or training. A new training
+config may change model, method, seeds, or optimizer settings; changing data
+quotas or geometry still requires a newly generated artifact. Resume can extend
+seeds/methods, but different epochs, learning rates, or other fingerprinted
+settings require a separate results directory.
+
+When adding architectures to the same experiment, the prepared datasets,
+distances, and saved subsets are shared. If legacy `gap.json` or `subsets.json`
+records a different prepared-data ID and you are continuing with the same
+prepared data, pass `--reuse-shared-data` alongside `--resume`. This asserts
+reuse of the existing data; it does not prove numerical equivalence to an
+unavailable older artifact. The option accepts only the ID difference: source
+selectors, quotas, geometry, sampling seed, scaling, held-out blocks, kernel,
+representation, and selection ratio must still match. Current prepared files
+retain checksum validation. For partial model results, the same option allows
+`--resume` to preserve completed method/seed runs and fill missing ones across
+an ID-only difference; architecture, optimizer, epochs, selector options, and
+report settings must all match. Existing last-checkpoint evaluations are also
+preserved when extending the corresponding final-evaluation artifact.
+Original cache fingerprints are preserved, and `shared_data_reuse.json` records
+the original/current IDs for each reused cache. Model folders record original
+and current fingerprints in `prepared_data_reuse.json`, before results are
+extended. No data generation or cache
+recalculation is needed for this continuation.
+
+### Additional attention backbones: TimeXer, MLF, PDF
+
+`configs/grid_8x8_extra_models.json` schedules `timexer`, `mlf`, and `pdf` with
+the same frozen 4,536/504/504 data, 8×8 grid, four selection methods, 15 epochs,
+and seeds 0/1/2. Install the requirements (including `einops`, needed by
+TimeXer and PDF), then run from the repository root:
+
+```bash
+python -m pip install -r mmd_proxy/requirements.txt
+python mmd_proxy/tools/train_grid.py \
+  --config mmd_proxy/configs/grid_8x8_extra_models.json \
+  --seeds 0 --resume --gpu 0
+```
+
+Remove `--seeds 0` to run all three configured seeds. Append `--dry-run` to
+validate and list the schedule without training. `--output` can point at the
+existing results root; each model writes into its own directory within each
+cell. Use `--models timexer mlf pdf` with the original training config for the
+same model selection. No data regeneration is needed.
+
+For post-hoc last-checkpoint evaluation, rerun that command with
+`--stages last_eval`. For matrices, use `run.py matrix --summary last` once per
+model, with the same results root and matching model name. The matrix command
+continues to take one model per invocation.
+
+These are forecasting-MSE experiments under the shared pipeline: MLF auxiliary
+outputs are excluded from the training loss, and MLF/PDF receive the adapter's
+standard normalization defaults. TimeXer receives one channel and no real
+exogenous features in this experiment. They do not reproduce the full original
+paper training recipes. Integration tests cover all four selectors, active
+GREATS scoring without fallback, and final-checkpoint reloads on frozen 96/96
+windows for all three models. TFPS remains excluded from the single-channel grid.
+
+The shell wrapper forwards the same flags. For example:
+
+```bash
+bash run_grid_8x8_proxy.sh \
+  --config mmd_proxy/configs/grid_8x8_training.json \
+  --model dlinear --methods mmd_val --seeds 0 1 --cells 0 7 --dry-run
+```
+
+Without `--config`, it retains the usual `DATA_DIR`/`OUT_DIR` defaults. With an
+explicit config, paths come from that config or explicit CLI path flags.
+
+### Plot all used datasets in one overview
+
+```bash
+python mmd_proxy/tools/plot_grid_data.py \
+  --config mmd_proxy/configs/grid_8x8_training.json
+```
+
+This writes `used_data_mmd.png` and `used_data_wasserstein.png` inside
+`prepared_data/grid_8x8_4536_504_504`: eight training panels in the left column,
+eight validation panels in the right column, and one fixed test panel spanning
+the bottom. Each column is sorted independently from smallest to largest
+distance to the fixed test subset. The curves and their internal window order
+are identical across the two figures. For a source/data-generation config without a prepared path, also pass
+`--data prepared_data/grid_8x8_4536_504_504`.
+
+Distances use every saved window with the configured representation and window
+portion (`revin` and `xy` in this experiment). MMD² uses the shared configured
+RBF kernel gamma; its unbiased estimate can be slightly negative. Wasserstein
+uses exact empirical W₂ with squared Euclidean transport cost. The single
+coordinate displayed in each curve is only for visualization; distances use
+the full represented windows. `used_data_distances.csv` records both scores
+and rankings. Use `--sort-by mmd` or `--sort-by wasserstein` for just one figure,
+or `--sort-by config` for the original config order.
+
+The horizontal axis counts **used windows**: 4,536 training points and 504
+validation/test points. Each plotted point is the **last observed input value
+of one saved window**, in the experiment's scaled units. This gives a simple
+quota-length curve without plotting the entire raw timeline or pretending that
+4,536 windows are 4,536 consecutive original time steps. It does not show all
+192 coordinates of every window. `--point first-input`, `first-target`, or
+`last-target` selects another fixed coordinate. No extra sampling, display cap,
+or dataset generation occurs. A matching CSV contains every plotted point;
+JSON records the selected sources, counts, coordinate, and prepared dataset ID.
+`--output path/to/figure.png` changes the destination base name; ranked figures
+receive `_mmd` and `_wasserstein` suffixes.

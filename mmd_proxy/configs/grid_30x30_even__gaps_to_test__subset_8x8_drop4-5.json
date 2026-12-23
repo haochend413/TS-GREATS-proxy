@@ -1,0 +1,191 @@
+{
+  "warning": "TEST-INFORMED DIAGNOSTIC: study.test is directly used as the common distribution reference.",
+  "config": "/home/hd9/TSFM-Data-Mixture/mmd_proxy/configs/grid_30x30_even.json",
+  "data_path": "/home/hd9/TSFM-Data-Mixture/demos/local_data",
+  "test": "ETTh1:OT:9:10",
+  "gamma": 0.002754022885868292,
+  "gamma_source": "configured",
+  "pool": 2000,
+  "n_samples": 500,
+  "repeats": 8,
+  "seed": 0,
+  "counts": {
+    "train": 8,
+    "val": 8,
+    "total": 16
+  },
+  "summary": {
+    "train": {
+      "n": 8,
+      "min": 0.0002785486540186205,
+      "q10": 0.04161406194055505,
+      "median": 0.11264305244993698,
+      "mean": 0.16131518298347214,
+      "q90": 0.3041212252557791,
+      "max": 0.5823666452832743
+    },
+    "val": {
+      "n": 8,
+      "min": 0.0024532973578283573,
+      "q10": 0.04304717837541215,
+      "median": 0.11331496135315364,
+      "mean": 0.16575231111127672,
+      "q90": 0.32406997882042893,
+      "max": 0.5822024260805394
+    },
+    "combined": {
+      "n": 16,
+      "min": 0.0002785486540186205,
+      "q10": 0.030891289639163794,
+      "median": 0.11264305244993698,
+      "mean": 0.16353374704737442,
+      "q90": 0.39782210660903194,
+      "max": 0.5823666452832743
+    }
+  },
+  "train": [
+    {
+      "role": "train",
+      "index": 0,
+      "candidate": "ETTh1:OT:0:8",
+      "mmd2": 0.0002785486540186205,
+      "mmd2_std": 0.0003168431793740842
+    },
+    {
+      "role": "train",
+      "index": 3,
+      "candidate": "monash_oikolab_weather:T6:0:8",
+      "mmd2": 0.05932928192049923,
+      "mmd2_std": 0.001017249600270619
+    },
+    {
+      "role": "train",
+      "index": 6,
+      "candidate": "PSM-data:feature_0:0:8",
+      "mmd2": 0.1118969871088907,
+      "mmd2_std": 0.008277835817340887
+    },
+    {
+      "role": "train",
+      "index": 16,
+      "candidate": "electricity:187:0:8",
+      "mmd2": 0.07259194138793386,
+      "mmd2_std": 0.0011038033274460759
+    },
+    {
+      "role": "train",
+      "index": 19,
+      "candidate": "PSM-data:feature_2:0:8",
+      "mmd2": 0.11338911779098326,
+      "mmd2_std": 0.0019379036619547347
+    },
+    {
+      "role": "train",
+      "index": 23,
+      "candidate": "PSM-data:feature_1:0:8",
+      "mmd2": 0.16579575362103868,
+      "mmd2_std": 0.00314463886288942
+    },
+    {
+      "role": "train",
+      "index": 26,
+      "candidate": "exchange_rate:5:0:8",
+      "mmd2": 0.18487318810113842,
+      "mmd2_std": 0.0009380722304993032
+    },
+    {
+      "role": "train",
+      "index": 29,
+      "candidate": "PSM-data:timestamp_(min):0:8",
+      "mmd2": 0.5823666452832743,
+      "mmd2_std": 0.012090760581992177
+    }
+  ],
+  "val": [
+    {
+      "role": "val",
+      "index": 0,
+      "candidate": "monash_oikolab_weather:T2:8:9",
+      "mmd2": 0.0024532973578283573,
+      "mmd2_std": 0.0009067897673310039
+    },
+    {
+      "role": "val",
+      "index": 3,
+      "candidate": "traffic:790:8:9",
+      "mmd2": 0.06044455595437663,
+      "mmd2_std": 0.0009716177853854306
+    },
+    {
+      "role": "val",
+      "index": 6,
+      "candidate": "PSM-data:feature_0:8:9",
+      "mmd2": 0.11763560962900241,
+      "mmd2_std": 0.006136467093002529
+    },
+    {
+      "role": "val",
+      "index": 16,
+      "candidate": "electricity:187:8:9",
+      "mmd2": 0.07725055266894285,
+      "mmd2_std": 0.0008785863516701511
+    },
+    {
+      "role": "val",
+      "index": 19,
+      "candidate": "monash_wind_farms:T11:8:9",
+      "mmd2": 0.10899431307730487,
+      "mmd2_std": 0.004303734403178375
+    },
+    {
+      "role": "val",
+      "index": 23,
+      "candidate": "SWaT:FIT504:8:9",
+      "mmd2": 0.16359594698469476,
+      "mmd2_std": 0.0009687286141710959
+    },
+    {
+      "role": "val",
+      "index": 26,
+      "candidate": "SWaT:LIT301:8:9",
+      "mmd2": 0.21344178713752454,
+      "mmd2_std": 0.01905878140742413
+    },
+    {
+      "role": "val",
+      "index": 29,
+      "candidate": "PSM-data:timestamp_(min):8:9",
+      "mmd2": 0.5822024260805394,
+      "mmd2_std": 0.017914380893545783
+    }
+  ],
+  "source_gaps_json": "/Users/haochending/time-series-study/TS-GREATS-proxy/mmd_proxy/configs/grid_30x30_even__gaps_to_test.json",
+  "subset_rule": "evenly spaced original grid indices, not test-gap rank",
+  "even_subset_size": 10,
+  "drop_subset_positions": [
+    4,
+    5
+  ],
+  "source_indices": {
+    "train": [
+      0,
+      3,
+      6,
+      16,
+      19,
+      23,
+      26,
+      29
+    ],
+    "val": [
+      0,
+      3,
+      6,
+      16,
+      19,
+      23,
+      26,
+      29
+    ]
+  }
+}

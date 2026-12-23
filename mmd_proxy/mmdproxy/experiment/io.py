@@ -17,6 +17,7 @@ stage checks the fingerprint before writing.
 """
 
 import json
+import copy
 import os
 import sys
 from contextlib import contextmanager
@@ -119,9 +120,45 @@ def check_fingerprint(out_dir, name, cfg, which='fingerprint'):
     old, new = doc.get('fingerprint'), getattr(cfg, which)()
     if old is None or old == new:
         return doc
+    allowed = ((which == 'data_fingerprint' and name in ('gap.json', 'subsets.json'))
+               or (which == 'fingerprint' and name == 'results.json'))
+    if allowed and accept_prepared_reuse(out_dir, name, cfg, old, new):
+        return doc
     diff = [f'  {k}: {old.get(k)!r} -> {new.get(k)!r}'
             for k in sorted(set(old) | set(new)) if old.get(k) != new.get(k)]
     raise SystemExit(
         f'{path(out_dir, name)} already holds a different experiment:\n'
         + '\n'.join(diff)
         + '\n\nPoint this run somewhere else with out_dir, or delete that file.')
+
+
+def accept_prepared_reuse(out_dir, name, cfg, old, new):
+    """Explicitly accept only an ID change, recording the original provenance.
+
+    The user's continuation assertion applies to caches and saved model runs.
+    Every other fingerprint field, including architecture and optimizer, remains
+    strict. This does not establish numerical equivalence to unavailable data.
+    """
+    if not ((getattr(cfg, 'raw', {}) or {}).get('reuse_shared_data') is True
+            and (getattr(cfg, 'data', {}) or {}).get('prepared_root')
+            and isinstance(old, dict) and isinstance(new, dict)):
+        return False
+    left, right = copy.deepcopy(old), copy.deepcopy(new)
+    old_id = (left.get('data') or {}).pop('prepared_id', None)
+    new_id = (right.get('data') or {}).pop('prepared_id', None)
+    if not (old_id and new_id and old_id != new_id and left == right):
+        return False
+    filename = ('shared_data_reuse.json' if name in ('gap.json', 'subsets.json')
+                else 'prepared_data_reuse.json')
+    record = read(out_dir, filename) or {'assertions': []}
+    entry = {'cache': name, 'original_prepared_id': old_id,
+             'current_prepared_id': new_id,
+             'original_fingerprint': old, 'current_fingerprint': new,
+             'prepared_root': cfg.data['prepared_root'],
+             'basis': 'explicit reuse of existing prepared data; all other fingerprint settings match'}
+    if entry not in record['assertions']:
+        record['assertions'].append(entry)
+        write(out_dir, filename, record)
+    print(f'  reusing {name}: prepared-data ID difference accepted '
+          'by --reuse-shared-data; other settings match', flush=True)
+    return True

@@ -1,16 +1,21 @@
-\pdfoutput=1
-% Standalone preprint template. Compile with pdfLaTeX and BibTeX.
-% This uses standard LaTeX packages; no conference .sty file is needed.
-\documentclass[10pt,letterpaper]{article}
-% \documentclass[sigconf,nonacm]{acmart}
-% For two columns, add twocolumn to the documentclass options.
+\RequirePackage{iftex}
+\ifPDFTeX\pdfoutput=1\fi
+% ICML 2027 anonymous submission. Compile from this directory with
+% pdfLaTeX and BibTeX (or tectonic paper.tex).
+\documentclass{article}
 
 % ---------- Page layout and fonts ----------
-\usepackage{float}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
 \usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+% Use [preprint] for a public preprint or [accepted] for camera-ready copy.
+\usepackage{icml2027}
 
 % ---------- Math ----------
 \usepackage{amsmath,amssymb,amsthm}
@@ -20,55 +25,45 @@
 \newtheorem{definition}{Definition}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\E}{\mathbb{E}}
-\newcommand{\haochen}[1]{\textcolor{teal}{[Haochen: #1]}}
+% Preserve working notes without identifying an author in the blind draft.
+% Resolve all draft notes before submission.
+\newcommand{\haochen}[1]{\textcolor{teal}{[Draft note: #1]}}
 % ---------- Figures, tables, and algorithms ----------
-\usepackage{graphicx}
-\graphicspath{{figures/}}
-\usepackage{booktabs}
-\usepackage{subcaption}
+\graphicspath{{./}{images/}}
+% Missing assets remain visible in the working draft; restore them before
+% submission. Use explicit paths so the asset checks match includegraphics.
+\newcommand{\paperfigure}[2][]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+    \PackageWarning{paper}{Missing figure: #2}%
+    \fbox{\parbox[c][1in][c]{0.9\linewidth}{\centering
+      Missing figure\\[0.5em]\texttt{\detokenize{#2}}}}%
+  }%
+}
 % Optional pseudocode packages (uncomment when needed):
 % \usepackage{algorithm}
 % \usepackage{algpseudocode}
 
 % ---------- References and links ----------
-\usepackage[authoryear,round]{natbib}
+% natbib and the Times fonts are loaded by icml2027.
 \usepackage{xcolor}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
-\usepackage[nameinlink,noabbrev]{cleveref}
-
-% ---------- Header ----------
-\usepackage{fancyhdr}
-\setlength{\headheight}{14pt}
-\usepackage[
-    left=1.5in,
-    right=1.5in,
-    top=1in,
-    bottom=1in
-]{geometry}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small Preprint}
-\fancyhead[R]{\small Gap-based Data Selection Proxy for Time Series
-Model-Training}
-\fancyfoot[C]{\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
 
 % ---------- Paper information ----------
-\title{Gap-based Data Selection Proxy for Time Series Model-Training}
-% \author{
-%   First Author\textsuperscript{1} \quad
-%   Second Author\textsuperscript{1} \quad
-%   Third Author\textsuperscript{2} \\
-%   {\small \textsuperscript{1}University or Institution One} \\
-%   {\small \textsuperscript{2}University or Institution Two} \\
-%   {\small \texttt{first.author@example.com}}
-% }
-\date{} % Use \date{\today} if you want a date under the authors.
+\icmltitlerunning{Gap-Based Data Selection Proxy for Time Series Model Training}
 
 \begin{document}
-\raggedbottom
-\maketitle
+\twocolumn[
+  \icmltitle{Gap-Based Data Selection Proxy for Time Series Model Training}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
+  \icmlkeywords{time series forecasting, data selection, distribution shift}
+  \vskip 0.3in
+]
+\printAffiliationsAndNotice{}
 
 \begin{abstract}
 \haochen{For later work}
@@ -77,115 +72,173 @@ Model-Training}
 \section{Introduction}
 \label{sec:introduction}
 
-\haochen{Some thoughts on the overall flow of introduction: 
-\textbf{why data selection -> current data selection methods and their problems -> our contribution}}
+% \haochen{Some thoughts on the overall flow of introduction:
+% \textbf{why data selection -> current data selection methods and their problems -> our contribution}}
 
 
 Time-series forecasting is essential for planning and decision-making in domains such as energy, transportation, and finance. However, training forecasting models on large datasets requires substantial computation, increasing resource use and slowing model development. Moreover, these datasets can contain noise, redundant observations, and data from different temporal regimes, so not all training examples are equally useful for the target task. These challenges highlight the need for effective data selection to improve forecasting performance while reducing training costs.
 
 
-Existing data selection methods offer different tradeoffs between computational efficiency and adaptivity. Static selection methods select a subset before training, allowing selection costs to be amortized, but their fixed choices cannot adapt to changes in sample utility as the model evolves, potentially limiting training efficiency and generalization performance. Online batch selection instead adapts the training examples to the model’s current state. Within this setting, reference-model-based approaches assess sample utility using an auxiliary model, introducing additional training or inference costs, whereas simpler methods prioritize examples with high loss or large gradient norms. \haochen{Needs references, also not sure whether this is still true. } Although inexpensive, these heuristics may not reliably distinguish challenging examples from those that are useful for the target objective. Online guided gradient-based methods provide a more direct assessment by estimating how candidate examples contribute to reducing loss on a guiding set. For example, GREATS uses Taylor approximations and greedy selection to construct useful batches while accounting for interactions among examples, and employs ghost inner-products to reduce the cost of gradient-based scoring. Nevertheless, these methods require repeated evaluation of gradient information throughout training, motivating cheaper alternatives that can preserve their selection benefits. 
+Existing data selection methods face a tradeoff between computational efficiency and adaptivity, with guided online methods incurring repeated gradient-scoring costs. Static selection methods select a subset before training, allowing selection costs to be amortized, but their fixed choices cannot adapt to changes in sample utility as the model evolves, potentially limiting training efficiency and generalization performance. Online batch selection instead adapts the training examples to the model's current state. Within this setting, reference-model-based approaches assess sample utility using an auxiliary model, introducing additional training or inference costs, whereas simpler methods prioritize examples with high loss or large gradient norms. \haochen{Needs references, also not sure whether this is still true. } Although inexpensive, these heuristics may not reliably distinguish challenging examples from those that are useful for the target objective. Online guided gradient-based methods provide a more direct assessment by estimating how candidate examples contribute to reducing loss on a guiding set. For example, GREATS uses Taylor approximations and greedy selection to construct useful batches while accounting for interactions among examples, and employs ghost inner-products to reduce the cost of gradient-based scoring. Nevertheless, these methods require repeated evaluation of gradient information throughout training, motivating cheaper alternatives that can preserve their selection benefits.
 
-Beyond computational cost, guided data selection faces a distributional challenge in time-series forecasting. Changes in statistical properties and temporal relationships can cause training, validation, and test data from successive periods to follow different distributions. A validation set used to guide selection may therefore be insufficiently representative of future observations. Even when gradient-based selection reduces validation loss, the improvement may not translate into better test performance. Adapting selection to the model’s current state does not necessarily resolve this mismatch, since the selection objective remains tied to the guiding set. 
+Beyond computational cost, guided data selection faces a distributional challenge in time-series forecasting: the validation guide may not represent future observations. Changes in statistical properties and temporal relationships can cause training, validation, and test data from successive periods to follow different distributions. Even when gradient-based selection reduces validation loss, the improvement may not translate into better test performance. Adapting selection to the model's current state does not necessarily resolve this mismatch, since the selection objective remains tied to the guiding set.
 
-The computational cost of online selection and its uncertain benefits under distribution shift motivate a central question: \textbf{Can we assess the likely forecasting benefits of guided data selection before committing to the computation it requires? time series } In this work, we investigate offline distribution-gap-based selection as a proxy for assessing the forecasting benefits of online gradient-based data selection. Our approach selects a training subset using distribution information and uses the performance achieved by training on this subset to estimate the outcome of gradient-based selection. Using GREATS as the primary reference, we examine whether the two approaches yield comparable performance gains across different distributional settings, and whether the offline proxy can reduce the computation required to assess selection effectiveness. We summarize our contributions as follows.
+The computational cost of online selection and its uncertain benefits under distribution shift motivate a central question: \textbf{Can we assess the likely forecasting benefits of guided data selection before committing to the computation it requires?} In this work, we investigate offline distribution-gap-based selection as a proxy for assessing the forecasting benefits of online gradient-based data selection. Our approach selects a training subset using distribution information and uses the performance achieved by training on this subset to estimate the outcome of gradient-based selection. Using GREATS as the primary reference, we examine whether the two approaches yield comparable performance gains across different distributional settings, and whether the offline proxy can reduce the computation required to assess selection effectiveness. We summarize our contributions as follows.
 
 
-\haochen{Contributions not yet finalized.}
-
+We make the following contributions.
 \begin{itemize}
-    \item \textbf{Distributional Analysis of Selection Effectiveness.}
-    We examine how discrepancies among training, validation, and test
-    distributions relate to the forecasting gains of validation-guided
-    selection, characterizing conditions under which selection is
-    beneficial or ineffective. quatitative, qualitative 
-
-    \item \textbf{Inexpensive Assessment of Selection Benefits.}
-    We develop a distribution-gap-based proxy for estimating the
-    downstream benefit of gradient-based selection, aiming to reduce
-    the computation required to decide whether selection is worthwhile.
-
-    \textbf{Assessment Without Test Data.}
-    We investigate how insights obtained from training--validation--test
-    distribution relationships can support practical assessments using
-    only the training and validation data available before deployment.
-
-    \item \textbf{Experiment results. }
-    experiemnt results 
+    \item We formulate proxy assessment in terms of agreement in the
+    direction, magnitude, and ordering of benefits relative to random
+    selection, separating proxy agreement from forecasting accuracy.
+    \item We instantiate offline selection with two distribution criteria:
+    kernel MMD and Wasserstein transport. Both construct a fixed training
+    subset using observed training and validation windows.
+    \item We analyze an exploratory $8\times8$ grid across seven forecasting
+    models. The results expose model-dependent agreement and recurring
+    failures under mismatched guides, while identifying limits of current
+    evidence for predicting selection benefits.
 \end{itemize}
 
+% \section{Related Work}
+% \label{sec:related-work}
 
+% \subsection{Data Attribution Methods}
+% \subsection{Gradient-based Data Selection}
 
-\section{Related Work}
-\label{sec:related-work}
-
-\subsection{Data Attribution Methods} 
-\subsection{Gradient-based Data Selection}
-
-\haochen{appendix}
+% \haochen{appendix}
 
 
 
 \section{Problem Definition}
 \label{sec:problem}
 
-\haochen{A short overview} 
+Let $\mathcal{D}_{\mathrm{tr}}$, $\mathcal{D}_{\mathrm{val}}$,
+and $\mathcal{D}_{\mathrm{te}}$ denote the training dataset,
+the validation dataset used to guide data selection, and the
+test dataset, respectively. We define a forecasting setting as
+$c=(\mathcal{D}_{\mathrm{tr}},\mathcal{D}_{\mathrm{val}},
+\mathcal{D}_{\mathrm{te}})$, and denote a collection of such
+settings by $\mathcal{C}$. Let $A$ and $B$ denote two arbitrary
+data selection methods and $R$ denote random data selection.
 
-\subsection{Benefit of Data Selection Method}
-\haochen{Investigate how other works defined this metric. } 
-Consider a setting $c=(\mathcal{D}_{\mathrm{tr}},
-\mathcal{D}_{\mathrm{val}},\mathcal{D}_{\mathrm{te}})$ with a candidate
-training corpus, a validation set used to guide selection and choose a
-checkpoint, and a held-out test set. Let $G$ denote a data selection rule and $R$ a random selection rule. Both retain the same
-number of training windows per update and use the same forecasting model,
-optimizer, training schedule, and checkpoint-selection policy. Their
-selection rules are the only intended difference.
-
-For selector $a\in\{G,R\}$ and random seed $s$, let
-$\widehat\theta_{a,s}(c)$ be the resulting validation-selected model and
-let $L_{\mathrm{te}}(\widehat\theta_{a,s};c)$ be its mean squared forecasting
-error on $\mathcal{D}_{\mathrm{te}}$. We define the \emph{help of
-gradient-based data selection} in setting $c$ as the reduction in test loss \haochen{here we use mse. }
-relative to random selection:
+\textcolor{red}{Our objective in this section is to establish
+a formulation for quantifying the benefit of a data selection
+method and comparing the benefits of different selection methods
+across forecasting settings.} Specifically, we define a benefit
+function $H$ that maps a data selection method $a$ and a
+forecasting setting $c$ to its corresponding forecasting benefit,
 \begin{equation}
-    H_G(c) = \frac{1}{|\mathcal{S}|}\sum_{s\in\mathcal{S}}
+    H: (a,c) \mapsto H_a(c) \in \mathbb{R}.
+\end{equation}
+Given two data selection methods $A$ and $B$, we then establish
+comparison criteria based on their paired benefits
+$\{(H_A(c),H_B(c))\}_{c\in\mathcal{C}}$.
+
+
+\subsection{Benefit of Data Selection}
+\label{sec:selection-benefit}
+
+\textcolor{red}{We define the benefit of a data selection method
+as the reduction in test MSE relative to random selection.}
+For a selection method $a$ and random seed $s$, let
+$\widehat{\theta}_{a,s}(c)$ denote the model parameters obtained
+after training under setting $c$, and let
+$L_{\mathrm{te}}(\widehat{\theta}_{a,s};c)$ denote the
+corresponding mean squared forecasting error on
+$\mathcal{D}_{\mathrm{te}}$. The benefit of method $a$ is
+defined as
+\begin{equation}
+    H_a(c) =
+    \frac{1}{|\mathcal{S}|}
+    \sum_{s\in\mathcal{S}}
     \left[
-        L_{\mathrm{te}}(\widehat\theta_{R,s};c)
-        - L_{\mathrm{te}}(\widehat\theta_{G,s};c)
+        L_{\mathrm{te}}(\widehat{\theta}_{R,s};c)
+        -
+        L_{\mathrm{te}}(\widehat{\theta}_{a,s};c)
     \right],
     \label{eq:selection-help}
 \end{equation}
-where $\mathcal{S}$ is the set of training seeds. Thus $H_G(c)>0$ means
-gradient-based selection improves test forecasting accuracy over the
-budget-matched random baseline, $H_G(c)<0$ means it hurts accuracy, and
-$H_G(c)=0$ means the methods tie in average test MSE. The test set is used
-only to measure this benefit after training; neither selector uses it to
-choose examples or checkpoints.
+where $\mathcal{S}$ denotes the set of training seeds.
+All methods are evaluated using the same forecasting model,
+optimizer, training schedule, and retained-window budget,
+such that the selection rule is the only intended difference.
+The test dataset is used to evaluate the benefit after training
+and is not accessible to the selection methods.
 
-\subsection{Data Selection Method Comparison}
+\textcolor{red}{The sign and magnitude of $H_a(c)$ characterize
+whether and to what extent data selection improves forecasting
+performance.}
+Specifically, $H_a(c)>0$ indicates that method $a$ improves
+forecasting accuracy relative to random selection, $H_a(c)<0$
+indicates that it degrades forecasting accuracy, and $H_a(c)=0$
+indicates that the two methods achieve the same average test MSE.
+
+
+\subsection{Comparison of Data Selection Methods}
 \label{sec:selection-comparison}
-We now compare a candidate proxy selector $P$ with a target selector $G$.
-For each setting $c$ in a collection $\mathcal{C}$, we train both methods
-under the same data budget and evaluation protocol and compute their
-benefits relative to the same random baseline. The definition in
-\cref{eq:selection-help} also gives $H_P(c)$ when $G$ is replaced by $P$.
-The paired values $\bigl(H_P(c),H_G(c)\bigr)$ are the object of comparison:
-raw test MSE alone can vary substantially with the difficulty of the
-training corpus and target series, even when selection has little effect.
 
-A proxy can agree with the target method in three distinct ways. It agrees
-on \emph{direction} when $H_P(c)$ and $H_G(c)$ have the same sign, so it
-identifies whether selection helps or hurts relative to random selection.
-It agrees on \emph{magnitude} when their difference
-$e(c)=H_P(c)-H_G(c)$ is small in test-MSE units. Across settings, it agrees
-on \emph{ordering} when settings with larger proxy benefits also tend to
-have larger target benefits. We assess this last property using the
-Spearman correlation between $\{H_P(c)\}_{c\in\mathcal{C}}$ and
-$\{H_G(c)\}_{c\in\mathcal{C}}$. A strong rank correlation by itself does
-not establish directional or magnitude agreement: a proxy could rank the
-settings correctly while overstating every benefit or predicting gains
-where the target method hurts. We therefore interpret the correlation
-alongside the signs and sizes of the paired benefits.
+\textcolor{red}{We compare two data selection methods through
+the agreement in direction, magnitude, and ordering of their
+forecasting benefits.}
+For each forecasting setting $c\in\mathcal{C}$, we obtain
+a pair of benefits $(H_A(c), H_B(c))$ using the definition
+in \cref{eq:selection-help}. Comparing benefits rather than
+test MSE directly allows us to distinguish the effect of
+data selection from differences in forecasting difficulty
+across settings.
+
+\paragraph{Directional agreement.}
+\textcolor{red}{Directional agreement measures whether two
+data selection methods have consistent effects on forecasting
+performance relative to random selection.}
+The two methods agree in direction under setting $c$ if
+\begin{equation}
+    \operatorname{sgn}(H_A(c))
+    =
+    \operatorname{sgn}(H_B(c)).
+\end{equation}
+Across a collection of settings, we quantify directional
+agreement as
+\begin{equation}
+    A_{\mathrm{dir}}(A,B;\mathcal{C})
+    =
+    \frac{1}{|\mathcal{C}|}
+    \sum_{c\in\mathcal{C}}
+    \mathbf{1}\left[
+        \operatorname{sgn}(H_A(c))
+        =
+        \operatorname{sgn}(H_B(c))
+    \right].
+\end{equation}
+
+\paragraph{Magnitude agreement.}
+\textcolor{red}{Magnitude agreement measures how closely two
+data selection methods agree in the amount of benefit they
+provide under the same forecasting setting.}
+We define the difference in their benefits as
+\begin{equation}
+    e(c)=H_A(c)-H_B(c).
+\end{equation}
+A smaller absolute difference $|e(c)|$ indicates stronger
+agreement in magnitude.
+
+\paragraph{Rank agreement.}
+\textcolor{red}{Rank agreement measures whether two data
+selection methods exhibit a consistent relative ordering
+of benefits across forecasting settings.}
+We quantify rank agreement using the Spearman rank correlation
+\begin{equation}
+    A_{\mathrm{rank}}(A,B;\mathcal{C})
+    =
+    \rho_{\mathrm{S}}\left(
+        \{H_A(c)\}_{c\in\mathcal{C}},
+        \{H_B(c)\}_{c\in\mathcal{C}}
+    \right),
+\end{equation}
+where $\rho_{\mathrm{S}}$ denotes the Spearman correlation
+coefficient and the two collections of benefits are paired
+by their forecasting settings.
 
 % In this work, $G$ is gradient-based selection and $P$ is the offline
 % distribution-based selector. Whether $P$ is a useful proxy depends on the
@@ -198,310 +251,648 @@ alongside the signs and sizes of the paired benefits.
 
 \section{Motivation}
 \label{sec:motivation}
-The benefit $H_G(c)$ in \cref{eq:selection-help} is the quantity we want to
-know when deciding whether to pretrain with online gradient-based data
-selection. A direct answer comes only after running that method and
-measuring its test MSE against the random-selection baseline. At that point,
-\textbf{the computational cost we hoped to avoid has already been paid}: the
-gradient-based method repeatedly scores candidate batches against
-validation data throughout training. This overhead is particularly costly
-when screening many training corpora, validation targets, or model choices.
+\textcolor{red}{A guide that favors the wrong temporal patterns can make selection harmful,
+even when the forecasting model and training budget are unchanged.} In the
+$8\times8$ study, CATS with the weather guide improves test MSE
+by 11.4\% on average across training corpora, whereas the SWaT LIT301 guide
+worsens it by 30.8\%. These descriptive comparisons motivate studying
+the guide distribution rather than assuming that guided selection is
+uniformly beneficial.
+The original qualitative illustration in \cref{fig:motivation} contrasts
+two guides against a common training and test series. A guide with temporal
+patterns closer to the target can favor more useful training examples. \Cref{fig:guide-effects} adds a quantitative view from the $8\times8$
+study. Each large dot averages the change in test MSE over seven models
+and eight training sources for one guide. Smaller guide-to-test MMD gaps
+tend to accompany lower test error relative to random selection, whereas
+larger gaps tend to accompany worse outcomes. Positive y-values denote
+increased test MSE, so the upward overall pattern indicates deterioration
+as the gap grows (Spearman 0.929 across the eight guide averages).
+Thin model-specific curves retain exceptions to this
+aggregate pattern. These retrospective associations motivate the proxy;
+they do not establish a monotone or causal relationship.
 
-Paying that cost is not always justified. The usefulness of an online
-selection rule can change with the training distribution, the validation
-guide, and the model state. In time-series forecasting, a validation block
-may also differ from the later test period, so progress on the guide does
-not ensure a positive test benefit. Thus, even with a fixed selection
-budget and training protocol, $H_G(c)$ may be small or negative. We need a
-less expensive way to estimate its sign and size \emph{before} running the
-gradient-based pretraining procedure.
+% \begin{figure}[t]
+%  \centering
+%  \includegraphics[width=\columnwidth]{images/motivation_2.png}
+%  \caption{Qualitative electricity illustration with common training and
+%  test segments and two alternative guides. Guide A follows a rising
+%  pattern similar to the test segment, whereas Guide B follows a different
+%  trend. The lower panels show how GREATS and random selection differ
+%  during training. This illustrative experiment is separate from the
+%  $8\times8$ study.}
+%  \label{fig:motivation}
+% \end{figure}
 
-We investigate whether offline distribution-based selection can provide
-that estimate. Let $P$ select a fixed training subset using its similarity
-to the validation data. We train on this subset with the same forecasting
-model and data budget and compare its benefit against random selection.
-Our hypothesis is that the cheaper-to-obtain $H_P(c)$ can stand in for the
-unknown $H_G(c)$: if $H_P(c)$ reliably tracks $H_G(c)$, it can indicate
-when the extra cost of online gradient selection is likely to be worthwhile.
-% The subset is computed once without model gradients and can be reused,
-% whereas the online method must score examples as training proceeds. The
-% proxy still requires model training, and its value must be established by
-% the directional and magnitude comparisons in
-% \cref{sec:selection-comparison}. We use held-out test MSE for that
-% retrospective validation; a decision before test labels are available
-% would require an estimate of the proxy benefit from available data.
 
-\haochen{Images and some comparison results will be added here to show that: distribution shift will lead to trivial / negative benefit of gradient-based data selection.} 
-
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{images/greats_by_guide.pdf}
+ \caption{Guide gap and training outcome. Dots are ordered by actual
+ guide-to-test MMD squared. The blue line averages 56 settings per guide;
+ thin gray lines show individual models, each averaging eight training
+ sources (seed 0). Positive MSE change means worse than random; negative
+ means improvement. Connecting lines aid reading rather than fitting a
+ monotone trend. Distances are test-informed diagnostics.}
+ \label{fig:guide-effects}
+\end{figure}
 \section{Method}
 \label{sec:method}
 
-\haochen{One thought: maybe use a linear / simple transformer model everywhere? Both generalizes the method and lower the cost. }
-\haochen{Another thought: Some loss-based methods based on difficulty.}
+\textcolor{red}{We propose an offline distribution-based data
+selection method that estimates the benefit of online
+gradient-based data selection by training on a subset that
+is distributionally similar to the validation dataset.}
+While gradient-based selection evaluates training examples
+through their contributions to the validation objective,
+we investigate whether distribution similarity provides
+an alternative selection criterion that does not require
+repeated gradient computation. Our method consists of
+three components: measuring the distribution gap between
+time-series datasets, constructing a training subset based
+on the distribution gap, and estimating the benefit of
+gradient-based selection through training on this subset.
 
-Our proxy is motivated by the observed relationship between distribution
-gap and the benefit of validation-guided gradient selection. Across
-training settings, the candidate corpus and the validation guide need not
-follow the same distribution; their discrepancy can affect which examples
-the guide favors and whether that choice helps forecasting.
 
-
-\subsection{Distribution Gap Metric}
+\subsection{Distribution Gap Metrics}
 \label{sec:distribution-gap}
 
-\haochen{This part may need some ablations. Why we use mmd? }
-For distribution-based selection, we represent each forecasting example by
-concatenating its input and observed forecast target. We normalize this
-concatenated window by its own mean and standard deviation and flatten it
-into a vector $z$. This representation uses observed labels from training
-and validation only. Distribution discrepancies are measured using squared
-maximum mean discrepancy (MMD) with the RBF kernel \haochen{also why RBF kernel}
+\paragraph{Window representation.}
+\textcolor{red}{We represent time-series datasets as
+collections of normalized forecasting windows to measure
+their distribution gap in terms of temporal patterns.}
+For each forecasting example, we concatenate the input
+and observed forecast target into a window $w$, normalize
+it by its own mean and standard deviation, and flatten
+it into a vector $z\in\R^d$:
 \begin{equation}
-    k(z,z') = \exp\!\left(-\gamma\lVert z-z'\rVert_2^2\right).
+    z = \operatorname{flatten}\left(
+    \frac{w-\operatorname{Mean}(w)}
+    {\sqrt{\operatorname{Var}(w)+10^{-5}}}
+    \right).
 \end{equation}
-We set $\gamma$ to the inverse median squared pairwise distance on pooled
-training and validation representations. 
-% A single kernel parameter is shared
-% across the study and reused for gap estimation and both offline and minibatch
-% MMD selection, so that distribution comparisons use a common scale. 
+In our univariate study, the input and forecast lengths
+are both 96, resulting in $d=192$. This normalization
+emphasizes temporal shape rather than absolute magnitude.
+During data selection, we construct these representations
+using only the training and validation datasets.
 
-For two sets of represented windows
-$A=\{a_i\}_{i=1}^{n}$ and $B=\{b_j\}_{j=1}^{m}$, we measure their
-distribution gap with the unbiased empirical squared MMD:
+\paragraph{Maximum mean discrepancy.}
+\textcolor{red}{Maximum mean discrepancy (MMD) measures
+the distribution gap between two datasets by comparing
+the kernel similarities within and between their
+forecasting windows.}
+For represented window sets $A=\{a_i\}_{i=1}^{n}$ and
+$B=\{b_j\}_{j=1}^{m}$, we define an RBF kernel
+\begin{equation}
+    k(z,z')=\exp\!\left(
+        -\gamma\lVert z-z'\rVert_2^2
+    \right).
+\end{equation}
+The unbiased empirical squared MMD is given by
 \begin{equation}
 \begin{aligned}
-    \widehat D(A,B)
-    ={}& \frac{1}{n(n-1)}
-        \sum_{\substack{1\le i,i'\le n\\i\ne i'}}k(a_i,a_{i'})
-      + \frac{1}{m(m-1)}
-        \sum_{\substack{1\le j,j'\le m\\j\ne j'}}k(b_j,b_{j'}) \\
-    &- \frac{2}{nm}\sum_{i=1}^{n}\sum_{j=1}^{m}k(a_i,b_j).
+ \widehat D_{\mathrm{MMD}}(A,B)
+ ={}&\frac{1}{n(n-1)}
+ \sum_{\substack{i,i'=1\\i\ne i'}}^n k(a_i,a_{i'})\\
+ &+\frac{1}{m(m-1)}
+ \sum_{\substack{j,j'=1\\j\ne j'}}^m k(b_j,b_{j'})\\
+ &-\frac{2}{nm}
+ \sum_{i=1}^n\sum_{j=1}^m k(a_i,b_j).
 \end{aligned}
 \label{eq:distribution-gap}
 \end{equation}
-In our setting, $A=\mathcal{T}=\{z_i\}_{i=1}^{N}$ contains represented
-training windows and $B=\mathcal{V}=\{v_j\}_{j=1}^{M}$ contains represented
-validation windows. Their gap is $\widehat D(\mathcal{T},\mathcal{V})$.
-The same calculation applies to any other pair of available window sets.
+The first two terms measure within-distribution kernel
+similarities, while the third term measures the similarity
+between the two distributions. We use a shared kernel
+parameter $\gamma\simeq2.7540\times10^{-3}$ throughout
+our experiments. As an unbiased estimator,
+\cref{eq:distribution-gap} can take slightly negative values.
 
-\subsection{Offline Selection and Proxy Training}
-\label{sec:proxy-design}
-Given the gap measure in \cref{eq:distribution-gap}, the proxy first chooses
-a training subset offline. For a retention fraction $\rho$, set
-$K=\operatorname{round}(\rho N)$ and select
+\paragraph{Wasserstein distance.}
+\textcolor{red}{Wasserstein distance measures the
+distribution gap between two time-series datasets through
+the minimum transportation cost required to transform
+one empirical window distribution into the other.}
+Let $\mu_A=n^{-1}\sum_i\delta_{a_i}$ and
+$\mu_B=m^{-1}\sum_j\delta_{b_j}$ be the uniform empirical
+distributions of window sets $A$ and $B$, respectively.
+Let $\Pi_{n,m}$ contain nonnegative transport matrices
+whose row sums are $1/n$ and column sums are $1/m$.
+The squared Wasserstein-2 distance is given by
 \begin{equation}
-    S_P \approx \underset{S\subseteq\{1,\ldots,N\},\ |S|=K}{\arg\min}
-    \widehat D\bigl(\{z_i:i\in S\},\mathcal{V}\bigr).
-    \label{eq:proxy-subset}
+ W_2^2(\mu_A,\mu_B)
+ =\min_{\pi\in\Pi_{n,m}}
+ \sum_{i=1}^n\sum_{j=1}^m
+ \pi_{ij}\lVert a_i-b_j\rVert_2^2.
+\label{eq:wasserstein-gap}
 \end{equation}
-We approximately solve \cref{eq:proxy-subset} by greedy forward selection
-without replacement, adding one window at a time. The cross-distribution
-term favors windows similar to validation, while the within-subset term
-discourages redundant choices. This calculation uses only training and
-validation windows and is completed before model training.
+Unlike kernel MMD, Wasserstein distance directly measures
+the transportation cost in the normalized window space
+without requiring a kernel bandwidth. We report $W_2$
+when measuring the distribution gap between datasets
+and minimize the squared transportation cost during
+data selection.
 
-We then train a new
-forecasting model using only those selected training windows. The subset
-stays fixed across epochs; no examples are rescored or reselected as the
-model changes. The same subset can be reused across training seeds and
-compatible model runs.
 
-We also train the random-selection baseline at the same retention fraction.
-For the comparison to isolate the selection rule, the proxy and baseline
-use the same forecasting architecture, optimizer, effective batch size,
-number of updates, and validation-based checkpoint policy. Applying
-\cref{eq:selection-help} with the proxy $P$ in place of $G$ gives the
-proxy training run's random-relative benefit $H_P(c)$. We use this benefit
-as an estimate of the online gradient selector's benefit $H_G(c)$ before
-undertaking its more expensive training run. The proxy replaces repeated
-gradient scoring with one offline subset calculation, while still requiring
-the forecasting training run used to assess its effect.
+\subsection{Distribution-Based Data Selection}
+\label{sec:proxy-design}
+
+\textcolor{red}{We formulate offline data selection as
+a subset optimization problem that minimizes the
+distribution gap between the selected training subset
+and the validation dataset under a fixed data budget.}
+Let $\mathcal{T}=\{z_i\}_{i=1}^N$ denote the represented
+training dataset and $\mathcal{V}=\{v_j\}_{j=1}^M$
+the represented validation dataset. Given a retention
+fraction $\rho$, we select $K=\operatorname{round}(\rho N)$
+training examples. Writing $[N]=\{1,\ldots,N\}$, our
+general selection objective is
+\begin{equation}
+    S^*=
+    \underset{S\subseteq[N],\ |S|=K}{\arg\min}
+    D(\{z_i:i\in S\},\mathcal{V}),
+    \label{eq:general-selection}
+\end{equation}
+where $D$ denotes a distribution gap measure. We instantiate
+this objective using MMD and Wasserstein distance.
+
+\paragraph{MMD-Val.}
+\textcolor{red}{MMD-Val constructs a training subset
+through greedy forward selection, balancing similarity
+to the validation distribution with diversity among
+the selected training examples.}
+Specifically, we approximately solve
+\begin{equation}
+ S_{\mathrm{MMD}}\approx
+ \underset{S\subseteq[N],\ |S|=K}{\arg\min}
+ \widehat D_{\mathrm{MMD}}(\{z_i:i\in S\},\mathcal{V}).
+ \label{eq:proxy-subset}
+\end{equation}
+We initialize the subset with the training window having
+the highest average kernel similarity to the validation
+windows. At each subsequent step, we add the remaining
+training window that minimizes the MMD between the
+updated subset and the validation dataset. The
+cross-distribution term in \cref{eq:distribution-gap}
+favors training windows similar to the validation data,
+while the within-subset term discourages redundant
+selections. The initialization avoids evaluating the
+unbiased MMD estimator on a singleton subset.
+
+\paragraph{Wasserstein-Val.}
+\textcolor{red}{Wasserstein-Val formulates distribution-based
+data selection as a minimum-cost assignment problem,
+selecting distinct training windows that collectively
+match a balanced sample of the validation distribution.}
+We first construct $K$ validation atoms
+$\widetilde v_1,\ldots,\widetilde v_K$ by including each
+validation window $\lfloor K/M\rfloor$ times and sampling
+$K\bmod M$ additional distinct validation windows.
+We then jointly select training windows and determine
+their assignment to the validation atoms by solving
+\begin{equation}
+ \min_{\substack{\sigma:[K]\to[N]\\
+                 \sigma\ \mathrm{injective}}}
+ \frac{1}{K}\sum_{\ell=1}^K
+ \lVert z_{\sigma(\ell)}-\widetilde v_\ell\rVert_2^2.
+ \label{eq:wasserstein-subset}
+\end{equation}
+The injectivity constraint ensures that each training
+window is selected at most once. We solve this problem
+using a rectangular linear assignment solver and obtain
+the selected subset as the image of $\sigma$. This yields
+the exact optimum with respect to the constructed
+validation sample, rather than necessarily the original
+empirical validation distribution.
+
+
+\subsection{Proxy-Based Benefit Estimation}
+\label{sec:proxy-estimation}
+
+\textcolor{red}{We estimate the forecasting benefit of
+online gradient-based data selection using the forecasting
+benefit achieved by training on the distribution-based
+selected subset.}
+Let $P$ denote an offline distribution-based selection
+method and $G$ denote an online gradient-based selection
+method. For each forecasting setting $c\in\mathcal{C}$,
+we train a forecasting model on the subset selected by
+$P$ and compute its benefit $H_P(c)$ relative to random
+selection following \cref{eq:selection-help}. We investigate
+whether this benefit approximates that of gradient-based
+selection:
+\begin{equation}
+    H_P(c)\approx H_G(c), \qquad c\in\mathcal{C}.
+    \label{eq:proxy-objective}
+\end{equation}
+We evaluate this approximation using the agreement
+criteria defined in \cref{sec:selection-comparison}.
+
+\textcolor{red}{By separating data selection from model
+training, our proxy eliminates repeated gradient-based
+scoring and allows the selected subset to be reused
+across compatible training runs.}
+The training subset is constructed once before training
+and remains fixed across epochs. Since subset construction
+does not depend on model parameters or gradients, the
+same subset can be reused across compatible model
+architectures and random seeds. The overall computational
+savings depend on both the offline subset construction
+cost and the online selection overhead that it replaces.
+We analyze these costs in \cref{sec:cost-analysis}.
 
 
 \section{Experiments}
 \label{sec:experiments}
 \subsection{Experimental Setup}
 \label{sec:experimental-setup}
-% Setup sources: mmd_proxy/configs/grid_31x31.json, grid_5x5.json,
-% mmd_proxy/README.md, and the corresponding data/selection/training code.
-% These describe the configured protocol, not completion of all grid cells.
-% The shipped configs use diversity_weight=0; --greats_diversity overrides it.
+\paragraph{Grid and data preparation.}
+\textcolor{red}{Our main study crosses eight univariate training corpora with eight
+validation guides, yielding 64 settings with the same ETTh1 oil-temperature
+(OT) test block.} Sources span ETT, PSM, electricity, exchange rates,
+traffic, SWaT, weather, and wind-farm series; \cref{tab:grid-sources}
+lists all dataset--channel pairs. For retrospective distribution-gap analysis,
+we measure both MMD squared and Wasserstein-2 distance from each training
+source and validation guide to the common test target. Each series is split into ten
+chronological blocks. Training uses blocks 0--7, validation uses block 8,
+and the test target uses ETTh1 block 9. Input and forecast lengths are
+both 96 steps. Windows are confined to individual blocks, including within
+the eight-block training span. We sample evenly across eligible windows to
+obtain exactly 4,536 training, 504 validation, and 504 test examples.
 
-We evaluate whether a model trained on an offline, distribution-selected
-subset can predict the test-MSE benefit of online gradient-based selection.
-The main study crosses 31 training corpora with 31 validation guides against
-one fixed ETTh1 test block; a $5\times5$ grid provides a smaller comparison.
-We compare \textsc{MMD-Val} and \textsc{GREATS} with random and online MMD
-controls at a shared retention budget, using full-data training as an
-additional reference. Across three seeds, we
-measure each method's benefit relative to random selection and compare the
-benefits across settings. \Cref{fig:exp_json} shows the study design; the
-controlled comparisons and implementation details appear in
-\cref{app:experimental-protocol}.
+\textcolor{red}{Data preprocessing excludes held-out observations from scaler fitting and training, but the grid membership itself is test-informed.}
+Each channel is standardized using its eligible non-held-out blocks.
+The union of all validation and test blocks is excluded at dataset level,
+across channels, from scaler fitting and training sources. A prepared data
+artifact stores these windows once so that model and selector comparisons
+use identical arrays, budgets, and target units. This preprocessing does
+not use held-out observations to fit scaling statistics. Separately,
+\emph{membership of the $8\times8$ grid was chosen using MMD distances to
+the test block}; the study is therefore exploratory and the target is not
+an untouched holdout for study design. The PSM clock channel is retained
+as a special case and examined in sensitivity analyses. Detailed preparation
+rules appear in \cref{app:experimental-protocol}; the earlier $31\times31$
+and $5\times5$ designs are described separately in \cref{app:legacy-grid}.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\linewidth]{images/real-json-31.png}
-    \caption{Overview of our framework.}
-    \label{fig:exp_json}
+\paragraph{Selectors, models, and training.}
+\textcolor{red}{We compare random minibatch selection, online \textsc{GREATS}, offline
+\textsc{MMD-Val}, and offline \textsc{Wasserstein-Val}, all retaining 50\%
+of candidate data.} The offline methods each retain 2,268 windows.
+Random and GREATS receive batches of 32 and retain 16; offline arms train
+with batches of 16. All arms take 141 updates per epoch for 15 epochs,
+using Adam and a OneCycle schedule with maximum learning rate $10^{-4}$.
+GREATS uses a random guide batch of 32, activates after 100 random-selection
+steps, and uses the default alignment-only scoring variant. We examine
+CATS, DLinear, LSINet, SEMixer, TimeXer, MLF, and PDF. Architecture is held
+fixed within each selector comparison. Full-data and online MMD controls
+belong to the earlier protocol and are not included in these results.
+
+\paragraph{Available runs and evaluation.}
+\textcolor{red}{The exported results contain seed 0 only, although the configuration requests
+seeds 0, 1, and 2.} We report the available seed without uncertainty bars.
+All seven models have complete results for all 64 settings and all four
+arms. We evaluate the model parameters obtained after 15 training epochs.
+
+\paragraph{Reported quantities.}
+\textcolor{red}{Rank agreement is Spearman correlation between the absolute MSE benefits
+$H_P(c)$ and $H_G(c)$ in \cref{eq:selection-help}.} For intuitive forecasting
+comparisons, we additionally report each arm's relative benefit
+\begin{equation}
+ B_a(c)=100\,
+ \frac{L_{\mathrm{te}}(\widehat\theta_R;c)
+       -L_{\mathrm{te}}(\widehat\theta_a;c)}
+      {L_{\mathrm{te}}(\widehat\theta_R;c)}.
+ \label{eq:relative-benefit}
+\end{equation}
+Positive values mean lower test MSE than random. Averages of $B_a(c)$ are
+computed over cells, rather than as a percentage change in pooled MSE.
+Correlation and percent benefit answer different questions and are not
+interchanged.
+
+
+
+\begin{figure}[!t]
+ \centering
+ \includegraphics[width=\columnwidth]{images/selector_benefit_by_method.pdf}
+ \caption{Agreement with GREATS, colored by offline selector. Each
+ selector contributes 448 model--setting points from seed 0. Axes show
+ selector test MSE minus random test MSE; negative means improvement.
+ Legend Spearman correlations use all 448 points per selector, including
+ those outside the central $[-0.04,0.04]$ view. The inset shows the full
+ range; zero lines mark help/hurt quadrants and the dashed diagonal marks
+ equal effects. Pooled correlations combine seven models and do not
+ represent independent replications.}
+ \label{fig:selector-benefit-agreement}
 \end{figure}
 
-\subsection{Main Results}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{images/spearman_selected__cats.png}
-    \caption{Main results}
-    \label{fig:main_results_spearman}
+\begin{figure}[!t]
+ \centering
+ \includegraphics[width=\columnwidth]{images/selector_benefit_by_model.pdf}
+ \caption{Wasserstein-Val agreement with GREATS, colored by model.
+ Each model contributes 64 settings from seed 0. Legend values give
+ Spearman correlations over all 64 points per model. Axes, zero lines,
+ central view, and full-range inset follow
+ \cref{fig:selector-benefit-agreement}. Negative differences indicate
+ improvement over random; observations outside the central view remain
+ included in every correlation.}
+ \label{fig:selector-benefit-by-model}
 \end{figure}
 
-\haochen{Most outliers seem to come from one training set that is very unreasonable. Maybe we can just remove that.}
 
-% \begin{table}[t]
-%   \centering
-%   \caption{Main results. Define the metrics, units, and whether higher or
-%   lower values are better.}
-%   \label{tab:results}
-%   \begin{tabular}{lcc}
-%     \toprule
-%     Method & Quality ($\uparrow$) & Runtime (s, $\downarrow$) \\
-%     \midrule
-%     Baseline A & --- & --- \\
-%     Baseline B & --- & --- \\
-%     Ours       & --- & --- \\
-%     \bottomrule
-%   \end{tabular}
-% \end{table}
 
-\subsection{Analysis}
-Discuss sensitivity, efficiency, failure cases, and other findings that
-help explain the main results.
 
-% \section{Limitations}
-% \label{sec:limitations}
-% Describe the conditions under which the approach may fail and the scope
-% of the evidence supporting your claims.
+
+\subsection{Agreement Across Models and Distribution Criteria}
+\label{sec:main-results}
+\textcolor{red}{Both offline selectors show positive but model-dependent rank agreement with GREATS (\cref{fig:model-agreement}).}
+MMD-Val correlations range from 0.317 to 0.614 and Wasserstein-Val
+from 0.418 to 0.681. The model-level values appear in \cref{fig:model-agreement}.
+The strongest MMD result is TimeXer (0.614), whereas the strongest
+Wasserstein result is SEMixer (0.681). Neither distribution criterion
+dominates: Wasserstein has higher agreement in four models and MMD in three.
+
+
+
+\subsection{Forecasting Benefit Versus Proxy Agreement}
+\label{sec:forecasting-benefit}
+\textcolor{red}{Positive rank agreement does not imply forecasting improvement: it can reflect agreement about harmful selection as well as agreement about helpful selection.}
+As reported in \cref{tab:gains-signs}, GREATS is approximately neutral for CATS ($+0.03$\%) but negative on average
+for the other six models ($-1.73$\% to $-14.99$\%). Both offline proxies
+have negative mean benefits for every model.
+
+\textcolor{red}{Agreement in the direction of selection benefits is also incomplete.}
+MMD-Val and GREATS have matching signs in 59.4--76.6\% of cells, depending
+on model. For CATS, 64.1\% sign agreement is below the 67.2\% achieved by
+always predicting the majority GREATS outcome in this grid. Near-zero
+clock-channel effects make raw sign counts especially sensitive to numerical
+differences. \Cref{tab:gains-signs} provides method-level gains and sign counts.
+The current results support descriptive ordering more directly than a
+reliable decision rule or an estimate of benefit magnitude.
+
+
+
+\textcolor{red}{The paired test-MSE effects reveal disagreement in both the direction and magnitude of selection benefits (\cref{fig:selector-benefit-agreement,fig:selector-benefit-by-model}).} In the lower-left quadrant both selectors
+help, whereas in the upper-right both hurt; the other two quadrants show
+directional disagreement. Distance from the diagonal reveals disagreement
+in effect magnitude. The first plot colors observations by offline
+criterion, and the second isolates Wasserstein-Val and colors by model.
+These are paired forecasting effects, not distribution distances. Both
+plots cover all seven models under the same training protocol. Spearman
+values are calculated on the complete groups, rather than just the
+observations visible in the central zoom.
+
+\subsection{Dependence on the Guide and Training Data}
+\label{sec:data-effects}
+\textcolor{red}{The benefit of GREATS depends strongly on the validation guide, with recurring patterns across forecasting models.}
+The model-specific curves in \cref{fig:guide-effects} summarize GREATS
+performance by guide, averaging over eight training corpora within each
+model. The figure plots MSE increases; the benefits below use the opposite
+sign, so positive values indicate improvement. The SWaT LIT301 guide is harmful
+on average for all seven models, with mean changes
+between $-16.5$\% and $-48.0$\%. Weather T2 gives positive mean benefits
+for all seven models, although their magnitudes vary from $+0.3$\% to
+$+11.4$\%. These comparisons expose recurring guide-related failures that
+are obscured by a single pooled correlation.
+
+\textcolor{red}{After excluding the clock training row, guide-to-test MMD is negatively
+associated with mean GREATS benefit across the eight guides for all seven
+models (Spearman correlations from $-0.714$ to $-0.952$).} This is a
+retrospective diagnostic using test distributions, not a deployable
+selection rule. Only eight distinct guides enter each correlation, and
+this association does not establish that distance alone determines benefit.
+Training-source breakdowns are given in \cref{fig:training-effects}.
+
+
+
+\subsection{Does Source Gap Predict Proxy Agreement?}
+\label{sec:gap-agreement}
+\textcolor{red}{To examine whether distribution gap predicts proxy agreement, we condition the agreement calculation on one training source or validation guide at a time.}
+For each validation guide, we pool the 56 paired absolute MSE benefits
+from eight training corpora and seven models, then compute Spearman
+agreement between each offline selector and GREATS. Repeating this for
+each training corpus pools eight guides and seven models. Each conditional
+agreement value is thus a correlation over 56 pairs, not an average of
+losses or of correlations. We examine whether these conditional agreement
+values are associated with the corresponding source-to-test MMD gaps. These
+gaps are test-informed diagnostics.
+
+
+
+\textcolor{red}{Agreement varies substantially with the source, but the pooled profiles do not support a uniform relationship between larger MMD gap and lower proxy agreement.} Across guides, MMD-Val
+ranges from $-0.316$ for Wind T11 to $0.659$ for LIT301, while
+Wasserstein-Val ranges from $0.191$ to $0.654$. Across training sources,
+MMD-Val ranges from $0.188$ to $0.611$ and Wasserstein-Val from $0.028$
+to $0.682$. The profiles are not monotone in MMD gap: for example,
+LIT301 has a larger gap than Wind T11 but much higher agreement.
+Across the eight guides, Spearman correlations between MMD gap and these
+agreement profiles are $-0.167$ (MMD-Val) and $0.048$ (Wasserstein-Val);
+across training sources they are $-0.452$ and $-0.143$.
+
+\textcolor{red}{The observed relationship between distribution gap and proxy agreement is sensitive to how agreement is aggregated across models.}
+As an aggregation diagnostic, we separately compute agreement over eight
+opposite-axis sources within each model and average the seven resulting
+correlations. For the MMD-Val training profile, its association with MMD
+gap changes from $-0.452$ under pooling to $-0.905$ under this alternative.
+This sensitivity limits conclusions about gap itself; it should not
+be interpreted as a causal effect. \Cref{app:conditional-agreement} reports
+both aggregation rules and the Wasserstein-gap diagnostic. Complete
+per-model benefit maps and conditional curves are in
+\cref{app:model-details}.
+
+\subsection{Sensitivity and Scope of the Evidence}
+\label{sec:limitations}
+\textcolor{red}{Excluding the clock training row and guide column leaves positive
+MMD agreement across models (0.324--0.680).} Excluding LIT301
+as well reduces agreement to 0.172 for MLF and 0.130 for PDF, but leaves
+0.644 for TimeXer and 0.530 for CATS (\cref{tab:sensitivity}). Thus, the
+signal is not solely due to clock inputs, while shared failures on a
+particularly difficult guide contribute differently across models.
+These are sensitivity checks, not replacements for the full-grid results.
+
+\textcolor{red}{The single-seed, shared-baseline, and test-informed experimental design limits the reliability and generalizability of the observed agreement.} Each cell has one seed, and
+both benefits subtract the same random baseline; a disjoint-seed baseline
+diagnostic is unavailable. Settings reuse training sources, guides, and
+one test block, so they are not independent replications. Test-informed
+grid membership further limits generalization claims. The exports do not
+establish end-to-end computational savings. Additional seeds and a study with test-independent membership
+are needed to assess reliability beyond this exploratory grid.
 
 \section{Conclusion}
 \label{sec:conclusion}
-Summarize the contribution, the main finding, and the most relevant future work.
+\textcolor{red}{Offline MMD- and Wasserstein-based selection provide model-independent
+subset criteria whose training benefits show positive, but model-dependent,
+rank agreement with GREATS.} The $8\times8$ study
+also reveals recurring failures under mismatched guides and distinguishes
+proxy agreement from forecasting improvement. Current evidence motivates
+further assessment of these proxies rather than establishing reliable
+magnitude prediction or uniformly beneficial selection.
 
-\bibliographystyle{plainnat}
-\bibliography{references}
+% These required statements do not count toward the eight-page main-body limit.
+\section*{AI Use Statement}
+An AI coding assistant was used to adapt the manuscript's LaTeX formatting,
+inspect experiment summaries and implementation details, generate result
+figures and tables, and revise the methods and experimental presentation.
+\haochen{Complete the AI-use disclosure before submission.}
+
+\section*{Impact Statement}
+\textcolor{red}{Efficient data selection could reduce forecasting computation, but may
+underrepresent rare temporal regimes.} Distribution shifts can also make
+validation-based assessments unreliable. Consequential applications require
+evaluation across relevant regimes and affected populations.
+
+\bibliographystyle{icml2027}
+\IfFileExists{references.bib}{%
+  \bibliography{references}%
+}{%
+  \PackageWarning{paper}{Missing references.bib; restore before submission}%
+  \section{References}
+  \noindent\textit{Draft: references.bib is missing. Restore the bibliography
+  and add the required citations before submission.}
+}
 
 \clearpage
 \appendix
+\onecolumn
 
 \section{Additional Experimental Details}
 \label{app:details}
 
-\subsection{Detailed Experimental Protocol}
+\subsection{Data Preparation and Detailed Protocol}
 \label{app:experimental-protocol}
-The control arms distinguish the effects of selection criterion, selection
-timing, and training on less data. We use the following common protocol for
-each comparison.
+\paragraph{Sources and grid membership.}
+The main grid uses fixed chronological training, validation, and test blocks, with source membership determined using test-informed distances (\cref{tab:grid-sources}). All training spans use
+blocks 0--7 and all guide spans use block 8; ETTh1 OT block 9 is the
+common test target. The source configuration records the indices
+$\{0,3,6,16,19,23,26,29\}$ on each axis of a preceding 30-source,
+test-gap-based candidate ordering. Consequently, the names on the two
+axes need not coincide even at the same position. Membership used test
+MMD distances and is part of the exploratory design. The PSM clock
+channel is a timestamp signal, not an ordinary sensor measurement.
 
-\paragraph{Study design and data.}
-We study whether the forecasting benefit of offline distribution-based
-selection tracks that of online gradient-based selection across different
-training and validation distributions. Each experimental setting consists of
-one univariate training corpus, one validation block used to guide selection,
-and a fixed test block. Our main configuration crosses 31 training corpora
-with 31 validation blocks, yielding 961 settings. The series are selected
-deterministically at evenly spaced positions from the screened candidate
-collection, without consulting test distances. They cover ETT, PSM, SWaT,
-electricity, exchange rates, traffic, weather, and Monash series from domains
-including energy, pedestrian counts, and sunspot activity. The training and
-validation axes use the same 31 dataset--channel pairs but different temporal
-segments, allowing both within-series and cross-series comparisons. A smaller
-$5\times5$ configuration uses five evenly spaced entries from each axis.
-Throughout both grids, the test target is the final chronological block of
-the oil-temperature (OT) channel in ETTh1.
+\begin{table}[ht]
+ \centering
+ \caption{Sources in the main $8\times8$ grid. Each row lists one position
+ on each axis, not a specially paired experiment: all 64 cross-products
+ are evaluated. The fixed test source is ETTh1 OT block 9.}
+ \label{tab:grid-sources}
+ \begin{tabular}{rll}
+ \toprule
+ Position & Training source (blocks 0--7) & Guide (block 8)\\
+ \midrule
+ 1 & ETTh1: OT & Oikolab weather: T2\\
+ 2 & Oikolab weather: T6 & Traffic: 790\\
+ 3 & PSM: feature\_0 & PSM: feature\_0\\
+ 4 & Electricity: 187 & Electricity: 187\\
+ 5 & PSM: feature\_2 & Wind farms: T11\\
+ 6 & PSM: feature\_1 & SWaT: FIT504\\
+ 7 & Exchange rate: 5 & SWaT: LIT301\\
+ 8 & PSM: timestamp\_(min) & PSM: timestamp\_(min)\\
+ \bottomrule
+ \end{tabular}
+\end{table}
 
-\paragraph{Temporal splits and preprocessing.}
-Each series is partitioned into ten approximately equal chronological blocks.
-Training uses blocks 0--7, validation uses block 8, and the fixed test target
-uses block 9. We construct sliding windows with an input length of 96 and a
-forecast horizon of 96 time steps; windows remain inside their assigned
-contiguous split. The training corpus is capped at 4,536 windows, sampled at
-evenly spaced positions to control data volume across sources. Each
-dataset--channel pair is standardized independently using only eligible
-non-held-out blocks. For a grid, the excluded blocks are the union of all
-validation blocks and the test block, so scaling is consistent across cells.
-Held-out blocks are also excluded from training sources at the dataset level,
-regardless of channel, to prevent access to contemporaneous observations
-through another channel of the same dataset.
+\paragraph{Splits, scaling, and sampling.}
+For a series of length $T$, the first nine chronological blocks contain
+$\lfloor T/10\rfloor$ observations each; the last absorbs the remainder.
+Each window contains 96 input steps and 96 future steps and remains
+inside a single block. Decoder context length is 48 when used by the
+backbone; it does not add dimensions to the 192-step distance representation.
+The training pool concatenates eligible windows from blocks 0--7,
+without constructing windows across block boundaries.
 
-\paragraph{Selection methods.}
-The central comparison is between \textsc{GREATS} and offline
-\textsc{MMD-Val}, with a retention ratio of $0.5$. \textsc{Random} retains
-half of each candidate minibatch uniformly at random and provides the
-budget-matched baseline. \textsc{GREATS} scores candidate windows against a
-random guiding batch of 32 validation windows using ghost-gradient inner
-products. The default configuration selects the top-scoring half by raw
-gradient alignment; this is the alignment-only variant. The implementation
-also supports the identity-Hessian greedy diversity correction with weight
-1, which is treated as a separate variant when enabled.
-\textsc{MMD-Val} constructs a fixed subset of 2,268 training windows before
-model training, using greedy forward selection without replacement to
-approximately minimize squared maximum mean discrepancy (MMD) to validation.
-The subset is reused across epochs and seeds. Two additional controls are
-\textsc{Full}, which trains on the entire budgeted corpus, and
-\textsc{MMD-Batch}, which applies the MMD criterion within each candidate
-minibatch. The latter helps distinguish the effect of the selection criterion
-from that of selecting a fixed subset offline. Both guided minibatch methods
-retain random halves for the first 100 optimizer steps before activating
-their selection rules.
+For each dataset, the union of all grid validation and test blocks is
+excluded from training sources at dataset level, regardless of channel.
+The manifest excludes ETTh1 block 9; PSM, SWaT, electricity, Oikolab
+weather, wind farms, and traffic block 8. Each channel's standard scaler
+is fitted using that channel's remaining blocks and reused across all
+cells. These eligible fitting blocks may include blocks outside the
+specified training span; they exclude the grid's held-out blocks.
+Thus the common test target is measured in the same standardized units
+in every cell. Training and evaluation windows are sampled at evenly
+spaced positions over their respective eligible pools, giving exactly
+4,536/504/504 training/validation/test windows. No prefix-only subsampling
+or cross-block context is used.
 
-\paragraph{Distribution estimation settings.}
-We instantiate the representation and kernel in
-\cref{sec:distribution-gap} with 192-step input--target windows.
-Validation representations are capped at 2,000 evenly spaced windows.
-Distribution gaps are estimated using unbiased MMD squared on up to 500
-windows per sample, repeated over eight subsamples. The shared kernel
-parameter is fitted once over the training and validation series in the grid.
+\paragraph{Prepared artifact and reuse.}
+The prepared artifact stores eight training arrays, eight validation arrays,
+and one test array, with split metadata, geometry, per-file hashes, a
+dataset identity, and the shared kernel parameter. Training loads these
+arrays rather than reconstructing or resampling the CSVs per model.
+The selector interface permits validation access and excludes test access;
+test evaluation is performed after training has finished.
+Separate test-distance diagnostics and test-informed grid construction
+must not be confused with this selector-level restriction.
 
-\paragraph{Forecasting model and optimization.}
-\haochen{We measured our proxy on multiple models ... } The configured backbone is CATS, with hidden and feed-forward dimensions of
-256, 16 attention heads, three decoder layers, patch length and stride of 24,
-and dropout of 0.2. The model instance-normalizes its input window and
-transforms predictions back to the series' standardized scale. Every method
-uses the same training loop, mean squared error (MSE) objective, Adam
-optimizer, and OneCycle learning-rate schedule with a maximum learning rate
-of $10^{-4}$. Training lasts 15 epochs and is repeated with seeds 0, 1, and 2.
-Online selectors receive candidate batches of 32 and retain 16 windows per
-update. The offline subset uses batches of 16, giving both approaches 141
-optimizer updates per epoch after dropping incomplete batches. Thus, the
-selected-data methods match in effective batch size, update count, and
-learning-rate schedule. The full-data control uses batches of 32.
+\paragraph{Selection and update budgets.}
+All four active arms retain half of the candidate data and use matched update and retained-window exposure budgets. Random samples
+half of each candidate minibatch uniformly; GREATS uses ghost-gradient
+alignment against 32 random validation windows and retains the
+highest-scoring half. GREATS uses random halves for its first 100 updates;
+the default diversity correction weight is zero. MMD-Val applies greedy
+forward selection; Wasserstein-Val solves the assignment in
+\cref{eq:wasserstein-subset}, with target seed 0. Their 2,268-window
+subsets are fixed and shared across compatible runs. Online arms consume
+32 candidates and optimize on 16 windows per step; offline arms optimize
+on batches of 16 from their fixed pools. Dropping incomplete batches
+produces 141 updates and 2,256 retained-window exposures per epoch for
+each arm. The selection pool size is distinct from the number of exposures
+after this final-batch truncation.
 
-\paragraph{Checkpoint selection and reporting.}
-For each method and seed, we select the checkpoint with the lowest validation
-MSE and evaluate it once on the fixed test block. Test MSE is measured in the
-consistently standardized target units. We aggregate results over the three
-seeds and assess proxy agreement using the framework in
-\cref{sec:selection-comparison}. Final-epoch checkpoint evaluations, when
-performed after a validation-selected run, are reported separately as
-post-hoc diagnostics.
+\paragraph{Models and optimization.}
+The seven backbones are CATS, DLinear, LSINet, SEMixer, TimeXer, MLF,
+and PDF, using the shared forecasting wrapper and a fixed backbone within
+each comparison. The configured CATS architecture has hidden and
+feed-forward dimensions 256, 16 heads, three decoder layers, patch length
+and stride 24, and dropout 0.2. Other backbones use their implementation
+defaults unless overridden by the configuration. The common optimization
+protocol uses MSE, Adam, 15 epochs, and OneCycle with maximum learning
+rate $10^{-4}$. Each backbone instance-normalizes its input and maps
+predictions back to the channel's standardized units.
 
-\paragraph{Proxy agreement analysis.}
-We compare $H_G(c)$ and $H_P(c)$ across settings using Spearman
-correlation, and examine agreement within each training corpus and each
-validation block. Because both benefits subtract the same estimated
-random baseline, variation in that baseline can induce correlation. We
-therefore also compute a diagnostic that uses disjoint subsets of the
-random baseline's seeds for the two differences. Test outcomes enter
-these analyses only after training and checkpoint selection; they do not
-affect the proxy subset.
+\paragraph{Distances and transport details.}
+Distribution diagnostics and offline selection use the same normalized window representation but differ in their evaluation and optimization procedures.
+The normalized input--target vectors have dimension 192. The configured
+kernel bandwidth is fixed at $0.002754022885868292$. Sampled MMD gap
+summaries use up to 500 windows over eight repetitions. The full-window
+test-distance diagnostic instead evaluates unbiased MMD on all budgeted
+windows with blockwise summation. Exact full-distribution $W_2$ diagnostics
+with unequal sample counts repeat atoms to a common equal-mass size and
+solve a square assignment; they do not perform source subset selection.
+The offline Wasserstein selector instead solves a $2{,}268\times4{,}536$
+rectangular assignment against the balanced validation sample.
 
+\paragraph{Export coverage and statistical interpretation.}
+The available results cover all 64 four-arm settings for each of seven models, but only for seed 0.
+Repeated exports and figures are not additional
+replications. The configuration requests three seeds, but the reported
+exports contain one. Shared-baseline correlation cannot be diagnosed with
+disjoint random seeds here, and cell-level independence is not assumed.
 
+\subsection{Earlier Large-Grid Protocol}
+\label{app:legacy-grid}
+The previous draft used a $31\times31$ design (961 configured settings)
+and a smaller $5\times5$ comparison. That design crossed training and
+validation dataset--channel pairs from ETT, PSM, SWaT, electricity,
+exchange rates, traffic, weather, and Monash sources, with ETTh1 OT
+block 9 as target. The protocol specified training blocks 0--7,
+validation block 8, 96-step inputs and forecasts, a 4,536-window training
+budget, CATS, 15 training epochs, and seeds 0, 1, and 2. Its candidate
+list was sampled at evenly spaced positions from a screened collection;
+this differs from the test-gap-based membership of the current $8\times8$
+grid. Earlier controls included full-data training and online MMD
+minibatch selection, in addition to random, GREATS, and offline MMD-Val.
+These controls are not part of the active four-arm comparison.
+
+The earlier grid is retained as protocol context only and contributes no
+results to the current analysis. Its detailed specification is preserved
+in \texttt{legacy\_31x31\_protocol.tex} for revision tracking; it is not
+included as an active experimental specification.
 
 \subsection{Cost Analysis}
 \label{sec:cost-analysis}
 Let $N$ denote the number of candidate training windows after applying the
 data budget, $M$ the number of sampled validation windows, $d$ the
-representation dimension, and $K$ the number of retained windows. Offline
-\textsc{MMD-Val} selection requires no model forward or backward passes.
+representation dimension, and $K$ the number of retained windows. Offline \textsc{MMD-Val} selection requires no model forward or backward passes but incurs kernel computation and greedy subset-construction costs.
 Constructing the normalized representations costs $O((N+M)d)$. Computing
 each candidate's mean RBF-kernel similarity to validation evaluates $NM$
 pairs and costs $O(NMd)$. Greedy selection then maintains each candidate's
@@ -517,6 +908,7 @@ Kernel blocks are computed in chunks and candidate--candidate kernel columns
 are generated on demand. With bounded chunk storage, memory consumption is
 $O((N+M)d+N)$, without storing a full $N\times N$ kernel matrix.
 
+At a fixed retention fraction, MMD-Val subset construction has a quadratic cost in the candidate pool size.
 Our experiments retain a fixed fraction $\rho$ of the candidate pool, so
 $K\approx\rho N$ and the dominant selection cost becomes
 \begin{equation}
@@ -542,13 +934,118 @@ lower cost at arbitrary pool sizes; the fixed-fraction quadratic term makes
 a bounded candidate pool and subset reuse important to the proxy's
 computational efficiency.
 
+\paragraph{Wasserstein subset construction.}
+Computing the $K\times N$ squared-Euclidean cost matrix costs $O(KNd)$
+time and $O(KN)$ storage, in addition to representation storage. The
+rectangular assignment solver adds its own optimization cost; the MMD
+greedy complexity above does not apply to it. Both $K$ and $N$ grow with
+the candidate budget at fixed retention fraction. The cached assignment
+can be reused across compatible runs, but no timing comparison is
+established by the current matrix summaries.
+
+\begin{figure}[!t]
+ \centering
+ \includegraphics[width=\textwidth]{images/greats_by_training_source.pdf}
+ \caption{Training-source breakdown of GREATS benefit (\%),
+ averaged over the eight validation guides, with the same test block and
+ seed 0. Clock-trained models have near-zero selection effects; a favorable
+ result for one guide can be obscured by averaging over mismatched guides.
+ Colors are centered at zero; positive values indicate improvement.}
+ \label{fig:training-effects}
+\end{figure}
+
 \section{Additional Results}
 \label{app:results}
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=1\linewidth]{images/matrix_delta_by_train__cats__selected.png}
-    \caption{ablation}
-    \label{fig:ablation}
-\end{figure}
-\haochen{too small}
+\begin{table}[ht]
+ \centering
+ \caption{Mean relative test-MSE benefits (\%) and literal sign agreement
+ with GREATS (\%). Positive benefit indicates improvement over random.
+ Averages and signs use complete four-arm cells; sign agreement includes
+ arbitrarily small nonzero differences. No seed uncertainty is estimated.}
+ \label{tab:gains-signs}
+ \input{tables/gains_and_signs.tex}
+\end{table}
+
+\begin{table}[!ht]
+ \centering
+ \caption{Sensitivity of Spearman agreement with GREATS.
+ All uses 64 settings; No clock removes its training row and guide column
+ (49 settings); the final exclusion also removes the LIT301 guide
+ (42 settings). Exclusions are descriptive robustness checks.}
+ \label{tab:sensitivity}
+ \input{tables/sensitivity.tex}
+\end{table}
+
+
+
+\subsection{Conditional Agreement and Aggregation Diagnostics}
+\label{app:conditional-agreement}
+The main and alternative conditional profiles differ in how they aggregate agreement across models: the main profiles pool 56 absolute-benefit pairs per source, whereas the alternative computes agreement separately within each model.
+The within-model alternative averages seven correlations, each computed
+over only eight opposite-axis sources; it is an arithmetic descriptive
+summary, not the correlation of averaged benefits. For fixed guides,
+associations of MMD gap with this mean-correlation profile are $-0.595$
+for MMD-Val and $-0.262$ for Wasserstein-Val. For fixed training sources,
+they are $-0.905$ and $-0.048$. These differ from the pooled associations
+in \cref{sec:gap-agreement}, particularly for MMD-Val.
+
+Using source-to-test Wasserstein distance rather than MMD gap also changes
+the descriptive association. With the pooled profiles, the eight-guide
+associations become $0.405$ (MMD-Val) and $0.429$ (Wasserstein-Val);
+the eight-training-source associations become $-0.833$ and $-0.500$.
+With the mean within-model profiles, the corresponding values are
+$-0.048$, $0.167$, $-0.643$, and $-0.143$, respectively. These are
+second-level correlations between eight source gaps and eight conditional
+agreement estimates, not correlations over 56 independent gaps. Neither
+aggregation choice removes the shared random baseline or the test-informed
+membership of the grid. Clock-source effects can also be nearly zero,
+which makes their rank ordering sensitive to small numerical differences.
+
+The numerical source record includes all 16 source profiles, both gap
+metrics, pooled and mean correlations for each selector, and all seven
+within-model correlations. No source or model is excluded from the main
+profiles. Additional seeds and test-independent source selection are needed
+to distinguish a reproducible gap effect from source identity and aggregation.
+
+\section{Complete Results by Model}
+\label{app:model-details}
+All seven models contribute 64 complete settings and four measured arms.
+The scatter's central zoom does not show every observation at full size:
+\cref{tab:scatter-coverage} accounts for each model's Wasserstein points.
+The insets and reported correlations include all 448 observations. Points
+can also overlap when effects are nearly identical. A dot's absence from
+the central view is therefore not a missing run.
+
+\begin{table}[ht]
+ \centering
+ \caption{Coverage of the Wasserstein model-colored scatter. The central
+ view requires both signed MSE differences to lie in $[-0.04,0.04]$.
+ Every point outside that view is retained in the full-range inset and
+ in the Spearman calculation. Counts refer to observations, not the
+ number of visually distinct markers after overlap.}
+ \label{tab:scatter-coverage}
+ \input{tables/scatter_coverage.tex}
+\end{table}
+
+The following pages show every train--guide effect for each guided method,
+with the measured random arm as reference, and all 224 within-model
+conditional correlations. Rows T1--T8 and columns V1--V8 use the source
+positions in \cref{tab:grid-sources}. No model, source, or cell is removed.
+Colors in the benefit maps are symmetric logarithmic, with a linear region
+within $\pm1$\%, so extreme losses do not conceal smaller effects and no
+value is clipped. The per-model conditional curves use eight pairs per
+correlation; they expose heterogeneity hidden by pooling models.
+
+% \input{tables/model_details.tex}
+
+\paragraph{Reproducible presentation.}
+Figures and quantitative tables are regenerated from the explicit seed-0
+matrix exports by \texttt{tools/build\_results.py};
+\texttt{tools/embed\_plot\_fonts.py} embeds Type~1 plot fonts before compilation.
+The script aligns
+training and validation axes by source names, rather than assuming a shared
+row order across exports. The provenance manifest records the source
+files, metric definitions, and missing coverage. Correlations are computed
+from absolute MSE benefits; percentage gains are used only for the
+forecasting-performance views.
 \end{document}

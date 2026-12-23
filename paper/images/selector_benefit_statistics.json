@@ -1,0 +1,4067 @@
+{
+  "sources": [
+    "results/_sweep/comparisons/mmd_val/cats/matrix__cats__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/dlinear/matrix__dlinear__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/lsinet/matrix__lsinet__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/semixer/matrix__semixer__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/timexer/matrix__timexer__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/mlf/matrix__mlf__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/pdf/matrix__pdf__last__seeds0.json"
+  ],
+  "evaluation": "after 15 training epochs",
+  "seed": 0,
+  "point_unit": "model x training source x validation guide",
+  "x": "GREATS test MSE minus random test MSE",
+  "panel_a_y": "MMD-Val or Wasserstein-Val test MSE minus random test MSE; colored by selector",
+  "panel_b_y": "Wasserstein-Val test MSE minus random test MSE; colored by seven models",
+  "sign": "negative means improvement over random",
+  "spearman_by_selector_all_448": {
+    "MMD-Val": 0.4799179544614963,
+    "Wasserstein-Val": 0.5017476516473168
+  },
+  "spearman_wasserstein_by_model_all_64": {
+    "cats": 0.4181318681318681,
+    "dlinear": 0.47248168498168497,
+    "lsinet": 0.4561813186813186,
+    "semixer": 0.680631868131868,
+    "timexer": 0.5905677655677655,
+    "mlf": 0.5611263736263735,
+    "pdf": 0.5194597069597069
+  },
+  "correlation_scope": "All observations, including those outside the central zoom.",
+  "axes": "linear; equal x/y scales; central window [-0.04,0.04]; all observations retained in full-range insets",
+  "points": [
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.001116318677468281,
+      "mmd_delta_mse": 0.0017108261269867114,
+      "wasserstein_delta_mse": 0.002826889986714362
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.006491238477999567,
+      "mmd_delta_mse": 0.005433194536380664,
+      "wasserstein_delta_mse": 0.0013925420544134842
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "ETTh1:OT:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.00915235533285394,
+      "mmd_delta_mse": 0.0051373019420280636,
+      "wasserstein_delta_mse": 0.005468725842773595
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -2.2375079059097636e-05,
+      "mmd_delta_mse": 0.004857625910844751,
+      "wasserstein_delta_mse": -0.0005802483785720125
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "ETTh1:OT:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.01261905261448451,
+      "mmd_delta_mse": 0.004987029171494586,
+      "wasserstein_delta_mse": 0.005030269976015453
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.009158362787236612,
+      "mmd_delta_mse": 0.0020695770228350563,
+      "wasserstein_delta_mse": -0.0008510007429375216
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.031096252499434054,
+      "mmd_delta_mse": 0.012187858895649994,
+      "wasserstein_delta_mse": 0.0014578923977241337
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.015327533716877936,
+      "mmd_delta_mse": 0.027437599090041315,
+      "wasserstein_delta_mse": 0.029014083285811093
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.03130808141496447,
+      "mmd_delta_mse": -0.019843512741976946,
+      "wasserstein_delta_mse": -0.0016016159108076244
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.02842867752862356,
+      "mmd_delta_mse": -0.02425917210402312,
+      "wasserstein_delta_mse": -0.032499011546846424
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "exchange_rate:5:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.03204812574638892,
+      "mmd_delta_mse": -0.02435933029840863,
+      "wasserstein_delta_mse": -0.02023405845833834
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0006596915936343956,
+      "mmd_delta_mse": 0.029842056294597644,
+      "wasserstein_delta_mse": 0.049561135983340956
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "exchange_rate:5:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.03095958598707088,
+      "mmd_delta_mse": -0.023233099904640647,
+      "wasserstein_delta_mse": -0.02401469529621185
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.029730692111625864,
+      "mmd_delta_mse": -0.021885711049276696,
+      "wasserstein_delta_mse": -0.013929654681493375
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.11698175359655309,
+      "mmd_delta_mse": 0.08665247821303272,
+      "wasserstein_delta_mse": 0.06800886184450179
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -0.011861240422284161,
+      "mmd_delta_mse": 0.12306798513604218,
+      "wasserstein_delta_mse": 0.17894160179864793
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.019051810421010174,
+      "mmd_delta_mse": -0.0012303247022881075,
+      "wasserstein_delta_mse": 0.0033012029355165146
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.017002948377498245,
+      "mmd_delta_mse": -0.008039364739069868,
+      "wasserstein_delta_mse": -0.007211582685904536
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.01495152364962947,
+      "mmd_delta_mse": -0.01282564578232942,
+      "wasserstein_delta_mse": -0.001248330035537648
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.008219100180126365,
+      "mmd_delta_mse": 0.006847726604925886,
+      "wasserstein_delta_mse": 0.006265599576253736
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.009890964737644906,
+      "mmd_delta_mse": -0.00985848682898062,
+      "wasserstein_delta_mse": -0.0007676731341730442
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.008986870447794587,
+      "mmd_delta_mse": -0.011979064298054537,
+      "wasserstein_delta_mse": 0.01222175517410197
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.044571454562838106,
+      "mmd_delta_mse": 0.013119233033013725,
+      "wasserstein_delta_mse": 0.0028165008025194532
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -0.008082881175651757,
+      "mmd_delta_mse": 0.04413799949423976,
+      "wasserstein_delta_mse": 0.06608290331704277
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.010079410341050893,
+      "mmd_delta_mse": 0.0006836983892652693,
+      "wasserstein_delta_mse": 0.005480200525314088
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.009839173977967922,
+      "mmd_delta_mse": -0.0004366011846633211,
+      "wasserstein_delta_mse": 0.0015996782867996745
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.005553841590881348,
+      "mmd_delta_mse": -0.00010576260783684566,
+      "wasserstein_delta_mse": 0.001847946454608257
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.004086018870116545,
+      "mmd_delta_mse": 0.0015016251770907652,
+      "wasserstein_delta_mse": 0.002384437455071345
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.0022027631285329308,
+      "mmd_delta_mse": 0.0009516193753197066,
+      "wasserstein_delta_mse": 0.003260412544169755
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.009226988232324998,
+      "mmd_delta_mse": 7.525386002958656e-05,
+      "wasserstein_delta_mse": -0.006021884383347928
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.00975161065500249,
+      "mmd_delta_mse": 0.006875613379100004,
+      "wasserstein_delta_mse": 0.002427373298261537
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.009542050185026935,
+      "mmd_delta_mse": 0.008182176837214727,
+      "wasserstein_delta_mse": 0.011332199687049488
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "electricity:187:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.005356782012515604,
+      "mmd_delta_mse": 0.0024616276776349144,
+      "wasserstein_delta_mse": 0.002414838346854714
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0037731708042205298,
+      "mmd_delta_mse": 0.002219715446391435,
+      "wasserstein_delta_mse": 0.0024661052794683475
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "electricity:187:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.002544343786895595,
+      "mmd_delta_mse": 0.0030844999999596334,
+      "wasserstein_delta_mse": 0.003606069655645458
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.00025154043126988934,
+      "mmd_delta_mse": 0.002241816470231958,
+      "wasserstein_delta_mse": 0.002218593996037882
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "electricity:187:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0001761408709975154,
+      "mmd_delta_mse": 0.0030147859028407525,
+      "wasserstein_delta_mse": 0.004596044777562383
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "electricity:187:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.00537638437180292,
+      "mmd_delta_mse": 0.0027394982242079646,
+      "wasserstein_delta_mse": 0.0020219188518625086
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.006170069099103337,
+      "mmd_delta_mse": 0.004432686737605496,
+      "wasserstein_delta_mse": 0.0014137433319495463
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.007526462040250259,
+      "mmd_delta_mse": 0.0058038433392842564,
+      "wasserstein_delta_mse": 0.010743947886916058
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.023119092618346854,
+      "mmd_delta_mse": -0.007220428141336596,
+      "wasserstein_delta_mse": -0.008029335390323064
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.02383398000525419,
+      "mmd_delta_mse": -0.006272628824546864,
+      "wasserstein_delta_mse": -0.009256139949516018
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.022061831105953805,
+      "mmd_delta_mse": -0.006762198670200573,
+      "wasserstein_delta_mse": -0.011035526871050486
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.00331771752190968,
+      "mmd_delta_mse": -0.005743791817357305,
+      "wasserstein_delta_mse": 0.003273627114674396
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.02251683278058572,
+      "mmd_delta_mse": -0.0072090114865984295,
+      "wasserstein_delta_mse": -0.012298475497614147
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.00852146792033362,
+      "mmd_delta_mse": -0.01013999956625479,
+      "wasserstein_delta_mse": -0.013587822989811982
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.049701492622415855,
+      "mmd_delta_mse": 0.0400191589638039,
+      "wasserstein_delta_mse": 0.02069384774203023
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -0.015890758819680995,
+      "mmd_delta_mse": -0.012769733156476712,
+      "wasserstein_delta_mse": 0.14519108161724434
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.017509897234578603,
+      "mmd_delta_mse": -0.01359486232989679,
+      "wasserstein_delta_mse": -0.011213245215239337
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.016913508927380597,
+      "mmd_delta_mse": -0.008086582970997638,
+      "wasserstein_delta_mse": -0.010520118569570872
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.017323785358005092,
+      "mmd_delta_mse": -0.008702309674056108,
+      "wasserstein_delta_mse": -0.009381509647167538
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.006285502797081358,
+      "mmd_delta_mse": 0.0002747906578911691,
+      "wasserstein_delta_mse": 0.000632023054455963
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.01526735131702725,
+      "mmd_delta_mse": -0.008246469749975449,
+      "wasserstein_delta_mse": -0.00028877504288203626
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.006578535629958707,
+      "mmd_delta_mse": -0.008370719258747397,
+      "wasserstein_delta_mse": -0.007303638433022466
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.04664368036562805,
+      "mmd_delta_mse": 0.004328238270270138,
+      "wasserstein_delta_mse": 0.00042084726707014575
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -0.009588879567605471,
+      "mmd_delta_mse": 0.06311098040727081,
+      "wasserstein_delta_mse": 0.16081384880832894
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -4.516076789473633e-07,
+      "mmd_delta_mse": -3.153684924317446e-09,
+      "wasserstein_delta_mse": 5.771243383190239e-08
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -3.3239838939658206e-07,
+      "mmd_delta_mse": -6.559664611494043e-08,
+      "wasserstein_delta_mse": 1.5642277148564254e-07
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -3.267217565383618e-07,
+      "mmd_delta_mse": -7.095791043632005e-08,
+      "wasserstein_delta_mse": 1.1290191972990193e-07
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -1.4601561126870166e-07,
+      "mmd_delta_mse": 2.459874229310266e-08,
+      "wasserstein_delta_mse": 5.140506401102307e-08
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -3.339752318309852e-07,
+      "mmd_delta_mse": -8.546486102156692e-08,
+      "wasserstein_delta_mse": 3.815958740660541e-08
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -6.76150044426338e-07,
+      "mmd_delta_mse": -3.815958740660541e-08,
+      "wasserstein_delta_mse": -8.294191311541965e-08
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -8.360418693176275e-07,
+      "mmd_delta_mse": -4.2890114765326004e-08,
+      "wasserstein_delta_mse": 1.3403160861735763e-07
+    },
+    {
+      "model": "cats",
+      "model_label": "CATS",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -2.024665711419793e-06,
+      "mmd_delta_mse": 1.5736887695738666e-07,
+      "wasserstein_delta_mse": 1.5106150713650734e-07
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.001579733121962773,
+      "mmd_delta_mse": 0.00184603090639468,
+      "wasserstein_delta_mse": -0.0003073861990025434
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.004475321719255396,
+      "mmd_delta_mse": 0.007152813136892977,
+      "wasserstein_delta_mse": 0.001163896429475661
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "ETTh1:OT:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.00045676143081099796,
+      "mmd_delta_mse": 0.0062650659727671865,
+      "wasserstein_delta_mse": 0.0027076040626203
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 2.5948834797701048e-05,
+      "mmd_delta_mse": -0.0016083641657753528,
+      "wasserstein_delta_mse": -0.0017703878816473367
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "ETTh1:OT:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0008560479002654858,
+      "mmd_delta_mse": 0.006064106547643278,
+      "wasserstein_delta_mse": 0.004267169054223127
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.0021501483109893083,
+      "mmd_delta_mse": 0.003028287774040586,
+      "wasserstein_delta_mse": -0.0016145570568306677
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.028154821622939336,
+      "mmd_delta_mse": -0.0006731225069237651,
+      "wasserstein_delta_mse": -0.001970836409816032
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.028680091181760112,
+      "mmd_delta_mse": 0.0013175408045450893,
+      "wasserstein_delta_mse": 0.0014514847407265385
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.0011716068737090551,
+      "mmd_delta_mse": 0.0012034688677106525,
+      "wasserstein_delta_mse": 0.00018661520468495063
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0033333932281171264,
+      "mmd_delta_mse": 0.0029644300697972553,
+      "wasserstein_delta_mse": -0.00044032000990772147
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "exchange_rate:5:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.00018551078422990308,
+      "mmd_delta_mse": 0.003883077669395968,
+      "wasserstein_delta_mse": 0.0027212273506891094
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.008893251419067383,
+      "mmd_delta_mse": 0.004654064380302636,
+      "wasserstein_delta_mse": 0.0026987759524552263
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "exchange_rate:5:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.0013118736327640546,
+      "mmd_delta_mse": 0.0033743772557172785,
+      "wasserstein_delta_mse": 0.0030559250917384234
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.01060680895255356,
+      "mmd_delta_mse": 0.002189968944226628,
+      "wasserstein_delta_mse": 0.005339346865497571
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.0557279908467853,
+      "mmd_delta_mse": 0.00882607572293155,
+      "wasserstein_delta_mse": 0.006982616961948462
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.08300239194637883,
+      "mmd_delta_mse": 0.0009604228867424874,
+      "wasserstein_delta_mse": 0.0016504592365688686
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.0006801284179485667,
+      "mmd_delta_mse": -0.0019365268409567565,
+      "wasserstein_delta_mse": -0.0015949941186047117
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0015933018512826747,
+      "mmd_delta_mse": -0.0004414442985776895,
+      "wasserstein_delta_mse": -0.0017439584252695595
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0005128462478597301,
+      "mmd_delta_mse": -0.0007021979049400134,
+      "wasserstein_delta_mse": -0.0018020767383474523
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.005627808747468169,
+      "mmd_delta_mse": 3.1849063893474305e-05,
+      "wasserstein_delta_mse": -8.493441122550682e-05
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0007012950049506278,
+      "mmd_delta_mse": -5.618195054392372e-05,
+      "wasserstein_delta_mse": 0.0035667873564220604
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.006331420133984272,
+      "mmd_delta_mse": 0.00448024178308154,
+      "wasserstein_delta_mse": 0.005821781499045234
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.01632332896429395,
+      "mmd_delta_mse": 0.010621970923489363,
+      "wasserstein_delta_mse": 0.002298080731951993
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.016557028053929557,
+      "mmd_delta_mse": 0.0006870608481149842,
+      "wasserstein_delta_mse": 0.010393976534485178
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.002561406483725895,
+      "mmd_delta_mse": -0.0023392199208496778,
+      "wasserstein_delta_mse": -0.0010235615508266266
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0002941312613310709,
+      "mmd_delta_mse": -0.001839823823757275,
+      "wasserstein_delta_mse": -0.0009526581991286531
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.00025189049029475385,
+      "mmd_delta_mse": -0.00022415950815514452,
+      "wasserstein_delta_mse": 9.580327089500629e-05
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.005675009003391976,
+      "mmd_delta_mse": 0.0031024939799434853,
+      "wasserstein_delta_mse": -0.001748967423010131
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.000631994671291769,
+      "mmd_delta_mse": -0.00015973540210219295,
+      "wasserstein_delta_mse": 0.0004096340250085845
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.006317422818885282,
+      "mmd_delta_mse": -0.002007053642676629,
+      "wasserstein_delta_mse": -0.0033892109280540816
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.001663999582724604,
+      "mmd_delta_mse": 0.004354641235694678,
+      "wasserstein_delta_mse": -0.0011102380575957194
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -0.002154573246284777,
+      "mmd_delta_mse": 0.004404179948978321,
+      "wasserstein_delta_mse": 0.003290978689042337
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "electricity:187:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.001341501556376301,
+      "mmd_delta_mse": -0.0010301593750242227,
+      "wasserstein_delta_mse": -0.0024793173270250823
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.000690154297641965,
+      "mmd_delta_mse": -0.0006136313948051086,
+      "wasserstein_delta_mse": -0.002002392496381497
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "electricity:187:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 7.3433868468753e-05,
+      "mmd_delta_mse": -0.0003769687874607408,
+      "wasserstein_delta_mse": -0.0008700354389412773
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0028583511473640605,
+      "mmd_delta_mse": 0.002064912407486519,
+      "wasserstein_delta_mse": -0.0020508466574250123
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "electricity:187:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0002787829076171533,
+      "mmd_delta_mse": 0.0016913379310930787,
+      "wasserstein_delta_mse": 0.003548353437393431
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "electricity:187:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.002579725923992346,
+      "mmd_delta_mse": -0.0007731782065497489,
+      "wasserstein_delta_mse": -0.0006296439145608013
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.002056805229691594,
+      "mmd_delta_mse": 0.002960057485671269,
+      "wasserstein_delta_mse": -0.0009343185752788002
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0003450232208090376,
+      "mmd_delta_mse": 0.0034949788971552764,
+      "wasserstein_delta_mse": 0.00166125114632662
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.00096296381067347,
+      "mmd_delta_mse": -0.002650660812539396,
+      "wasserstein_delta_mse": -0.002758939745564945
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.000882632833309277,
+      "mmd_delta_mse": -0.002664168675740569,
+      "wasserstein_delta_mse": -0.0025869270481129886
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.00023180435574243763,
+      "mmd_delta_mse": -0.002734293698003057,
+      "wasserstein_delta_mse": -0.002347400894871468
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0031494476177074265,
+      "mmd_delta_mse": -0.002615389054414455,
+      "wasserstein_delta_mse": -0.0010225192579642883
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0016255328264185992,
+      "mmd_delta_mse": -0.002664720885968086,
+      "wasserstein_delta_mse": -9.036347979590742e-05
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.006271860902271567,
+      "mmd_delta_mse": -0.0025979624223456815,
+      "wasserstein_delta_mse": 0.002532103389659257
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.017935940197535916,
+      "mmd_delta_mse": 0.008929199642605246,
+      "wasserstein_delta_mse": 0.009135147566517815
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.01880671170653489,
+      "mmd_delta_mse": 0.0023213281202568575,
+      "wasserstein_delta_mse": 0.06241463605688993
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.0003181743243383939,
+      "mmd_delta_mse": -0.0028729905527104665,
+      "wasserstein_delta_mse": -0.0026617352924649673
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0003168330621467069,
+      "mmd_delta_mse": -0.0028712099822109927,
+      "wasserstein_delta_mse": -0.002737607274736667
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.0008994057064964645,
+      "mmd_delta_mse": -0.0029075836378430475,
+      "wasserstein_delta_mse": -0.0027684540975661392
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0003978581655593033,
+      "mmd_delta_mse": -0.0021426810158623466,
+      "wasserstein_delta_mse": -0.001906793584268554
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0009616316941680192,
+      "mmd_delta_mse": -0.0028716064004040143,
+      "wasserstein_delta_mse": 0.0008575455852286584
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.00011125821915884682,
+      "mmd_delta_mse": -0.0029239935218972474,
+      "wasserstein_delta_mse": -0.002270892183616674
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.001493040846769142,
+      "mmd_delta_mse": -0.0019149723507109057,
+      "wasserstein_delta_mse": -0.001675391954088959
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0018553702288834628,
+      "mmd_delta_mse": 0.03479160770537361,
+      "wasserstein_delta_mse": 0.06738879251732398
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -2.8963442201823675e-06,
+      "mmd_delta_mse": -3.342906002012924e-08,
+      "wasserstein_delta_mse": 5.159428510814745e-07
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -2.900128642069344e-06,
+      "mmd_delta_mse": 1.2614739808292086e-09,
+      "wasserstein_delta_mse": 5.578868603750564e-07
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -2.855661684869615e-06,
+      "mmd_delta_mse": -3.469053400095845e-08,
+      "wasserstein_delta_mse": 5.323420126102096e-07
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -6.837188882002909e-07,
+      "mmd_delta_mse": -2.522947925576169e-08,
+      "wasserstein_delta_mse": 5.594637028094596e-07
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -2.8348473644634886e-06,
+      "mmd_delta_mse": -8.830317727026582e-09,
+      "wasserstein_delta_mse": 5.563100179128977e-07
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -9.120456755939976e-07,
+      "mmd_delta_mse": -6.149685571887886e-08,
+      "wasserstein_delta_mse": 9.303370482327544e-08
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 2.192441748566365e-06,
+      "mmd_delta_mse": -1.3876213594832265e-08,
+      "wasserstein_delta_mse": 4.721066308444044e-07
+    },
+    {
+      "model": "dlinear",
+      "model_label": "DLinear",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 2.8452545246804295e-06,
+      "mmd_delta_mse": 1.0265244378138139e-06,
+      "wasserstein_delta_mse": 4.5286915290043694e-07
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.001907856060714322,
+      "mmd_delta_mse": 0.002497401187028833,
+      "wasserstein_delta_mse": 0.0009205063814839431
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0048432580377689854,
+      "mmd_delta_mse": 0.008643526879567959,
+      "wasserstein_delta_mse": 0.002025801037985192
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "ETTh1:OT:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0011105222046060015,
+      "mmd_delta_mse": 0.007134699947619574,
+      "wasserstein_delta_mse": 0.0034979190775957097
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0017880425251350224,
+      "mmd_delta_mse": 0.008363372119015486,
+      "wasserstein_delta_mse": 0.0015677579496272687
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "ETTh1:OT:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.001587136397286068,
+      "mmd_delta_mse": 0.0071597543973771355,
+      "wasserstein_delta_mse": 0.0057704644228415425
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.001240443615686329,
+      "mmd_delta_mse": 0.004414062336008384,
+      "wasserstein_delta_mse": -0.0007917370115007594
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.032008720768822566,
+      "mmd_delta_mse": 0.016596524488358272,
+      "wasserstein_delta_mse": 0.004155596097310393
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.01627524378438476,
+      "mmd_delta_mse": 0.030725898881437924,
+      "wasserstein_delta_mse": 0.032077223693252235
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.005779768424059348,
+      "mmd_delta_mse": -0.0022910751362957005,
+      "wasserstein_delta_mse": 0.0013101611818586156
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.008680425623737317,
+      "mmd_delta_mse": -0.003122384586031479,
+      "wasserstein_delta_mse": -0.005823299998328799
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "exchange_rate:5:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.011295660462959739,
+      "mmd_delta_mse": -0.0032931162566735006,
+      "wasserstein_delta_mse": 0.0021168867116251877
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0150262994110269,
+      "mmd_delta_mse": 0.02590784004756383,
+      "wasserstein_delta_mse": 0.03710631466416456
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "exchange_rate:5:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.009581650060320662,
+      "mmd_delta_mse": -0.0027779533118797994,
+      "wasserstein_delta_mse": 0.0018460580280848932
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.010515242026596469,
+      "mmd_delta_mse": -0.0049383195619734505,
+      "wasserstein_delta_mse": 0.0036522824928243297
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.047100366738738214,
+      "mmd_delta_mse": 0.07962283381709345,
+      "wasserstein_delta_mse": 0.05948688681163486
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.01059987872996658,
+      "mmd_delta_mse": 0.15145329949717043,
+      "wasserstein_delta_mse": 0.2407305663224881
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.007827970716688379,
+      "mmd_delta_mse": 0.004228381883530391,
+      "wasserstein_delta_mse": 0.0067501055500494705
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.011333274147497907,
+      "mmd_delta_mse": -0.007193061725172409,
+      "wasserstein_delta_mse": -0.006979308115742183
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.019119456962302883,
+      "mmd_delta_mse": -0.009125202105789598,
+      "wasserstein_delta_mse": 0.0017333446987091439
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.005836624001699778,
+      "mmd_delta_mse": 0.009518524641713141,
+      "wasserstein_delta_mse": 0.003587878885723303
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.019891591614516327,
+      "mmd_delta_mse": -0.009392533352766089,
+      "wasserstein_delta_mse": 0.004015464315969469
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.007822781012802538,
+      "mmd_delta_mse": -0.008684228967737267,
+      "wasserstein_delta_mse": 0.004066650829617949
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.05093851102092277,
+      "mmd_delta_mse": 0.012083236502591896,
+      "wasserstein_delta_mse": -0.00472253907925238
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0011441723379508467,
+      "mmd_delta_mse": 0.05170487569122717,
+      "wasserstein_delta_mse": 0.07664578301565986
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.002096931139628097,
+      "mmd_delta_mse": -0.0015767967259442406,
+      "wasserstein_delta_mse": -0.0008930841450968674
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0006021627042659267,
+      "mmd_delta_mse": -0.0009241678096629929,
+      "wasserstein_delta_mse": -0.00032245450549656107
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.0008949848709913777,
+      "mmd_delta_mse": -0.00013330436888195352,
+      "wasserstein_delta_mse": -0.0005007985407713272
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.002741452878114406,
+      "mmd_delta_mse": 0.007666367071646224,
+      "wasserstein_delta_mse": -0.001661333457502745
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 4.9606202140686784e-05,
+      "mmd_delta_mse": -0.0003082288636101632,
+      "wasserstein_delta_mse": -4.950969938248562e-05
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.0053667117048192825,
+      "mmd_delta_mse": -0.0011869391436299254,
+      "wasserstein_delta_mse": -0.002915071431921906
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.002221543952901528,
+      "mmd_delta_mse": 0.010135082656113556,
+      "wasserstein_delta_mse": -0.0005871218348306312
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.003579653129375804,
+      "mmd_delta_mse": 0.010522808662798033,
+      "wasserstein_delta_mse": 0.010603525966563554
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "electricity:187:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.0003316995328065536,
+      "mmd_delta_mse": 0.0002766317791408901,
+      "wasserstein_delta_mse": -0.0010512322975844979
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.002439954293468022,
+      "mmd_delta_mse": 0.0009479134801834432,
+      "wasserstein_delta_mse": -0.00029888102617212087
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "electricity:187:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0003946436145318283,
+      "mmd_delta_mse": 0.0015456099358816117,
+      "wasserstein_delta_mse": 0.0004581354913257424
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0018635310193218235,
+      "mmd_delta_mse": 0.006020379129540981,
+      "wasserstein_delta_mse": -0.00043108255144150287
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "electricity:187:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0002151759213240706,
+      "mmd_delta_mse": 0.0003474351590272706,
+      "wasserstein_delta_mse": 0.0017761118197567316
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "electricity:187:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.002775252180755458,
+      "mmd_delta_mse": 0.0006173413897317542,
+      "wasserstein_delta_mse": 0.0011223223474290667
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.002670006461875138,
+      "mmd_delta_mse": 0.007641731115876044,
+      "wasserstein_delta_mse": 0.00020590976432517671
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.005784579685756144,
+      "mmd_delta_mse": 0.008393215439306989,
+      "wasserstein_delta_mse": 0.006967447106800376
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.02123563031040171,
+      "mmd_delta_mse": -0.00691562512564281,
+      "wasserstein_delta_mse": -0.007933860733395526
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.021271319616408574,
+      "mmd_delta_mse": -0.007572060539608905,
+      "wasserstein_delta_mse": -0.009595507036441214
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.023540559899870056,
+      "mmd_delta_mse": -0.00724032063963552,
+      "wasserstein_delta_mse": -0.010423541069030762
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0031126318154511556,
+      "mmd_delta_mse": -0.00720880239728898,
+      "wasserstein_delta_mse": -7.302357406216431e-06
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.022665091923304972,
+      "mmd_delta_mse": -0.006435609999157141,
+      "wasserstein_delta_mse": -0.015408389467410938
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.013886067917737999,
+      "mmd_delta_mse": -0.008454171753434284,
+      "wasserstein_delta_mse": -0.00376730085049988
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.04943165009614653,
+      "mmd_delta_mse": 0.043365712519045224,
+      "wasserstein_delta_mse": 0.039072755783323254
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0017974177996317453,
+      "mmd_delta_mse": -0.011628771269762958,
+      "wasserstein_delta_mse": 0.08173746974379927
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.014024657862527018,
+      "mmd_delta_mse": -0.003045894796886134,
+      "wasserstein_delta_mse": -0.012897298449561709
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.012379965454182296,
+      "mmd_delta_mse": 0.020573363417670826,
+      "wasserstein_delta_mse": 0.01304632141476586
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.01444223160466189,
+      "mmd_delta_mse": 0.025026734543855872,
+      "wasserstein_delta_mse": 0.03016794390148586
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0031023088586393383,
+      "mmd_delta_mse": 0.0010949161948350383,
+      "wasserstein_delta_mse": 0.003525186468053748
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.012785772167185627,
+      "mmd_delta_mse": 0.022335394349678475,
+      "wasserstein_delta_mse": -0.0036808290178813596
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.0050599221830014834,
+      "mmd_delta_mse": 0.03453506994499733,
+      "wasserstein_delta_mse": -0.010437657593419303
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.0364428474789574,
+      "mmd_delta_mse": 0.006335405760971968,
+      "wasserstein_delta_mse": 0.005879217354708879
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.005623361421009845,
+      "mmd_delta_mse": 0.01841208732948102,
+      "wasserstein_delta_mse": 0.03418923875011465
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 1.5519914172951177e-05,
+      "mmd_delta_mse": 1.5137687547905898e-08,
+      "wasserstein_delta_mse": 4.099790382183777e-08
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 1.551676048802686e-05,
+      "mmd_delta_mse": -6.93810680019169e-08,
+      "wasserstein_delta_mse": 4.541306267147327e-08
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 1.5515814382555115e-05,
+      "mmd_delta_mse": 3.1536848965618702e-09,
+      "wasserstein_delta_mse": 2.3021899830943937e-08
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 1.600053575304128e-05,
+      "mmd_delta_mse": -7.127327894540514e-08,
+      "wasserstein_delta_mse": 6.118148723754935e-08
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 1.552590617426297e-05,
+      "mmd_delta_mse": -6.906569949283181e-08,
+      "wasserstein_delta_mse": 7.190401590806417e-08
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 1.606455555669406e-05,
+      "mmd_delta_mse": -6.244296119062298e-08,
+      "wasserstein_delta_mse": -3.0906112113981976e-08
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 9.486599574012877e-05,
+      "mmd_delta_mse": 2.333726831227345e-08,
+      "wasserstein_delta_mse": 7.001180496457593e-08
+    },
+    {
+      "model": "lsinet",
+      "model_label": "LSINet",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -1.598287511755947e-06,
+      "mmd_delta_mse": 1.2078613201293997e-07,
+      "wasserstein_delta_mse": 4.572843118055836e-08
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.001735344134941308,
+      "mmd_delta_mse": 0.002591054590921557,
+      "wasserstein_delta_mse": 0.0015621144304830553
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.007505807927045874,
+      "mmd_delta_mse": 0.008426780738527817,
+      "wasserstein_delta_mse": 0.0017903257930089594
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0018579717035646787,
+      "mmd_delta_mse": 0.006771318496219703,
+      "wasserstein_delta_mse": 0.0041290231482692535
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0005849158322369652,
+      "mmd_delta_mse": 0.00781916215936973,
+      "wasserstein_delta_mse": 0.001358039795406274
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.002787320386795772,
+      "mmd_delta_mse": 0.006690338490501296,
+      "wasserstein_delta_mse": 0.004787182997143466
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.003063040120261054,
+      "mmd_delta_mse": 0.004067754303967511,
+      "wasserstein_delta_mse": -0.000654236664847721
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.03505174886612665,
+      "mmd_delta_mse": 0.015254431616061576,
+      "wasserstein_delta_mse": 0.0032193749039261393
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.010594303015047907,
+      "mmd_delta_mse": 0.03019912186123075,
+      "wasserstein_delta_mse": 0.032323470979771285
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.005328771929261553,
+      "mmd_delta_mse": 5.293775487828778e-05,
+      "wasserstein_delta_mse": 0.003068027672944243
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0055204778121261955,
+      "mmd_delta_mse": -0.0028128431587622904,
+      "wasserstein_delta_mse": -0.005101523386738277
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.011027626574985572,
+      "mmd_delta_mse": -0.0017300654971410395,
+      "wasserstein_delta_mse": 0.0013889853285734
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.005902099861669799,
+      "mmd_delta_mse": 0.03688048874890362,
+      "wasserstein_delta_mse": 0.03785453460834645
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.009945076609414724,
+      "mmd_delta_mse": -0.0006107372581643511,
+      "wasserstein_delta_mse": 0.005282189480211363
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.014116443023479808,
+      "mmd_delta_mse": -0.0057709734275858265,
+      "wasserstein_delta_mse": 0.0038248660072447843
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.04887634862667668,
+      "mmd_delta_mse": 0.12411809219885124,
+      "wasserstein_delta_mse": 0.07662355899810792
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.009287047638464219,
+      "mmd_delta_mse": 0.18126592812714754,
+      "wasserstein_delta_mse": 0.27526068813586363
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.002395622313968712,
+      "mmd_delta_mse": 0.01365857843368773,
+      "wasserstein_delta_mse": 0.010710845548639852
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.011984516073156287,
+      "mmd_delta_mse": -0.007325286903078598,
+      "wasserstein_delta_mse": -0.0013088606022022414
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.0098441274708541,
+      "mmd_delta_mse": -0.006000439325968415,
+      "wasserstein_delta_mse": 0.003914449580762758
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.011526043768282299,
+      "mmd_delta_mse": 0.019825192670973518,
+      "wasserstein_delta_mse": 0.010319486812308987
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.011472359851554578,
+      "mmd_delta_mse": -0.006728712213102464,
+      "wasserstein_delta_mse": 0.004438064085743418
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.019400229214360465,
+      "mmd_delta_mse": -0.009065839664015196,
+      "wasserstein_delta_mse": 0.023964279858523563
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.066644981740013,
+      "mmd_delta_mse": 0.016722535645520245,
+      "wasserstein_delta_mse": 0.004022705176519967
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.024166274323034545,
+      "mmd_delta_mse": 0.06030028900772176,
+      "wasserstein_delta_mse": 0.07651245940929997
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.002413077959938656,
+      "mmd_delta_mse": -0.001422224221406157,
+      "wasserstein_delta_mse": -0.00035649159597972435
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0012034903127680352,
+      "mmd_delta_mse": -0.000846463221090818,
+      "wasserstein_delta_mse": -0.0005786863584367058
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.0004344718166129219,
+      "mmd_delta_mse": -0.00011806513266587881,
+      "wasserstein_delta_mse": -0.0005548858137988527
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.005466575345034308,
+      "mmd_delta_mse": 0.008211722134282354,
+      "wasserstein_delta_mse": -0.0012097213634107429
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 1.0252629638468624e-06,
+      "mmd_delta_mse": -0.00021272613888694003,
+      "wasserstein_delta_mse": 8.960659541781824e-05
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.006722015678567228,
+      "mmd_delta_mse": -0.0014547595271357794,
+      "wasserstein_delta_mse": -0.0032774935323725274
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.0037689972176122993,
+      "mmd_delta_mse": 0.010535376727896395,
+      "wasserstein_delta_mse": -0.0003207045257406921
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0002615193210581679,
+      "mmd_delta_mse": 0.010937100365048358,
+      "wasserstein_delta_mse": 0.010859342163832733
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "electricity:187:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.00017267213296637274,
+      "mmd_delta_mse": 0.0003304585577949548,
+      "wasserstein_delta_mse": -0.0007168423561822873
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0027180963723117124,
+      "mmd_delta_mse": 0.0011499498887036774,
+      "wasserstein_delta_mse": -0.00047422685320415436
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "electricity:187:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0003477621961523042,
+      "mmd_delta_mse": 0.0016763702271476721,
+      "wasserstein_delta_mse": 0.0003579328299830181
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0027122579554401394,
+      "mmd_delta_mse": 0.005756533650494125,
+      "wasserstein_delta_mse": -0.0002250365479282701
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "electricity:187:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0004371653788934893,
+      "mmd_delta_mse": -0.00040499085471744356,
+      "wasserstein_delta_mse": 0.00021840939446100827
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "electricity:187:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.003942462186964743,
+      "mmd_delta_mse": 0.0009143071830587934,
+      "wasserstein_delta_mse": 0.001328714625545277
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.0003991700984813662,
+      "mmd_delta_mse": 0.007830172934860158,
+      "wasserstein_delta_mse": 0.00011688849282644187
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.003080957465701639,
+      "mmd_delta_mse": 0.008940060933430999,
+      "wasserstein_delta_mse": 0.006903742356275125
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.028513582610579388,
+      "mmd_delta_mse": -0.009355208230397052,
+      "wasserstein_delta_mse": -0.007240963360619926
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.02643660136631558,
+      "mmd_delta_mse": -0.008506205031480751,
+      "wasserstein_delta_mse": -0.009351389433341059
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.030485224471521133,
+      "mmd_delta_mse": -0.009495005721137637,
+      "wasserstein_delta_mse": -0.010128634001212153
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.005774964731206339,
+      "mmd_delta_mse": -0.00780802365964052,
+      "wasserstein_delta_mse": 0.002679257796554965
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.025374388253247296,
+      "mmd_delta_mse": -0.008255143960316971,
+      "wasserstein_delta_mse": -0.01565441694209184
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.02620263452883119,
+      "mmd_delta_mse": -0.008309270969774352,
+      "wasserstein_delta_mse": -0.008486664799786117
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.059203468302570325,
+      "mmd_delta_mse": 0.04838007972353982,
+      "wasserstein_delta_mse": 0.05475993446572118
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.01750465864857667,
+      "mmd_delta_mse": -0.01720643926549842,
+      "wasserstein_delta_mse": 0.05803689439460713
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.028781627851819244,
+      "mmd_delta_mse": -0.008561249132509594,
+      "wasserstein_delta_mse": -0.00893340791974749
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.028020420402446122,
+      "mmd_delta_mse": -0.0042323347121950156,
+      "wasserstein_delta_mse": -0.004904711688006366
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.029244249144559184,
+      "mmd_delta_mse": -0.004022159273662257,
+      "wasserstein_delta_mse": -0.0021831383780827607
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.01144752615974061,
+      "mmd_delta_mse": 0.013516946444435726,
+      "wasserstein_delta_mse": 0.023439356258937297
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.02520882074164335,
+      "mmd_delta_mse": -0.011549123695918498,
+      "wasserstein_delta_mse": -0.02986106513038514
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.01455795323407208,
+      "mmd_delta_mse": -0.0015731513815582104,
+      "wasserstein_delta_mse": 0.003551934131238832
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.048836741497907704,
+      "mmd_delta_mse": 0.014842645831839751,
+      "wasserstein_delta_mse": 0.0097337835049503
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.03645247504824685,
+      "mmd_delta_mse": 0.013009263724877082,
+      "wasserstein_delta_mse": 0.022022493301876014
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.0004283385302023962,
+      "mmd_delta_mse": 0.0001810117373390735,
+      "wasserstein_delta_mse": -0.00047876563652482496
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0008071333012252963,
+      "mmd_delta_mse": -0.0007102804839926452,
+      "wasserstein_delta_mse": -0.00010938650716549314
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0003063703970934417,
+      "mmd_delta_mse": 0.00041079458105501565,
+      "wasserstein_delta_mse": -0.0005833361514661628
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.00012923327703323606,
+      "mmd_delta_mse": 0.000357391657652667,
+      "wasserstein_delta_mse": 0.00027344529590908606
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0009967170695148464,
+      "mmd_delta_mse": 0.0009663663213215212,
+      "wasserstein_delta_mse": 0.0006248168844394664
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.00020089288237233605,
+      "mmd_delta_mse": -2.5229479200250537e-09,
+      "wasserstein_delta_mse": 1.7029898505271923e-08
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.00033600021291661786,
+      "mmd_delta_mse": 1.324547661690767e-07,
+      "wasserstein_delta_mse": 9.839496915853285e-08
+    },
+    {
+      "model": "semixer",
+      "model_label": "SEMixer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 6.150316309044834e-05,
+      "mmd_delta_mse": 0.0006815428456301287,
+      "wasserstein_delta_mse": -0.00015304422883130608
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.00039385235498821947,
+      "mmd_delta_mse": 0.0007831195674876112,
+      "wasserstein_delta_mse": 0.0030284318974409113
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0013332234488593192,
+      "mmd_delta_mse": 0.00612422366621633,
+      "wasserstein_delta_mse": 0.001955739720157848
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0018520572828868015,
+      "mmd_delta_mse": 0.004523533677297922,
+      "wasserstein_delta_mse": 0.003917865809940149
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 5.963649699296247e-05,
+      "mmd_delta_mse": 0.0037788906425395286,
+      "wasserstein_delta_mse": -0.0010336038296815536
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.004236424095416191,
+      "mmd_delta_mse": 0.004977231303220073,
+      "wasserstein_delta_mse": 0.005146675639682338
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.0018119187582106844,
+      "mmd_delta_mse": 0.0021487837115292813,
+      "wasserstein_delta_mse": -0.0028436124009430103
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.01144224216067602,
+      "mmd_delta_mse": 0.011217667942955381,
+      "wasserstein_delta_mse": 0.0005780600366138283
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.011710383273937086,
+      "mmd_delta_mse": 0.026865239181215805,
+      "wasserstein_delta_mse": 0.02784716767608804
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.0170322473717745,
+      "mmd_delta_mse": -0.013794364121855876,
+      "wasserstein_delta_mse": -0.006267007065828514
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.02015627250469551,
+      "mmd_delta_mse": -0.011623369953619733,
+      "wasserstein_delta_mse": -0.01892450120713976
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.019718360963952603,
+      "mmd_delta_mse": -0.006834011229257739,
+      "wasserstein_delta_mse": -0.013789647155337856
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.017665658678327284,
+      "mmd_delta_mse": 0.06002037802701274,
+      "wasserstein_delta_mse": 0.07558151149245165
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.01991719701302745,
+      "mmd_delta_mse": -0.008474357544429711,
+      "wasserstein_delta_mse": -0.00139440872051097
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.014816968529312705,
+      "mmd_delta_mse": -0.00578038086966863,
+      "wasserstein_delta_mse": 0.000268203240853776
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.06006518116703741,
+      "mmd_delta_mse": 0.14297145762771524,
+      "wasserstein_delta_mse": 0.11999177428149674
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -0.00802280284740306,
+      "mmd_delta_mse": 0.1810310246452453,
+      "wasserstein_delta_mse": 0.23177037163386272
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.00523867966636779,
+      "mmd_delta_mse": -0.003060458829163254,
+      "wasserstein_delta_mse": 0.0006891558409998638
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.004764371448092997,
+      "mmd_delta_mse": -0.0045568192446673456,
+      "wasserstein_delta_mse": -0.0007056527667575474
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.0049601329697503,
+      "mmd_delta_mse": -0.005494561775651566,
+      "wasserstein_delta_mse": -0.003129408788428739
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.002275877528720424,
+      "mmd_delta_mse": 0.0027898550033569336,
+      "wasserstein_delta_mse": 0.003676246713708947
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.004800244298561546,
+      "mmd_delta_mse": -0.004961491892577483,
+      "wasserstein_delta_mse": 0.0045447094099862195
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.00896330548341942,
+      "mmd_delta_mse": -0.00041748417748345423,
+      "wasserstein_delta_mse": 0.00449949029892209
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.06109837690989177,
+      "mmd_delta_mse": 0.022448791082573943,
+      "wasserstein_delta_mse": 0.005690771435934397
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.003949693271092,
+      "mmd_delta_mse": 0.05447665156510771,
+      "wasserstein_delta_mse": 0.11709702771807474
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.00026478780009758784,
+      "mmd_delta_mse": -0.0028324808393205836,
+      "wasserstein_delta_mse": -0.0018388051835317443
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 2.45545906996103e-06,
+      "mmd_delta_mse": -0.0021540468962734927,
+      "wasserstein_delta_mse": -0.001542765312093894
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.0002058627744200292,
+      "mmd_delta_mse": -0.0005034044306114205,
+      "wasserstein_delta_mse": 8.827700186028742e-05
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0011942619999880527,
+      "mmd_delta_mse": 0.0038319441376539892,
+      "wasserstein_delta_mse": -0.0017180307201607459
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0009200181910600652,
+      "mmd_delta_mse": -0.0003782813511197525,
+      "wasserstein_delta_mse": 0.00013403034714795647
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.0003249184795157539,
+      "mmd_delta_mse": -0.0024612971714564613,
+      "wasserstein_delta_mse": -0.003191600085566279
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.0002198140457193576,
+      "mmd_delta_mse": 0.005659694709475083,
+      "wasserstein_delta_mse": -0.0005942964679980373
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.005284479686192112,
+      "mmd_delta_mse": 0.005788198539188938,
+      "wasserstein_delta_mse": 0.006046804170759909
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "electricity:187:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 5.916533646758981e-05,
+      "mmd_delta_mse": -0.0022720325560796895,
+      "wasserstein_delta_mse": -0.0031019178017106658
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.00026086461607109646,
+      "mmd_delta_mse": -0.00204285711207719,
+      "wasserstein_delta_mse": -0.0028134792570083944
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "electricity:187:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0002583511291988222,
+      "mmd_delta_mse": -0.0011881955716975812,
+      "wasserstein_delta_mse": -0.0014500971193666945
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.001539495571580507,
+      "mmd_delta_mse": 0.0017134342244062434,
+      "wasserstein_delta_mse": -0.002721621245934225
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "electricity:187:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0009877990793298735,
+      "mmd_delta_mse": 0.0026800739702093485,
+      "wasserstein_delta_mse": 0.003581300614372132
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "electricity:187:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.0003157762623337973,
+      "mmd_delta_mse": -0.0020120238500928173,
+      "wasserstein_delta_mse": -0.002028257758529106
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.00026509623048166786,
+      "mmd_delta_mse": 0.002911327061829741,
+      "wasserstein_delta_mse": -0.0015870685930605422
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0040252347471852745,
+      "mmd_delta_mse": 0.0035877767063322435,
+      "wasserstein_delta_mse": 0.0042826605852318705
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.0076213611496819406,
+      "mmd_delta_mse": -0.007008953069252935,
+      "wasserstein_delta_mse": -0.007494181867629762
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.005729893212595941,
+      "mmd_delta_mse": -0.007348509061904179,
+      "wasserstein_delta_mse": -0.006300232713184653
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.005927066323618405,
+      "mmd_delta_mse": -0.0073674299098827195,
+      "wasserstein_delta_mse": -0.007751029635232581
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0036317835409174493,
+      "mmd_delta_mse": -0.007537209798419278,
+      "wasserstein_delta_mse": -0.0006989751543317463
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.005712599666030313,
+      "mmd_delta_mse": -0.006523913176602156,
+      "wasserstein_delta_mse": -0.007387556726970362
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.0014696663649624575,
+      "mmd_delta_mse": -0.007705583143486544,
+      "wasserstein_delta_mse": -0.0002154704754945419
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.03163578901341352,
+      "mmd_delta_mse": 0.044364384873203516,
+      "wasserstein_delta_mse": 0.03046702770959764
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.012332112070113893,
+      "mmd_delta_mse": 0.004797076422070709,
+      "wasserstein_delta_mse": 0.24241180457766093
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.0046979873268692685,
+      "mmd_delta_mse": 0.01488898103199307,
+      "wasserstein_delta_mse": -0.0018802335653355512
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0011942146947144239,
+      "mmd_delta_mse": 0.03261311754347786,
+      "wasserstein_delta_mse": 0.03126040400651396
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.0014234768650519258,
+      "mmd_delta_mse": 0.03257045480940075,
+      "wasserstein_delta_mse": 0.03802127529073644
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.010249815289936362,
+      "mmd_delta_mse": 0.003720518457826477,
+      "wasserstein_delta_mse": 0.005847026746739786
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0014066421796405104,
+      "mmd_delta_mse": 0.03298135409279475,
+      "wasserstein_delta_mse": 0.018042993608605923
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.008723122102242922,
+      "mmd_delta_mse": 0.037780150534614684,
+      "wasserstein_delta_mse": -0.006148569167606421
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.05440482418373148,
+      "mmd_delta_mse": 0.006480342181271345,
+      "wasserstein_delta_mse": 0.006710358082302026
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.014348224672690896,
+      "mmd_delta_mse": 0.029887432774538716,
+      "wasserstein_delta_mse": 0.10031303053810482
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -6.121302407735563e-07,
+      "mmd_delta_mse": -4.4782325681058666e-08,
+      "wasserstein_delta_mse": 8.54648610493225e-08
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -5.831163396030625e-07,
+      "mmd_delta_mse": -8.073433366284632e-08,
+      "wasserstein_delta_mse": 4.667453665230248e-08
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -5.660864411116684e-07,
+      "mmd_delta_mse": -4.982822154886435e-08,
+      "wasserstein_delta_mse": 4.162864081225237e-08
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 1.545305605421543e-07,
+      "mmd_delta_mse": -1.9552846425296977e-08,
+      "wasserstein_delta_mse": 7.47423323510521e-08
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -6.14337820198374e-07,
+      "mmd_delta_mse": -4.635916814321739e-08,
+      "wasserstein_delta_mse": 7.064254198274611e-08
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -3.809651369646172e-07,
+      "mmd_delta_mse": -7.694991174811427e-08,
+      "wasserstein_delta_mse": -5.550485437932906e-08
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -5.181504305062923e-07,
+      "mmd_delta_mse": -2.207579435919982e-08,
+      "wasserstein_delta_mse": 5.6450959878828755e-08
+    },
+    {
+      "model": "timexer",
+      "model_label": "TimeXer",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 5.033281114397159e-07,
+      "mmd_delta_mse": 1.5768424543871618e-07,
+      "wasserstein_delta_mse": 5.802780234098748e-08
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.002732656620166918,
+      "mmd_delta_mse": 0.002361477367461673,
+      "wasserstein_delta_mse": 0.0028414537036229592
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.008503408343703653,
+      "mmd_delta_mse": 0.007472673736552082,
+      "wasserstein_delta_mse": 0.001185318464955315
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.005032273196669476,
+      "mmd_delta_mse": 0.00394849455545819,
+      "wasserstein_delta_mse": 0.002200272032823511
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0026469177039212116,
+      "mmd_delta_mse": 0.0036804937811755617,
+      "wasserstein_delta_mse": -0.0007484763387649723
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.010512285446994521,
+      "mmd_delta_mse": 0.00455211552362593,
+      "wasserstein_delta_mse": 0.0054248505168491
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.0021786346006645724,
+      "mmd_delta_mse": 0.0016707033707351326,
+      "wasserstein_delta_mse": -0.00022140886417772176
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.03187331478431743,
+      "mmd_delta_mse": 0.011673698349604536,
+      "wasserstein_delta_mse": -0.000598237943396987
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.006152893500353293,
+      "mmd_delta_mse": 0.028921427707823494,
+      "wasserstein_delta_mse": 0.029114926933611507
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.009510516489624352,
+      "mmd_delta_mse": -0.006524978491364339,
+      "wasserstein_delta_mse": -0.0003271361507436038
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.007298304290367819,
+      "mmd_delta_mse": -0.0029782526707523155,
+      "wasserstein_delta_mse": -0.011745090207094869
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.0098712545223337,
+      "mmd_delta_mse": -0.0025265819181210097,
+      "wasserstein_delta_mse": -0.0009763625563767864
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.008373502070310887,
+      "mmd_delta_mse": 0.038133607339606704,
+      "wasserstein_delta_mse": 0.0541249046880732
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.006929829637840321,
+      "mmd_delta_mse": -0.002728015972823697,
+      "wasserstein_delta_mse": -0.0026994120507013303
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.11707697154352906,
+      "mmd_delta_mse": 0.0018967683353121323,
+      "wasserstein_delta_mse": 0.0020392783104427326
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.24020997557059798,
+      "mmd_delta_mse": 0.11599650837126234,
+      "wasserstein_delta_mse": 0.08597889716032321
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0565230064291172,
+      "mmd_delta_mse": 0.18392675389688481,
+      "wasserstein_delta_mse": 0.2892011864475472
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.007622033515304494,
+      "mmd_delta_mse": 0.003459524540674108,
+      "wasserstein_delta_mse": 0.004802220082156861
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.002071311234166373,
+      "mmd_delta_mse": -0.005979856801411457,
+      "wasserstein_delta_mse": -0.0011924410623217335
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0007386601791180003,
+      "mmd_delta_mse": -0.008038926692236034,
+      "wasserstein_delta_mse": 0.01214349080645849
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.00753329449860507,
+      "mmd_delta_mse": 0.008366613791733188,
+      "wasserstein_delta_mse": 0.008624277417621909
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0022244548040723094,
+      "mmd_delta_mse": -0.005896541176649631,
+      "wasserstein_delta_mse": 0.012236749053632145
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.014552746815656228,
+      "mmd_delta_mse": -0.0026045816916006465,
+      "wasserstein_delta_mse": 0.0004531605533821953
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.04839628367196945,
+      "mmd_delta_mse": 0.01131163829218143,
+      "wasserstein_delta_mse": 0.003868677313365626
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.32990276088159554,
+      "mmd_delta_mse": 0.11435052326747351,
+      "wasserstein_delta_mse": 0.2796412157633948
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.0027643457922355286,
+      "mmd_delta_mse": -0.0014710820541180003,
+      "wasserstein_delta_mse": 0.0004428082673007122
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0010774848322389063,
+      "mmd_delta_mse": -0.0009064712221660415,
+      "wasserstein_delta_mse": -9.288453551196951e-05
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 8.639961323410328e-05,
+      "mmd_delta_mse": 0.00013980316737341458,
+      "wasserstein_delta_mse": -0.0001828241600561331
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0012486804099310078,
+      "mmd_delta_mse": 0.008014712068769664,
+      "wasserstein_delta_mse": -0.0008456707000732422
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0003184988385155074,
+      "mmd_delta_mse": 0.00011474461782545742,
+      "wasserstein_delta_mse": 0.00028592852688340276
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.007922042299199988,
+      "mmd_delta_mse": -0.0012012868331223031,
+      "wasserstein_delta_mse": -0.004052126218402202
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.0022641073459039873,
+      "mmd_delta_mse": 0.009992867235153441,
+      "wasserstein_delta_mse": 9.048016613753818e-05
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.003933217475023218,
+      "mmd_delta_mse": 0.010353535886794801,
+      "wasserstein_delta_mse": 0.011816340148764315
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "electricity:187:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.000553045007917613,
+      "mmd_delta_mse": 0.0018271122659955785,
+      "wasserstein_delta_mse": 0.0013223511201364002
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.0013230033021755377,
+      "mmd_delta_mse": 0.0020005154231237943,
+      "wasserstein_delta_mse": 0.001515015407844822
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "electricity:187:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.001388248943147194,
+      "mmd_delta_mse": 0.0021003311273282144,
+      "wasserstein_delta_mse": 0.0019650613820111212
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0020570729775403612,
+      "mmd_delta_mse": 0.0049999368884576095,
+      "wasserstein_delta_mse": 0.0008832345563898614
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "electricity:187:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0014597227964451703,
+      "mmd_delta_mse": 0.002552240929275598,
+      "wasserstein_delta_mse": 0.005289492152986075
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "electricity:187:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.0038092549515779672,
+      "mmd_delta_mse": 0.0015858765001650205,
+      "wasserstein_delta_mse": 0.0020748853052734717
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.0019079951382187932,
+      "mmd_delta_mse": 0.006892104628224857,
+      "wasserstein_delta_mse": 0.0013027730442228824
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.005285511571894247,
+      "mmd_delta_mse": 0.007894394574341962,
+      "wasserstein_delta_mse": 0.007126565332765941
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.011977307695560352,
+      "mmd_delta_mse": 0.007536534594480324,
+      "wasserstein_delta_mse": 0.0034616835533626406
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.009628233770844805,
+      "mmd_delta_mse": 0.004075764979004234,
+      "wasserstein_delta_mse": 0.003822046297567855
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.008161284305431227,
+      "mmd_delta_mse": 0.008248541720960512,
+      "wasserstein_delta_mse": 0.002753127188909618
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.003807540608461571,
+      "mmd_delta_mse": 0.0025164046615519936,
+      "wasserstein_delta_mse": 0.0030844514332120376
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.002671992967999179,
+      "mmd_delta_mse": 0.00011981038189438908,
+      "wasserstein_delta_mse": -0.0060651920459888625
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.006197708624380613,
+      "mmd_delta_mse": -0.0033840123938504857,
+      "wasserstein_delta_mse": 0.012551548935118187
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.02391199554715838,
+      "mmd_delta_mse": 0.060454439864587525,
+      "wasserstein_delta_mse": 0.05482778851948088
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.05369607008323468,
+      "mmd_delta_mse": 0.000687777365326242,
+      "wasserstein_delta_mse": 0.07672199591127021
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.020605178421767303,
+      "mmd_delta_mse": -0.01893586582607694,
+      "wasserstein_delta_mse": -0.016493141651153564
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.017704799061729795,
+      "mmd_delta_mse": 0.006162312295701772,
+      "wasserstein_delta_mse": -0.00871974229812622
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.017854839090317015,
+      "mmd_delta_mse": 0.01479317586888712,
+      "wasserstein_delta_mse": 0.011390111118397384
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.002587749844505674,
+      "mmd_delta_mse": -0.0016558924049296653,
+      "wasserstein_delta_mse": -0.0033466323973640605
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.0018431906977658535,
+      "mmd_delta_mse": 0.017220017140504543,
+      "wasserstein_delta_mse": -0.006101185682589411
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.006718172282768942,
+      "mmd_delta_mse": 0.04626737858252551,
+      "wasserstein_delta_mse": 0.0005349538944385696
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.04232860589153552,
+      "mmd_delta_mse": 0.005023793568686832,
+      "wasserstein_delta_mse": -0.00045177040907440347
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.05161935185629225,
+      "mmd_delta_mse": 0.040523702505404366,
+      "wasserstein_delta_mse": 0.06293125474263751
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.00011256983671240062,
+      "mmd_delta_mse": -6.854849517662354e-05,
+      "wasserstein_delta_mse": -0.0003940371609238713
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0003458170033005803,
+      "mmd_delta_mse": -0.00038882727345460055,
+      "wasserstein_delta_mse": -1.0268398062895923e-05
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -4.898618768764407e-05,
+      "mmd_delta_mse": 5.958193824404101e-05,
+      "wasserstein_delta_mse": 7.111244100743708e-06
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.00023139059228241554,
+      "mmd_delta_mse": -0.00011534917922248478,
+      "wasserstein_delta_mse": -0.00011376981382016371
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 9.097056414084093e-05,
+      "mmd_delta_mse": -0.0002697520155124644,
+      "wasserstein_delta_mse": 0.00012415048306579912
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.00022530808019891047,
+      "mmd_delta_mse": 6.445816584996211e-05,
+      "wasserstein_delta_mse": 9.349351206786038e-05
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.0001671307932132049,
+      "mmd_delta_mse": -0.00029810585042155946,
+      "wasserstein_delta_mse": -6.402484954348697e-05
+    },
+    {
+      "model": "mlf",
+      "model_label": "MLF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": -0.0002567613566363258,
+      "mmd_delta_mse": -5.282264537911918e-05,
+      "wasserstein_delta_mse": 0.00010930545746334897
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.0025563810868237946,
+      "mmd_delta_mse": 0.002444989466793321,
+      "wasserstein_delta_mse": 0.0011196183779882962
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.00817686634719686,
+      "mmd_delta_mse": 0.00774669678753645,
+      "wasserstein_delta_mse": 0.0012227949641999691
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.00858502507840514,
+      "mmd_delta_mse": 0.006093520020681711,
+      "wasserstein_delta_mse": 0.00407046868056847
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0024188438420573166,
+      "mmd_delta_mse": 0.007018020228734087,
+      "wasserstein_delta_mse": 0.0007804808793244467
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.014740082321974324,
+      "mmd_delta_mse": 0.006140843585685438,
+      "wasserstein_delta_mse": 0.005249188690589213
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.0032209514310120174,
+      "mmd_delta_mse": 0.0021908469301052114,
+      "wasserstein_delta_mse": -0.0011618821709244442
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.03362767816220641,
+      "mmd_delta_mse": 0.015121947835992883,
+      "wasserstein_delta_mse": 0.0021660085077638974
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "ETTh1:OT:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.008237837168274725,
+      "mmd_delta_mse": 0.030406747545514784,
+      "wasserstein_delta_mse": 0.03113966943725706
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.005344853514716738,
+      "mmd_delta_mse": -0.0009604433856943984,
+      "wasserstein_delta_mse": 0.0001758346481928741
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.001787928992478316,
+      "mmd_delta_mse": -0.002266169225097342,
+      "wasserstein_delta_mse": -0.006304148959104347
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.00705944955664338,
+      "mmd_delta_mse": -0.001352129789887288,
+      "wasserstein_delta_mse": 0.002186504936722844
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.009966163408188594,
+      "mmd_delta_mse": 0.03662546223433559,
+      "wasserstein_delta_mse": 0.013738988568543123
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.007363204602841983,
+      "mmd_delta_mse": -0.0017277352393619688,
+      "wasserstein_delta_mse": 0.0009355071991208885
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.014469737729067525,
+      "mmd_delta_mse": -0.0031107869097795476,
+      "wasserstein_delta_mse": 0.0017587980896076744
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.057063442689401125,
+      "mmd_delta_mse": 0.04586676756540935,
+      "wasserstein_delta_mse": 0.03384718062385679
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "exchange_rate:5:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.009253145525695144,
+      "mmd_delta_mse": 0.14077717475790197,
+      "wasserstein_delta_mse": 0.18001447531281328
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.00022832552591960098,
+      "mmd_delta_mse": -0.0017968952340423755,
+      "wasserstein_delta_mse": 0.0014521413379245396
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.00448245283157106,
+      "mmd_delta_mse": -0.0016032217671631543,
+      "wasserstein_delta_mse": -0.0007731529770704793
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0029239973063191482,
+      "mmd_delta_mse": -0.002726109570296356,
+      "wasserstein_delta_mse": 0.00028696924290329273
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.0034524407336320867,
+      "mmd_delta_mse": 0.0011168434506370895,
+      "wasserstein_delta_mse": 0.0016966313912124276
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.0012675880124329297,
+      "mmd_delta_mse": -0.0013845250720069535,
+      "wasserstein_delta_mse": 0.00609953157485478
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.0072153175949419696,
+      "mmd_delta_mse": 0.0036790881838117406,
+      "wasserstein_delta_mse": 0.006927933011736193
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.04204292303670651,
+      "mmd_delta_mse": 0.01811396098010755,
+      "wasserstein_delta_mse": 0.004195628658173578
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_2:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.02868013501798035,
+      "mmd_delta_mse": 0.034919759583851656,
+      "wasserstein_delta_mse": 0.05271909350440615
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.00047243209112257656,
+      "mmd_delta_mse": -0.001413292039639108,
+      "wasserstein_delta_mse": -0.0006573206533199843
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0005801521911822927,
+      "mmd_delta_mse": -0.001366062454445649,
+      "wasserstein_delta_mse": -0.000650006942648107
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0009358506354074647,
+      "mmd_delta_mse": -0.0001577917860929312,
+      "wasserstein_delta_mse": -1.537042950826295e-05
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0006374477078675,
+      "mmd_delta_mse": 0.0034805451120649006,
+      "wasserstein_delta_mse": -0.0007200196937278414
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.001579632834782671,
+      "mmd_delta_mse": -0.00013587209913465403,
+      "wasserstein_delta_mse": 0.00031878487773673303
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.0005799478324002016,
+      "mmd_delta_mse": -0.0014185069730042188,
+      "wasserstein_delta_mse": -0.0025639064097530695
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.0004954615598002504,
+      "mmd_delta_mse": 0.004452798417005591,
+      "wasserstein_delta_mse": -0.0002668190885473237
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "monash_oikolab_weather:T6:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0014610602742149703,
+      "mmd_delta_mse": 0.0044197534757947216,
+      "wasserstein_delta_mse": 0.0046529098162575305
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "electricity:187:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.00108304887852341,
+      "mmd_delta_mse": -0.0007912421983385931,
+      "wasserstein_delta_mse": -0.0015710526042514439
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0011273007544260194,
+      "mmd_delta_mse": -0.0005801786821355293,
+      "wasserstein_delta_mse": -0.0012920829984876814
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "electricity:187:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -8.057475720764373e-05,
+      "mmd_delta_mse": -0.00038883452692990705,
+      "wasserstein_delta_mse": -0.0006294805536825182
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -0.0006878205708095025,
+      "mmd_delta_mse": 0.001343607271789865,
+      "wasserstein_delta_mse": -0.00127591027153863
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "electricity:187:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.000166996130867611,
+      "mmd_delta_mse": 0.0004919306941763985,
+      "wasserstein_delta_mse": 0.0007795480193284465
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "electricity:187:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -0.0012043219394784754,
+      "mmd_delta_mse": -0.0006723148482186414,
+      "wasserstein_delta_mse": -0.000991893193078422
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "electricity:187:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -0.001125893264851241,
+      "mmd_delta_mse": 0.0017858519755973995,
+      "wasserstein_delta_mse": -0.0008805315330545765
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "electricity:187:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.0002993764700712914,
+      "mmd_delta_mse": 0.0021375969604209566,
+      "wasserstein_delta_mse": 0.0020172529750400042
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -0.005222628987024691,
+      "mmd_delta_mse": -0.005547871034612101,
+      "wasserstein_delta_mse": -0.006317840997504182
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -0.0012824220001382142,
+      "mmd_delta_mse": -0.0060753910629837565,
+      "wasserstein_delta_mse": -0.006318362301619598
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -0.006752899084141645,
+      "mmd_delta_mse": -0.004482340875756802,
+      "wasserstein_delta_mse": -0.006802547230291611
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.018797070261031862,
+      "mmd_delta_mse": -0.005586111987078632,
+      "wasserstein_delta_mse": -0.00018761271522158007
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -0.00018836392296685267,
+      "mmd_delta_mse": -0.005420137650121448,
+      "wasserstein_delta_mse": -0.007493176788249345
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.02694434148293956,
+      "mmd_delta_mse": -0.006509424202025882,
+      "wasserstein_delta_mse": -0.004775463904022531
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.05644881094574297,
+      "mmd_delta_mse": 0.030726902068607398,
+      "wasserstein_delta_mse": 0.03895393502775324
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_0:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.042053700124145194,
+      "mmd_delta_mse": -0.0005738899190589897,
+      "wasserstein_delta_mse": 0.11902022677123864
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": 0.00021012214125779027,
+      "mmd_delta_mse": -0.004069447202026538,
+      "wasserstein_delta_mse": -0.004364243890873337
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": 0.001898443257367169,
+      "mmd_delta_mse": -0.003419943587489871,
+      "wasserstein_delta_mse": -0.002952141736550312
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": 0.0017255005382356137,
+      "mmd_delta_mse": -0.0036017018020468444,
+      "wasserstein_delta_mse": -0.003204033488319033
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": 0.003051274352603481,
+      "mmd_delta_mse": -0.0036014772596813377,
+      "wasserstein_delta_mse": -0.0019426919795848818
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": 0.005687566661330121,
+      "mmd_delta_mse": -0.004160602572103031,
+      "wasserstein_delta_mse": 0.003557417758558154
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": 0.015445473963621434,
+      "mmd_delta_mse": -0.0040011298719537375,
+      "wasserstein_delta_mse": -0.0028471006918205782
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": 0.05754843590751525,
+      "mmd_delta_mse": 0.0009281319915932923,
+      "wasserstein_delta_mse": -0.0012470777072603745
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:feature_1:0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 0.010969049716121934,
+      "mmd_delta_mse": 0.03244980081679329,
+      "wasserstein_delta_mse": 0.41970557952053333
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_oikolab_weather:T2:8:9",
+      "greats_delta_mse": -7.741665713989487e-06,
+      "mmd_delta_mse": -1.5516129751036445e-06,
+      "wasserstein_delta_mse": 3.696118712759322e-07
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:FIT504:8:9",
+      "greats_delta_mse": -7.27870476940895e-06,
+      "mmd_delta_mse": -4.2259377780462515e-07,
+      "wasserstein_delta_mse": 5.9289276266305535e-08
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "traffic:790:8:9",
+      "greats_delta_mse": -7.010010815211576e-06,
+      "mmd_delta_mse": 5.928927628295888e-07,
+      "wasserstein_delta_mse": 2.023404237438964e-06
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:feature_0:8:9",
+      "greats_delta_mse": -7.642009270891759e-06,
+      "mmd_delta_mse": -2.2075794364750934e-07,
+      "wasserstein_delta_mse": 4.919748457510309e-07
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "electricity:187:8:9",
+      "greats_delta_mse": -7.790863198575693e-06,
+      "mmd_delta_mse": -6.622738308315057e-07,
+      "wasserstein_delta_mse": -1.0558537074656371e-06
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "monash_wind_farms:T11:8:9",
+      "greats_delta_mse": -7.115974628102428e-06,
+      "mmd_delta_mse": -6.496590911897471e-07,
+      "wasserstein_delta_mse": -2.140721316046257e-06
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "SWaT:LIT301:8:9",
+      "greats_delta_mse": -2.5519618281899525e-06,
+      "mmd_delta_mse": -1.7395725956936836e-06,
+      "wasserstein_delta_mse": 1.63360878274732e-06
+    },
+    {
+      "model": "pdf",
+      "model_label": "PDF",
+      "train": "PSM-data:timestamp_(min):0:8",
+      "validation": "PSM-data:timestamp_(min):8:9",
+      "greats_delta_mse": 2.2618228165405263e-06,
+      "mmd_delta_mse": 2.0826935137052693e-06,
+      "wasserstein_delta_mse": 5.184657989598662e-07
+    }
+  ]
+}

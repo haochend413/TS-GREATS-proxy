@@ -28,14 +28,17 @@ from . import io, subset as subset_stage
 def _selector_for(arm, cfg, seed, out_dir, bundle=None):
     sel = build_selector(arm, cfg.selection['ratio'], seed, cfg.arm_options(arm))
     if isinstance(sel, WassersteinPoolSelector):
-        row = subset_stage.ensure_wasserstein(cfg, bundle)
+        row = subset_stage.ensure_wasserstein(cfg, bundle, arm=arm)
         sel.preset(row['positions'], row)
     if isinstance(sel, MMDPoolSelector):
-        doc = io.read(cfg.shared_dir, 'subsets.json')
+        if sel.representation is not None:
+            subset_stage.ensure_mmd(cfg, bundle, arm)
+        doc = io.check_fingerprint(cfg.shared_dir, 'subsets.json', cfg, 'data_fingerprint')
         got = (doc or {}).get('subsets', {}).get(arm)
         if got and got.get('positions'):
             scores = None
-            p = io.path(cfg.shared_dir, f'attraction_{sel.against}.npz')
+            suffix = sel.method_suffix
+            p = io.path(cfg.shared_dir, f'attraction_{sel.against}{suffix}.npz')
             try:
                 scores = np.load(p)['attraction']
             except (OSError, KeyError):
@@ -62,13 +65,23 @@ def make_context(cfg, bundle, device, seed, out_dir):
         return ctx
     # Otherwise share the train+validation kernel `gap` fitted.
     from .gap import gamma_from
-    g, _ = gamma_from(cfg.shared_dir)
+    g, _ = gamma_from(cfg.shared_dir, cfg=cfg)
     if g is not None:
         ctx.gamma = g
     return ctx
 
 
-def run(cfg, bundle, out_dir, arms=None, seeds=None, device=None, progress=None):
+def _completed(run, cfg):
+    """A saved run can be reused only after its full test result was written."""
+    key = f'{cfg.report.get("summary", "selected")}_test_{cfg.report["metric"]}'
+    value = (run.get('summary') or {}).get(key)
+    return (run.get('test_evaluations') == 1
+            and len(run.get('epochs') or []) == int(cfg.training['epochs'])
+            and value is not None and np.isfinite(value))
+
+
+def run(cfg, bundle, out_dir, arms=None, seeds=None, device=None, progress=None,
+        resume=False):
     io.ensure(out_dir)
     prev = io.check_fingerprint(out_dir, 'results.json', cfg)
     arms = arms or cfg.arms
@@ -86,7 +99,12 @@ def run(cfg, bundle, out_dir, arms=None, seeds=None, device=None, progress=None)
     doc['meta'] = bundle.meta()
     doc['config'] = cfg.raw
     redo = {(a, s) for a in arms for s in seeds}
-    kept = [r for r in doc.get('runs', []) if (r['arm'], r['seed']) not in redo]
+    reusable = ({(r['arm'], r['seed']): r for r in doc.get('runs', [])
+                 if (r['arm'], r['seed']) in redo and _completed(r, cfg)}
+                if resume else {})
+    kept = [r for r in doc.get('runs', [])
+            if (r['arm'], r['seed']) not in redo
+            or reusable.get((r['arm'], r['seed'])) is r]
     if len(kept) != len(doc.get('runs', [])):
         print(f'  extending results.json: kept {len(kept)} earlier runs', flush=True)
     doc['runs'] = kept
@@ -94,6 +112,11 @@ def run(cfg, bundle, out_dir, arms=None, seeds=None, device=None, progress=None)
     print(f'device={device}  arms={arms}  seeds={seeds}', flush=True)
     for seed in seeds:
         for arm in arms:
+            if (arm, seed) in reusable:
+                print(f'  [{arm} seed {seed}] reusing completed run', flush=True)
+                if progress:
+                    progress({'event': 'run_skipped', 'arm': arm, 'seed': seed})
+                continue
             print(f'\n=== {arm}  seed {seed} ===', flush=True)
             sel = _selector_for(arm, cfg, seed, out_dir, bundle)
             ctx = make_context(cfg, bundle, device, seed, out_dir)

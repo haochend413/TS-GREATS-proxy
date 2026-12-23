@@ -42,6 +42,9 @@ DEFAULTS = {
         'budget': None,             # cap on training windows; None = all of them
         'budget_mode': 'even',      # how an over-supplied corpus is cut down
         'budget_seed': 0,
+        'val_budget': None,         # exact evaluation/guidance quota; None uses all
+        'test_budget': None,        # exact holdout quota; None uses all
+        'prepared_root': None,      # frozen dataset artifact; bypasses raw CSVs
         'overlap': 'truncate',      # train source drawn from the val/test dataset
         'scale': 'self',            # per-series StandardScaler on un-evaluated blocks
         'context': False,           # let a block's first window reach backwards
@@ -136,6 +139,10 @@ class Config:
         doc = _merge(DEFAULTS, doc)
         self.source = source
         self.raw = doc
+        for key in ('val_budget', 'test_budget'):
+            value = doc['data'][key]
+            if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 1):
+                raise SystemExit(f'data.{key} must be a positive integer or null')
         for key in ('data', 'model', 'training', 'selection', 'distance', 'report'):
             setattr(self, key, doc[key])
 
@@ -145,6 +152,14 @@ class Config:
         if data_path and not os.path.isabs(data_path):
             package_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
             self.data['path'] = os.path.abspath(os.path.join(package_root, data_path))
+        prepared = self.data.get('prepared_root')
+        if prepared:
+            if not os.path.isabs(prepared):
+                base = os.path.dirname(os.path.abspath(source)) if source else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+                prepared = os.path.join(base, prepared)
+            self.data['prepared_root'] = os.path.abspath(prepared)
+            from .data.prepared import load_manifest
+            self.data['prepared_id'] = load_manifest(prepared)['dataset_id']
 
         study = doc['study'] or {}
         for k in ('train', 'val', 'test'):
@@ -202,7 +217,12 @@ class Config:
         return list(self.selection['arms'])
 
     def arm_options(self, arm):
-        return dict(self.selection.get('options', {}).get(arm, {}))
+        options = self.selection.get('options', {})
+        for suffix in ('_no_window_norm', '_history_norm'):
+            if arm in ('mmd_val' + suffix, 'wasserstein_val' + suffix):
+                base = arm.removesuffix(suffix)
+                return dict(options.get(base, {})) | dict(options.get(arm, {}))
+        return dict(options.get(arm, {}))
 
     @property
     def seeds(self):
@@ -217,6 +237,8 @@ class Config:
         print(f'  model     {self.model["name"]}', flush=True)
         print(f'  arms      {", ".join(self.arms)}   ratio '
               f'{self.selection["ratio"]}   seeds {self.seeds}', flush=True)
+        print(f'  distance  repr={self.distance["repr"]} '
+              f'on={self.distance["on"]}', flush=True)
         print(f'  out_dir   {self.out_dir}', flush=True)
 
     def fingerprint(self):
@@ -256,7 +278,11 @@ class Config:
             'data': {k: self.data[k] for k in
                      ('n_blocks', 'seq_len', 'label_len', 'pred_len', 'budget',
                       'budget_mode', 'budget_seed', 'overlap', 'scale', 'context',
-                      'held_out')},
+                      'held_out')}
+                    | {k: self.data[k] for k in ('val_budget', 'test_budget')
+                       if self.data[k] is not None}
+                    | ({'prepared_id': self.data['prepared_id']}
+                       if self.data.get('prepared_root') else {}),
             'ratio': self.selection['ratio'],
             # `gamma` belongs here: the MMD-minimum subset is chosen *under* a
             # kernel, so a run with a different bandwidth chose different

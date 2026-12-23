@@ -52,7 +52,10 @@ def run(cfg, bundle, out_dir, arms=None, seeds=None, device=None):
     source = io.read(out_dir, 'results.json', required=True, stage='train')
     source_path = io.path(out_dir, 'results.json')
     dest = io.read(out_dir, 'results_last.json')
-    if dest and dest.get('source_fingerprint') != source.get('fingerprint'):
+    if (dest and dest.get('source_fingerprint') != source.get('fingerprint')
+            and not io.accept_prepared_reuse(out_dir, 'results_last.json', cfg,
+                                            dest.get('source_fingerprint'),
+                                            source.get('fingerprint'))):
         raise SystemExit(
             f'{io.path(out_dir, "results_last.json")} belongs to a different '
             'results.json. Move it aside before evaluating this experiment.')

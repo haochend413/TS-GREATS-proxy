@@ -22,6 +22,7 @@ sys.path.insert(0, HERE)
 
 from mmdproxy.config import DEFAULTS, _merge, load_doc
 from mmdproxy.distance import bootstrap
+from mmdproxy.distance.ranking import exact_mmd2
 from mmdproxy.spec import parse_sel, parse_train, sel_name
 from select_even_grid import (DEFAULT_DATA_PATH, fit_gamma, held_out_blocks,
                               iter_representations)
@@ -34,6 +35,12 @@ def parse_args():
                         help='Experiment config; calculate gaps, save data, plot.')
     source.add_argument('--from_json',
                         help='Saved gaps-to-test JSON; plot only, no calculation.')
+    p.add_argument('--even_subset', type=int, default=None,
+                   help='With --from_json, keep this many evenly spaced original '
+                        'grid positions on each axis and save the subset JSON.')
+    p.add_argument('--drop_subset_position', type=int, action='append', default=[],
+                   help='Remove this 1-based position from the original even '
+                        'subset on both axes; repeat to remove multiple positions.')
     p.add_argument('--data_path', default=DEFAULT_DATA_PATH,
                    help='Absolute CSV directory. Default: repository demos/local_data.')
     p.add_argument('--test', default=None,
@@ -47,8 +54,8 @@ def parse_args():
     p.add_argument('--repeats', type=int, default=None,
                    help='Independent MMD subsamples; default: distance.repeats.')
     p.add_argument('--exact', action='store_true',
-                   help='Use every valid window once: no pool, subsampling, or '
-                        'bootstrap. MMD is evaluated blockwise to bound memory.')
+                   help='Use every window within the configured data quotas: '
+                        'no extra distance pool or bootstrap. Blockwise MMD.')
     p.add_argument('--device', default='auto',
                    help='Device for --exact: auto, cpu, cuda, cuda:0, etc.')
     p.add_argument('--block_size', type=int, default=512,
@@ -57,6 +64,8 @@ def parse_args():
     p.add_argument('--seed', type=int, default=None,
                    help='Default: distance.seed.')
     p.add_argument('--dpi', type=int, default=160)
+    p.add_argument('--compact', action='store_true',
+                   help='Show just two labeled panels: train-to-test and val-to-test.')
     return p.parse_args()
 
 
@@ -90,44 +99,6 @@ def check_files(path, selectors):
                          f'{path}: {missing[:12]}'
                          + (' ...' if len(missing) > 12 else ''))
 
-
-def exact_mmd2(A, B, gamma, device, block_size):
-    """Unbiased RBF MMD² over all rows, with blockwise kernel summation."""
-    import torch
-
-    if block_size < 1:
-        raise SystemExit('--block_size must be at least 1')
-    A = torch.as_tensor(A, dtype=torch.float32, device=device)
-    B = torch.as_tensor(B, dtype=torch.float32, device=device)
-    m, n = len(A), len(B)
-    if m < 2 or n < 2:
-        raise SystemExit('exact MMD requires at least two windows per side')
-
-    def kernel_sum(X, Y, symmetric=False):
-        total = 0.0
-        for i in range(0, len(X), block_size):
-            Xi = X[i:i + block_size]
-            x2 = (Xi * Xi).sum(1)[:, None]
-            j0 = i if symmetric else 0
-            for j in range(j0, len(Y), block_size):
-                Yj = Y[j:j + block_size]
-                d2 = torch.clamp(x2 + (Yj * Yj).sum(1)[None, :]
-                                 - 2.0 * Xi @ Yj.T, min=0.0)
-                kernel = torch.exp(-float(gamma) * d2)
-                if symmetric and i == j:
-                    # Remove the actual computed diagonal rather than assuming
-                    # it rounded to exactly one in float32.
-                    value = float((kernel.sum() - torch.diagonal(kernel).sum()).item())
-                    total += value
-                else:
-                    value = float(kernel.sum().item())
-                    total += 2.0 * value if symmetric else value
-        return total
-
-    aa = kernel_sum(A, A, symmetric=True) / (m * (m - 1))
-    bb = kernel_sum(B, B, symmetric=True) / (n * (n - 1))
-    ab = kernel_sum(A, B) / (m * n)
-    return float(aa + bb - 2.0 * ab)
 
 
 def measure(doc, selectors, role, test_rep, held_out, pool, gamma,
@@ -172,14 +143,56 @@ def summary(rows):
     }
 
 
+def even_subset_rows(rows, size, role):
+    """Sample original grid positions, independent of measured test gaps."""
+    by_index = {row['index']: row for row in rows}
+    if len(by_index) != len(rows) or sorted(by_index) != list(range(len(rows))):
+        raise SystemExit(f'{role} rows need unique, contiguous original indices')
+    if not 2 <= size <= len(rows):
+        raise SystemExit(f'--even_subset must be between 2 and {len(rows)} '
+                         f'for {role}')
+    positions = np.rint(np.linspace(0, len(rows) - 1, size)).astype(int)
+    return [by_index[int(index)] for index in positions]
+
+
 def _short(text, n=36):
     return text if len(text) <= n else text[:n - 1] + '…'
 
 
-def plot(train_rows, val_rows, test_name, output, dpi, exact=False):
+def plot(train_rows, val_rows, test_name, output, dpi, exact=False,
+         compact=False, test_n_windows=None):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
+
+    if compact:
+        fig, axes = plt.subplots(1, 2, figsize=(15, 5.5), sharex=True,
+                                 layout='constrained')
+        for ax, rows, title, color in zip(axes, (train_rows, val_rows),
+                                          ('Training', 'Validation'),
+                                          ('#4C72B0', '#DD8452')):
+            rows = sorted(rows, key=lambda r: r['mmd2'])
+            y = np.arange(len(rows))
+            values = [r['mmd2'] for r in rows]
+            ax.barh(y, values, color=color, height=.6)
+            ax.set_yticks(y, [r['candidate'] for r in rows], fontsize=9)
+            ax.invert_yaxis()
+            counts = sorted({r['n_windows'] for r in rows})
+            count_label = (f'{counts[0]:,} windows each' if len(counts) == 1
+                           else f'window counts: {counts}')
+            ax.set_title(f'{title}: {len(rows)} sources, {count_label}')
+            ax.set_xlabel('MMD² to fixed test (smaller = closer)')
+            ax.grid(axis='x', alpha=.2)
+            for i, value in enumerate(values):
+                ax.annotate(f'{value:.4f}', (value, i), xytext=(4, 0),
+                            textcoords='offset points', va='center', fontsize=8)
+            ax.margins(x=.15)
+        count = '' if test_n_windows is None else f' — {test_n_windows} fixed windows'
+        fig.suptitle(f'Distribution gaps to {test_name}{count}', fontsize=13)
+        os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
+        fig.savefig(output, dpi=dpi)
+        plt.close(fig)
+        return
 
     all_rows = train_rows + val_rows
     ordered = sorted(all_rows, key=lambda r: r['mmd2'])
@@ -250,6 +263,8 @@ def plot(train_rows, val_rows, test_name, output, dpi, exact=False):
 
 def main():
     args = parse_args()
+    if args.drop_subset_position and args.even_subset is None:
+        raise SystemExit('--drop_subset_position requires --even_subset')
     if args.from_json:
         source = os.path.abspath(os.path.expanduser(args.from_json))
         with open(source) as f:
@@ -260,26 +275,82 @@ def main():
                 f'{source} is not a gaps-to-test result: expected train and val lists')
         if not train_rows or not val_rows:
             raise SystemExit(f'{source} has an empty train or val gap list')
+        if args.even_subset is not None:
+            train_rows = even_subset_rows(train_rows, args.even_subset, 'train')
+            val_rows = even_subset_rows(val_rows, args.even_subset, 'val')
+            positions = args.drop_subset_position
+            if (len(set(positions)) != len(positions) or
+                    any(not 1 <= p <= args.even_subset for p in positions) or
+                    args.even_subset - len(positions) < 2):
+                raise SystemExit('--drop_subset_position values must be unique, '
+                                 'within the original even subset, and leave '
+                                 'at least two rows')
+            for position in sorted(positions, reverse=True):
+                del train_rows[position - 1]
+                del val_rows[position - 1]
         test_name = saved.get('test', 'common test')
         exact = saved.get('mode') == 'exact'
+        default_stem = os.path.splitext(source)[0]
+        if args.even_subset is not None:
+            size = len(train_rows)
+            default_stem += f'__subset_{size}x{size}'
+            if args.drop_subset_position:
+                default_stem += '_drop' + '-'.join(
+                    str(p) for p in sorted(args.drop_subset_position))
         output = os.path.abspath(
-            args.output or os.path.splitext(source)[0] + '.png')
-        plot(train_rows, val_rows, test_name, output, args.dpi, exact)
+            args.output or default_stem + '.png')
+        subset_path = os.path.splitext(output)[0] + '.json'
+        if args.even_subset is not None and subset_path == source:
+            raise SystemExit('subset output would overwrite the source JSON')
+        plot(train_rows, val_rows, test_name, output, args.dpi, exact,
+             args.compact, saved.get('test_n_windows'))
+        if args.even_subset is not None:
+            subset = dict(saved)
+            subset.update({
+                'source_gaps_json': source,
+                'subset_rule': ('evenly spaced original grid indices, not '
+                                'test-gap rank'),
+                'even_subset_size': args.even_subset,
+                'drop_subset_positions': sorted(args.drop_subset_position),
+                'source_indices': {
+                    'train': [row['index'] for row in train_rows],
+                    'val': [row['index'] for row in val_rows],
+                },
+                'counts': {'train': len(train_rows), 'val': len(val_rows),
+                           'total': len(train_rows) + len(val_rows)},
+                'summary': {'train': summary(train_rows),
+                            'val': summary(val_rows),
+                            'combined': summary(train_rows + val_rows)},
+                'train': train_rows,
+                'val': val_rows,
+            })
+            with open(subset_path, 'w') as f:
+                json.dump(subset, f, indent=2)
+            print(f'subset data -> {subset_path}', flush=True)
         print(f'loaded {len(train_rows)} train + {len(val_rows)} val gaps '
               f'from {source}\nfigure -> {output}', flush=True)
         return
 
+    if args.even_subset is not None:
+        raise SystemExit('--even_subset requires --from_json')
+
     doc = load_doc(args.config)
-    data_path = os.path.realpath(os.path.abspath(os.path.expanduser(args.data_path)))
-    if not os.path.isdir(data_path):
+    prepared = (doc.get('data') or {}).get('prepared_root')
+    if prepared:
+        prepared = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(args.config)), prepared))
+        doc['data']['prepared_root'] = prepared
+    data_path = prepared or os.path.realpath(os.path.abspath(os.path.expanduser(args.data_path)))
+    if not prepared and not os.path.isdir(data_path):
         raise SystemExit(f'--data_path is not a directory: {data_path}')
-    doc.setdefault('data', {})['path'] = data_path
+    if not prepared:
+        doc.setdefault('data', {})['path'] = data_path
     trains, vals = axes(doc)
     raw_test = args.test or (doc.get('study') or {}).get('test')
     if not raw_test:
         raise SystemExit('config has no study.test; pass --test DATA:CHANNEL:A:B')
     test = parse_sel(raw_test, 'test')
-    check_files(data_path, trains + vals + [test])
+    if not prepared:
+        check_files(data_path, trains + vals + [test])
 
     distance = _merge(DEFAULTS['distance'], doc.get('distance') or {})
     pool = None if args.exact else int(args.pool or distance['pool'])
@@ -301,7 +372,8 @@ def main():
                                     anchor=test)
     _, test_rep = next(iter_representations([test], 'test', doc, held_out, pool))
     mode = (f'exact corpus MMD; train_budget={doc.get("data", {}).get("budget")}; '
-            f'validation/test uncapped; device={device}; '
+            f'val_budget={doc.get("data", {}).get("val_budget")}; '
+            f'test_budget={doc.get("data", {}).get("test_budget")}; device={device}; '
             f'kernel block_size={args.block_size}' if args.exact else
             f'pool={pool}, n_samples={n_samples}, repeats={repeats}')
     print(f'data path: {data_path}\ncommon test: {sel_name(test)}\n'
@@ -316,7 +388,8 @@ def main():
 
     output = os.path.abspath(args.output or
                              os.path.splitext(args.config)[0] + '__gaps_to_test.png')
-    plot(train_rows, val_rows, sel_name(test), output, args.dpi, args.exact)
+    plot(train_rows, val_rows, sel_name(test), output, args.dpi, args.exact,
+         args.compact, len(test_rep))
     csv_path = os.path.splitext(output)[0] + '.csv'
     with open(csv_path, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=[
@@ -332,6 +405,8 @@ def main():
                         'as the common distribution reference.'),
             'config': os.path.abspath(args.config), 'data_path': data_path,
             'test': sel_name(test), 'gamma': gamma,
+            'test_n_windows': len(test_rep),
+            'data': doc.get('data', {}),
             'gamma_source': gamma_source, 'mode': ('exact' if args.exact else
                                                    'bootstrap'),
             'device': device if args.exact else None,

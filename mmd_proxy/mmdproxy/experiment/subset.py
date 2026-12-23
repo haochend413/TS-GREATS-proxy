@@ -52,7 +52,7 @@ def measure(cfg, bundle, out_dir, log_every=0):
     # silently put these bars on a different scale from the ones `gap` already
     # reported, and the two are meant to be read side by side.
     from .gap import gamma_from
-    gamma, source = gamma_from(out_dir, d.get('gamma'))
+    gamma, source = gamma_from(out_dir, d.get('gamma'), cfg=cfg)
     if gamma is None:
         gamma = shared_gamma([R, targets['val']], d['seed'])
         source = 'fitted on train + validation only (no gap.json)'
@@ -138,10 +138,14 @@ def run(cfg, bundle, out_dir=None, log_every=0, force=False):
               'recompute.', flush=True)
         if 'wasserstein_val' in cfg.arms:
             ensure_wasserstein(cfg, bundle, out_dir, have)
+        _ensure_variants(cfg, bundle, out_dir, have)
         return have
     doc = measure(cfg, bundle, out_dir, log_every)
+    if have:
+        doc['subsets'] = {**have.get('subsets', {}), **doc['subsets']}
     if 'wasserstein_val' in cfg.arms:
         ensure_wasserstein(cfg, bundle, out_dir, doc, force=True)
+    _ensure_variants(cfg, bundle, out_dir, doc, force=force)
     p = io.write(out_dir, 'subsets.json', doc)
     print(f'subsets -> {p}', flush=True)
     return doc
@@ -162,32 +166,76 @@ def positions(out_dir, arm):
     return np.asarray(got['positions'], dtype=int), doc
 
 
-def ensure_wasserstein(cfg, bundle, out_dir=None, doc=None, force=False):
-    """Extend the shared subset cache, checking transport-specific settings."""
-    from ..selection.base import Context
-    from ..selection.wasserstein import WassersteinPoolSelector
+def _ensure_variants(cfg, bundle, out_dir, doc, force=False):
+    for arm in cfg.arms:
+        if arm in ('mmd_val_no_window_norm', 'mmd_val_history_norm'):
+            ensure_mmd(cfg, bundle, arm, out_dir, doc, force)
+        elif arm in ('wasserstein_val_no_window_norm', 'wasserstein_val_history_norm'):
+            ensure_wasserstein(cfg, bundle, out_dir, doc, force, arm=arm)
+
+
+def ensure_mmd(cfg, bundle, arm, out_dir=None, doc=None, force=False):
+    """Cache an additional MMD method without replacing existing subsets."""
+    from ..selection.selectors import build_selector
+    from .train import make_context
     out_dir = out_dir or cfg.shared_dir
     io.ensure(out_dir)
     if doc is None:
         doc = io.check_fingerprint(out_dir, 'subsets.json', cfg, 'data_fingerprint')
     if doc is None:
         doc = {'fingerprint': cfg.data_fingerprint(), 'subsets': {}}
-    selector = WassersteinPoolSelector(cfg.selection['ratio'],
-                                      **cfg.arm_options('wasserstein_val'))
+    selector = build_selector(arm, cfg.selection['ratio'], options=cfg.arm_options(arm))
+    ctx = make_context(cfg, bundle, 'cpu', 0, out_dir)
+    if selector.representation:
+        ctx = ctx.with_representation(selector.representation)
+    signature = {'algorithm': 'greedy-mmd-v1', 'repr': ctx.repr_name,
+                 'on': cfg.distance['on'], 'gamma': ctx.gamma,
+                 'pool': cfg.distance['pool']}
+    previous = doc['subsets'].get(arm)
+    if not force and previous and previous.get('selection_signature') == signature:
+        return previous
+    start = time.time()
+    positions, scores = selector.select_pool(ctx)
+    row = dict(selector.info(), positions=positions.tolist(),
+               selection_signature=signature, seconds=round(time.time() - start, 3))
+    doc['subsets'][arm] = row
+    np.savez_compressed(io.path(out_dir, f'attraction_val{selector.method_suffix}.npz'),
+                        attraction=np.asarray(scores, dtype=np.float32),
+                        positions=np.asarray(positions, dtype=np.int32))
+    io.write(out_dir, 'subsets.json', doc)
+    print(f'  {arm}: {len(positions)} windows; repr={ctx.repr_name}', flush=True)
+    return row
+
+
+def ensure_wasserstein(cfg, bundle, out_dir=None, doc=None, force=False,
+                       arm='wasserstein_val'):
+    """Extend the shared subset cache, checking transport-specific settings."""
+    from ..selection.base import Context
+    from ..selection.selectors import build_selector
+    out_dir = out_dir or cfg.shared_dir
+    io.ensure(out_dir)
+    if doc is None:
+        doc = io.check_fingerprint(out_dir, 'subsets.json', cfg, 'data_fingerprint')
+    if doc is None:
+        doc = {'fingerprint': cfg.data_fingerprint(), 'subsets': {}}
+    selector = build_selector(arm, cfg.selection['ratio'], options=cfg.arm_options(arm))
     signature = {'algorithm': 'balanced-assignment-w2-v1',
                  'target_seed': selector.target_seed, 'pool': cfg.distance['pool']}
-    previous = doc['subsets'].get('wasserstein_val')
+    if selector.representation:
+        signature['repr'] = selector.representation
+    previous = doc['subsets'].get(arm)
     if not force and previous and previous.get('transport_signature') == signature:
         return previous
     ctx = Context(bundle=bundle, cfg=cfg, device='cpu',
-                  repr_name=cfg.distance['repr'], pred_len=bundle.pred_len)
+                  repr_name=selector.representation or cfg.distance['repr'],
+                  pred_len=bundle.pred_len)
     start = time.time()
     positions, _ = selector.select_pool(ctx)
     row = dict(selector.info(), against='val',
                n_pool=len(ctx.pool_repr()[0]), positions=positions.tolist(),
                transport_signature=signature, seconds=round(time.time() - start, 3))
-    doc['subsets']['wasserstein_val'] = row
+    doc['subsets'][arm] = row
     io.write(out_dir, 'subsets.json', doc)
-    print(f'  wasserstein_val: {len(positions)} windows; sampled-target W2²='
+    print(f'  {arm}: {len(positions)} windows; sampled-target W2²='
           f'{row["objective_final"]:.6g}', flush=True)
     return row

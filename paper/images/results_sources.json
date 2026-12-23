@@ -1,0 +1,23 @@
+{
+  "sources": [
+    "results/_sweep/comparisons/mmd_val/cats/matrix__cats__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/dlinear/matrix__dlinear__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/lsinet/matrix__lsinet__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/mlf/matrix__mlf__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/pdf/matrix__pdf__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/semixer/matrix__semixer__last__seeds0.json",
+    "results/_sweep/comparisons/mmd_val/timexer/matrix__timexer__last__seeds0.json",
+    "results/_sweep/comparisons/wasserstein_val/cats/matrix__cats__last__seeds0.json",
+    "results/_sweep/comparisons/wasserstein_val/dlinear/matrix__dlinear__last__seeds0.json",
+    "results/_sweep/comparisons/wasserstein_val/lsinet/matrix__lsinet__last__seeds0.json",
+    "results/_sweep/comparisons/wasserstein_val/mlf/matrix__mlf__last__seeds0.json",
+    "results/_sweep/comparisons/wasserstein_val/pdf/matrix__pdf__last__seeds0.json",
+    "results/_sweep/comparisons/wasserstein_val/semixer/matrix__semixer__last__seeds0.json",
+    "results/_sweep/comparisons/wasserstein_val/timexer/matrix__timexer__last__seeds0.json",
+    "results/_sweep/matrix_distances_47c872ce18d49449.json"
+  ],
+  "seed": 0,
+  "gain": "100 * (random_mse - selector_mse) / random_mse",
+  "correlation": "Spearman of absolute MSE benefits; not percent gains",
+  "coverage": "64 complete four-arm settings for each of seven models; evaluation after 15 training epochs."
+}

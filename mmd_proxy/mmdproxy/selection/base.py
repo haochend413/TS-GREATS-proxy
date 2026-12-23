@@ -43,8 +43,27 @@ class Context:
     # rebuild them.
     _cache: dict = dataclasses.field(default_factory=dict)
 
+    def with_representation(self, name):
+        """A method-local representation, without changing other methods' caches.
+
+        Keep the shared/pinned kernel bandwidth so the no-window-norm arms
+        change only the representation, not the experiment configuration.
+        """
+        if self.repr_name == name:
+            return self
+        return dataclasses.replace(self, repr_name=name, _cache={})
+
     def rng(self, salt=0):
         return np.random.default_rng(self.seed + 1000 * salt)
+
+    def _represent(self, which, pool=None):
+        from ..distance import represent
+        if self.repr_name == 'history':
+            from ..distance.reprs import rep_history
+            windows = self.bundle.windows(which, on='xy', pool=pool)
+            return rep_history(windows, self.bundle.seq_len, self.cfg.distance['on'])
+        windows = self.bundle.windows(which, on=self.cfg.distance['on'], pool=pool)
+        return represent(windows, self.repr_name)
 
     def target(self, which):
         """[N, D] validation representation available to selectors."""
@@ -53,9 +72,7 @@ class Context:
         key = f'R_{which}'
         if key not in self._cache:
             from ..distance import finite_rows, represent
-            W = self.bundle.windows(which, on=self.cfg.distance['on'],
-                                    pool=self.cfg.distance['pool'])
-            R, _ = finite_rows(represent(W, self.repr_name))
+            R, _ = finite_rows(self._represent(which, pool=self.cfg.distance['pool']))
             self._cache[key] = R
         return self._cache[key]
 
@@ -68,8 +85,7 @@ class Context:
         """
         if 'R_pool' not in self._cache:
             from ..distance import finite_rows, represent
-            W = self.bundle.windows('train', on=self.cfg.distance['on'])
-            R, keep = finite_rows(represent(W, self.repr_name))
+            R, keep = finite_rows(self._represent('train'))
             self._cache['R_pool'] = (R, keep)
         return self._cache['R_pool']
 

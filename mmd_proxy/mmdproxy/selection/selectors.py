@@ -36,7 +36,8 @@ import torch
 from ..distance import finite_rows, herding_rank, represent, select as herd_select
 from .base import BatchSelector, PoolSelector, Selector
 from .ghost import select as ghost_select
-from .wasserstein import WassersteinBatchSelector, WassersteinPoolSelector
+from .wasserstein import (WassersteinBatchSelector, WassersteinPoolSelector,
+                          WassersteinNoWindowNormSelector, WassersteinHistoryNormSelector)
 
 
 class FullSelector(Selector):
@@ -197,6 +198,9 @@ class MMDBatchSelector(BatchSelector):
 class MMDPoolSelector(PoolSelector):
     """Offline MMD-minimum subset of the corpus, aimed at validation only."""
 
+    representation = None
+    method_suffix = ''
+
     def __init__(self, ratio=0.5, against='val', log_every=0, seed=0):
         if against != 'val':
             raise ValueError('offline MMD selection may target validation only; '
@@ -206,6 +210,7 @@ class MMDPoolSelector(PoolSelector):
         self.log_every = int(log_every)
         self.seed = int(seed)
         self.name = f'mmd_{against}'
+        self.name += self.method_suffix
         self.reads_val = against == 'val'
         self.reads_test = False
         self.result = None
@@ -229,6 +234,8 @@ class MMDPoolSelector(PoolSelector):
             pos, sc = self._preset
             self.result = {'n_selected': int(len(pos)), 'source': 'subsets.json'}
             return pos, sc
+        if self.representation is not None:
+            ctx = ctx.with_representation(self.representation)
         R, keep = ctx.pool_repr()
         T = ctx.target(self.against)
         out = herd_select(R, T, self.ratio, ctx.kernel(),
@@ -241,6 +248,7 @@ class MMDPoolSelector(PoolSelector):
         full = np.full(len(ctx.bundle.train), np.nan, dtype=np.float64)
         full[keep] = out['attraction']
         self.result = {
+            'repr': ctx.repr_name, 'on': ctx.cfg.distance['on'], 'gamma': ctx.gamma,
             'n_pool': int(len(R)), 'n_selected': int(len(positions)),
             'objective_start': out['objective_start'],
             'objective_final': out['objective_final'],
@@ -249,8 +257,21 @@ class MMDPoolSelector(PoolSelector):
         return positions, full
 
     def info(self):
-        return dict(super().info(), ratio=self.ratio, against=self.against,
-                    **({} if self.result is None else self.result))
+        return {**super().info(), 'ratio': self.ratio, 'against': self.against,
+                **({'repr': self.representation} if self.representation else {}),
+                **({} if self.result is None else self.result)}
+
+
+class MMDNoWindowNormSelector(MMDPoolSelector):
+    """The same MMD selector on dataset-scaled windows, without instance norm."""
+
+    representation = 'raw'
+    method_suffix = '_no_window_norm'
+
+
+class MMDHistoryNormSelector(MMDPoolSelector):
+    representation = 'history'
+    method_suffix = '_history_norm'
 
 
 # ---------------------------------------------------------------------------
@@ -306,11 +327,15 @@ class GuidingPool:
 
 ARMS = {
     'wasserstein_val': lambda ratio, seed, **kw: WassersteinPoolSelector(ratio, seed=seed, **kw),
+    'wasserstein_val_no_window_norm': lambda ratio, seed, **kw: WassersteinNoWindowNormSelector(ratio, seed=seed, **kw),
+    'wasserstein_val_history_norm': lambda ratio, seed, **kw: WassersteinHistoryNormSelector(ratio, seed=seed, **kw),
     'wasserstein_batch': lambda ratio, seed, **kw: WassersteinBatchSelector(ratio, seed=seed, **kw),
     'full': lambda ratio, seed, **kw: FullSelector(),
     'random': lambda ratio, seed, **kw: RandomBatchSelector(ratio, seed),
     'greats': lambda ratio, seed, **kw: GreatsSelector(ratio, seed=seed, **kw),
     'mmd_val': lambda ratio, seed, **kw: MMDPoolSelector(ratio, 'val', seed=seed, **kw),
+    'mmd_val_no_window_norm': lambda ratio, seed, **kw: MMDNoWindowNormSelector(ratio, 'val', seed=seed, **kw),
+    'mmd_val_history_norm': lambda ratio, seed, **kw: MMDHistoryNormSelector(ratio, 'val', seed=seed, **kw),
     'mmd_batch': lambda ratio, seed, **kw: MMDBatchSelector(ratio, seed=seed, **kw),
 }
 

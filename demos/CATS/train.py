@@ -142,10 +142,14 @@ def build_args():
     p.add_argument('--select_ratio',   type=float, default=None,
                    help='Fraction of each batch to keep via random selection, e.g. 0.5. '
                         'Uses ceil so at least 1 sample is always kept. (0, 1]')
+    p.add_argument('--select_start_step', type=int, default=0,
+                   help='Train on full batches until this many updates, then select randomly.')
     p.add_argument('--ckpt',           type=str,   default='best_e1',
                    help='Checkpoint name without .pth extension (default: best_e1)')
     # Training
     p.add_argument('--train_epochs',   type=int,   default=10)
+    p.add_argument('--seed',           type=int,   default=None,
+                   help='Optional NumPy/PyTorch seed for repeatable runs.')
     p.add_argument('--learning_rate',  type=float, default=1e-4)
     p.add_argument('--patience',       type=int,   default=3)
     p.add_argument('--checkpoints',    type=str,   default=os.path.join(MODEL_DIR, 'checkpoints'))
@@ -231,6 +235,11 @@ def _val_loss(model: nn.Module, loader, device, args) -> float:
 
 
 def train(args):
+    if args.seed is not None:
+        np.random.seed(args.seed)
+        torch.manual_seed(args.seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(args.seed)
     device = torch.device(f'cuda:{args.gpu}' if torch.cuda.is_available() else 'cpu')
 
     print('Loading training data ...', flush=True)
@@ -263,7 +272,8 @@ def train(args):
             epoch_losses = []
             for step, batch in enumerate(train_loader, 1):
                 ratio = getattr(args, 'select_ratio', None)
-                if ratio is not None and ratio < 1.0:
+                if ratio is not None and ratio < 1.0 and \
+                        global_step >= args.select_start_step:
                     batch = _random_select(batch, ratio)
                 optimizer.zero_grad()
                 loss = training_step(model, batch, device, args)

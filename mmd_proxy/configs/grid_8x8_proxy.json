@@ -1,0 +1,192 @@
+{
+  "_comment": "8x8 exploratory grid reconstructed from grid_30x30_even__gaps_to_test__subset_8x8_drop4-5.json. Candidate membership was chosen using MMD distances to the test block; test outcomes are exploratory, not an untouched holdout.",
+  "_source_gaps_json": "grid_30x30_even__gaps_to_test__subset_8x8_drop4-5.json",
+  "_source_indices": {
+    "train": [
+      0,
+      3,
+      6,
+      16,
+      19,
+      23,
+      26,
+      29
+    ],
+    "val": [
+      0,
+      3,
+      6,
+      16,
+      19,
+      23,
+      26,
+      29
+    ]
+  },
+  "name": "test-gap-grid-8x8-proxy",
+  "sweep": {
+    "train": [
+      [
+        "ETTh1",
+        "OT",
+        "0:8"
+      ],
+      [
+        "monash_oikolab_weather",
+        "T6",
+        "0:8"
+      ],
+      [
+        "PSM-data",
+        "feature_0",
+        "0:8"
+      ],
+      [
+        "electricity",
+        "187",
+        "0:8"
+      ],
+      [
+        "PSM-data",
+        "feature_2",
+        "0:8"
+      ],
+      [
+        "PSM-data",
+        "feature_1",
+        "0:8"
+      ],
+      [
+        "exchange_rate",
+        "5",
+        "0:8"
+      ],
+      [
+        "PSM-data",
+        "timestamp_(min)",
+        "0:8"
+      ]
+    ],
+    "val": [
+      [
+        "monash_oikolab_weather",
+        "T2",
+        "8:9"
+      ],
+      [
+        "traffic",
+        "790",
+        "8:9"
+      ],
+      [
+        "PSM-data",
+        "feature_0",
+        "8:9"
+      ],
+      [
+        "electricity",
+        "187",
+        "8:9"
+      ],
+      [
+        "monash_wind_farms",
+        "T11",
+        "8:9"
+      ],
+      [
+        "SWaT",
+        "FIT504",
+        "8:9"
+      ],
+      [
+        "SWaT",
+        "LIT301",
+        "8:9"
+      ],
+      [
+        "PSM-data",
+        "timestamp_(min)",
+        "8:9"
+      ]
+    ]
+  },
+  "study": {
+    "test": [
+      "ETTh1",
+      "OT",
+      "9:10"
+    ]
+  },
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "budget": 4536,
+    "val_budget": 504,
+    "test_budget": 504,
+    "budget_mode": "even",
+    "budget_seed": 0,
+    "overlap": "truncate",
+    "scale": "self"
+  },
+  "model": {
+    "name": "cats",
+    "d_model": 256,
+    "d_ff": 256,
+    "n_heads": 16,
+    "d_layers": 3,
+    "patch_len": 24,
+    "stride": 24,
+    "dropout": 0.2
+  },
+  "training": {
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "gpu": 0,
+    "keep_checkpoints": "last"
+  },
+  "selection": {
+    "ratio": 0.5,
+    "arms": [
+      "random",
+      "greats",
+      "wasserstein_val",
+      "mmd_val"
+    ],
+    "options": {
+      "greats": {
+        "guiding_size": 32,
+        "start_step": 100,
+        "guide_mode": "random"
+      },
+      "mmd_batch": {
+        "against": "val",
+        "start_step": 100
+      }
+    },
+    "record": true
+  },
+  "distance": {
+    "repr": "revin",
+    "on": "xy",
+    "metric": "mmd2",
+    "extra_metrics": false,
+    "pool": 2000,
+    "n_samples": 500,
+    "repeats": 8,
+    "c2st": false,
+    "gamma": 0.002754022885868292
+  },
+  "report": {
+    "metric": "mse",
+    "summary": "selected"
+  }
+}

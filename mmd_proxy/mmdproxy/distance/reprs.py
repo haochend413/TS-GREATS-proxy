@@ -31,6 +31,24 @@ def rep_revin(W, eps=1e-5):
     return ((W - m) / s).reshape(len(W), -1)
 
 
+def rep_history(W, seq_len, on='xy', eps=1e-5):
+    """Normalize the whole example with history-only, per-channel statistics."""
+    W = np.asarray(W, dtype=np.float64)
+    if W.ndim != 3 or not 0 < seq_len <= W.shape[1]:
+        raise ValueError('history normalization requires [N,T,C] windows and a valid seq_len')
+    history = W[:, :seq_len]
+    mean = history.mean(axis=1, keepdims=True)
+    std = np.sqrt(history.var(axis=1, keepdims=True) + eps)
+    normalized = (W - mean) / std
+    if on == 'x':
+        normalized = normalized[:, :seq_len]
+    elif on == 'y':
+        normalized = normalized[:, seq_len:]
+    elif on != 'xy':
+        raise ValueError(f'unknown window portion {on!r}')
+    return normalized.reshape(len(W), -1)
+
+
 def rep_stats(W):
     """Per-(window, channel) summaries: level, spread, trend, ACF, spectral bands."""
     N, T, C = W.shape

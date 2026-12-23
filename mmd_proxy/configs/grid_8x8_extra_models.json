@@ -1,0 +1,33 @@
+{
+  "data": {
+    "prepared_root": "../../prepared_data/grid_8x8_4536_504_504"
+  },
+  "out_dir": "../../results/grid_8x8_proxy_4536_504_504",
+  "model": {
+    "name": "timexer"
+  },
+  "training": {
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "gpu": 0
+  },
+  "selection": {
+    "arms": [
+      "random",
+      "greats",
+      "wasserstein_val",
+      "mmd_val"
+    ]
+  },
+  "models": [
+    "timexer",
+    "mlf",
+    "pdf"
+  ]
+}

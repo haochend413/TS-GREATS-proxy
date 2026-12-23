@@ -72,6 +72,22 @@ class SpanDataset(Dataset):
         return W.astype(np.float64)
 
 
+class WindowSubset(Subset):
+    """A fixed window subset that retains the window-array interface."""
+
+    def __init__(self, dataset, indices):
+        super().__init__(dataset, np.asarray(indices, dtype=int).tolist())
+        for key in ('enc_in', 'seq_len', 'pred_len', 'span', 'asked', 'kept_blocks'):
+            setattr(self, key, getattr(dataset, key))
+        self.n_available = len(dataset)
+
+    def window_array(self, on='xy', pool=None, indices=None):
+        selected = np.asarray(self.indices)
+        if indices is not None:
+            selected = selected[np.asarray(indices, dtype=int)]
+        return self.dataset.window_array(on=on, pool=pool, indices=selected)
+
+
 class MultiSpanDataset(Dataset):
     """Several spans of one series, indexed as one dataset.
 
