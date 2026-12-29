@@ -117,6 +117,17 @@ class CompareTests(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, r'training\.lr: old 0.0001, new 0.001'):
                     cmp.compare(old, bad, reuse)
 
+    def test_opus_alone_is_enough(self):
+        cmp = tool('compare_greats_opus')
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = Path(tmp)/'old', Path(tmp)/'new'
+            self.write(old, [('random', 2.0, [0, 1]), ('greats', 1.0, [0, 1])])
+            self.write(new, [('opus', 0.5, [0, 2])])
+            with contextlib.redirect_stdout(io.StringIO()):
+                (row,) = cmp.main(['--old', str(old), '--new', str(new)])
+            self.assertEqual((row['opus'], row['opus_vs_old_kept']), (0.5, 0.5))
+            self.assertTrue(np.isnan(row['greats_new']))
+
     def test_a_different_data_id_needs_the_flag(self):
         cmp = tool('compare_greats_opus')
         with tempfile.TemporaryDirectory() as tmp:

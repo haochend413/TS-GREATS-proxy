@@ -82,6 +82,10 @@ def compare(old_root, new_root, reuse_shared_data=False):
                     'opus': new.get(('opus', seed))}
             missing = [k for k, r in runs.items()
                        if r is None or (r.get('summary') or {}).get(KEY) is None]
+            # An OPUS-only run is complete without a second-order GREATS run.
+            if 'greats_new' in missing:
+                missing.remove('greats_new')
+                runs['greats_new'] = {'summary': {KEY: float('nan')}}
             if missing:
                 skipped.append(f'{rel.parent} seed {seed}: missing {", ".join(missing)}')
                 continue
@@ -139,6 +143,7 @@ def main(argv=None):
     print('\nMean reduction in test MSE against random, % (positive is better)')
     print(f'{"model":<9}{"pairs":>6}{"old GR":>9}{"new GR":>9}{"OPUS":>9}')
     for model, group in sorted(by_model.items()):
+        # The new GREATS mean is shown only when it covers the same pairs.
         gain = [np.mean([100 * (r['random'] - r[a]) / r['random'] for r in group])
                 for a in ('greats_old', 'greats_new', 'opus')]
         print(f'{model:<9}{len(group):>6}' + ''.join(f'{g:>9.2f}' for g in gain))
