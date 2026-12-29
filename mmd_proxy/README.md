@@ -44,6 +44,7 @@ windows, which is the whole experiment.
 | `full` | never | — | — |
 | `random` | per batch | nothing — the null selector | — |
 | `greats` | per batch | gradient utility against a val guiding batch | val |
+| `opus` | per batch | optimizer-weighted gradient utility, sampled with a redundancy discount | val |
 | `mmd_batch` | per batch | kernel herding against val | val |
 | `mmd_val` | once, offline | MMD²-minimum subset of the corpus vs val | val |
 | `wasserstein_val` | once, offline | balanced-target Wasserstein-2 matching | val |
@@ -65,6 +66,72 @@ backward compatibility. Add `--greats_diversity` (or
 paper's identity-Hessian greedy correction (`diversity_weight=1.0`). Use a
 different `--out_dir` from a raw-GREATS run: the selected windows and trained
 models are different experiments.
+
+The default is *first-order* GREATS; the flag gives the second-order rule. The
+penalty scales as `lr^2` against `lr` for the scores, so at `lr=1e-4` it can be
+too small to change any pick. Check that the selections differ before reading
+the pair as an ablation. The penalty uses the current step's learning rate, as
+GhostSuite does. Runs made before this used the schedule's maximum, and the
+fingerprint cannot tell them apart: do not `--resume` an old diversity run.
+
+### Rerun: second-order GREATS and OPUS
+
+`configs/grid_8x8_greats_opus.json` trains both arms on the prepared 8x8 grid,
+all seven backbones, seed 0, with 100 random warmup steps. It writes to its own
+results root. The pilot is a subset of the same experiment, so the full run
+reuses it. From the repository root:
+
+```bash
+# pilot: 4 cells x 2 models x 2 arms = 16 runs
+python mmd_proxy/tools/train_grid.py --config mmd_proxy/configs/grid_8x8_greats_opus.json \
+  --models cats dlinear --cells 0 6 24 30 --stages train last_eval --resume
+
+# full grid: 64 cells x 7 models x 2 arms = 896 runs
+python mmd_proxy/tools/train_grid.py --config mmd_proxy/configs/grid_8x8_greats_opus.json \
+  --stages train last_eval --resume
+
+# against the existing random and first-order GREATS runs
+python mmd_proxy/tools/compare_greats_opus.py \
+  --old results/grid_8x8_proxy_4536_504_504 \
+  --new results/grid_8x8_greats_opus_4536_504_504
+```
+
+The comparison uses final-epoch test MSE, so the old root needs `last_eval` too.
+
+## OPUS
+
+`opus` shares `greats`'s guides, warmup and budget, and differs in the rule. It
+weights each `nn.Linear` gradient by the Adam step-size factor over
+`sqrt(numel)`, then samples windows from a softmax, discounting each remaining
+window by its gradient similarity to those already drawn. It needs no config
+change, so it can extend an existing results directory:
+
+```bash
+python run.py train --config configs/cross_domain.json --arms opus --resume
+```
+
+| option (`selection.options.opus`) | default | alternatives |
+|---|---|---|
+| `method` | `stochastic` | `greedy`, `topk` |
+| `temperature` | `0.9` | any positive number |
+| `temperature_unit` | `score_std` (per batch) | `absolute` |
+| `preconditioner` | `adamw_scalar` | `none` |
+
+`guiding_size`, `start_step`, `pause` and `guide_mode` work as for `greats`; set
+them to the same values in both when overriding either. Setting options changes
+the experiment fingerprint, so use a new `--out_dir` for an ablation.
+
+This is a port, not the reference implementation: it uses exact inner products
+where OPUS uses sketches, omits OPUS's element-wise AdamW diagonal, and measures
+temperature in score standard deviations. `selection/opus.py` gives the reasons.
+
+### Borrowed code
+
+`mmdproxy/selection/ghostsuite.py` holds two functions copied verbatim from
+[GhostSuite](https://github.com/Jiachen-T-Wang/GhostSuite) (MIT, licence
+included in the file), and `opus.py` adapts its layer scaling. GhostSuite itself
+is not a dependency. Please cite GREATS (Wang et al., NeurIPS 2024) and
+[OPUS](https://github.com/gszfwsb/OPUS) when using these arms.
 
 ## Distance selection without window normalization
 

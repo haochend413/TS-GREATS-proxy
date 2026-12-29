@@ -38,10 +38,21 @@ class Context:
     repr_name: str = 'revin'
     pred_len: int = 96
     lr: float = 1e-4
+    # The live optimizer, set by the training loop once it exists. The gradient
+    # selectors read it for the current step size.
+    optimizer: typing.Any = None
     # Target representations, built lazily by `targets()` and cached: a batch
     # selector that scores against val is called thousands of times and must not
     # rebuild them.
     _cache: dict = dataclasses.field(default_factory=dict)
+
+    def current_lr(self):
+        """The learning rate of the step about to be taken.
+
+        `lr` is only the schedule's maximum; OneCycleLR moves the real one."""
+        if self.optimizer is None:
+            return self.lr
+        return float(self.optimizer.param_groups[0]['lr'])
 
     def with_representation(self, name):
         """A method-local representation, without changing other methods' caches.

@@ -13,6 +13,9 @@ windows, which is the whole experiment. Reading them as a ladder:
                 budget.
     greats      online, gradient-based: keeps the `ratio` of each batch whose
                 gradients align best with a guiding batch drawn from val.
+    opus        online, gradient-based: `greats` with each layer weighted by the
+                optimizer's step size, and windows sampled with a redundancy
+                discount instead of ranked. See `opus.py`.
     mmd_val     offline, distribution-based: keeps the `ratio` of the corpus
                 that minimises MMD^2 to the val block, then trains on all of it.
                 This is the proxy under test — it aims at the same target
@@ -84,6 +87,12 @@ class GreatsSelector(BatchSelector):
         self._guide = GuidingPool(ctx.bundle.val, self.guiding_size,
                                   self.guide_mode, self.seed)
 
+    def _score_and_select(self, model, batch, ctx):
+        """(kept indices, per-window scores), or (None, None) if unscorable."""
+        return ghost_select(
+            model, batch, self._guide.sample(), ctx.pred_len, ctx.device,
+            self.ratio, self.diversity_weight, ctx.current_lr())
+
     def _is_active(self, step):
         return (step >= self.start_step
                 and (step - self.start_step) % (self.pause + 1) == 0)
@@ -97,9 +106,7 @@ class GreatsSelector(BatchSelector):
         if not self._is_active(step):
             self.warm_steps += 1
             return self._warm.select_batch(model, batch, step, ctx)
-        idx, scores = ghost_select(
-            model, batch, self._guide.sample(), ctx.pred_len, ctx.device,
-            self.ratio, self.diversity_weight, ctx.lr)
+        idx, scores = self._score_and_select(model, batch, ctx)
         if idx is None:
             # No nn.Linear / nn.LayerNorm leaf to read a ghost gradient from.
             # Fall back to a random keep of the same size, so the arm degenerates
@@ -108,7 +115,7 @@ class GreatsSelector(BatchSelector):
             # and look like a selection effect.
             self.fallback_steps += 1
             if self.fallback_steps == 1:
-                print('  [greats] WARNING this backbone exposes no nn.Linear / '
+                print(f'  [{self.name}] WARNING this backbone exposes no nn.Linear / '
                       'nn.LayerNorm leaf to score, so every step falls back to '
                       'a random keep. This arm is `random` under another name; '
                       'read its result that way.', flush=True)
@@ -325,6 +332,11 @@ class GuidingPool:
 # Adding one is adding an entry here; nothing else in the package enumerates the
 # arms, and the training loop branches only on `kind`.
 
+def _opus(ratio, seed, **kw):
+    from .opus import OpusSelector      # it subclasses GreatsSelector above
+    return OpusSelector(ratio, seed=seed, **kw)
+
+
 ARMS = {
     'wasserstein_val': lambda ratio, seed, **kw: WassersteinPoolSelector(ratio, seed=seed, **kw),
     'wasserstein_val_no_window_norm': lambda ratio, seed, **kw: WassersteinNoWindowNormSelector(ratio, seed=seed, **kw),
@@ -333,6 +345,7 @@ ARMS = {
     'full': lambda ratio, seed, **kw: FullSelector(),
     'random': lambda ratio, seed, **kw: RandomBatchSelector(ratio, seed),
     'greats': lambda ratio, seed, **kw: GreatsSelector(ratio, seed=seed, **kw),
+    'opus': _opus,
     'mmd_val': lambda ratio, seed, **kw: MMDPoolSelector(ratio, 'val', seed=seed, **kw),
     'mmd_val_no_window_norm': lambda ratio, seed, **kw: MMDNoWindowNormSelector(ratio, 'val', seed=seed, **kw),
     'mmd_val_history_norm': lambda ratio, seed, **kw: MMDHistoryNormSelector(ratio, 'val', seed=seed, **kw),

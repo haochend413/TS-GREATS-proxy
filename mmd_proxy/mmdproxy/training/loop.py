@@ -112,6 +112,8 @@ def train_arm(arm, selector, bundle, ctx, cfg, seed, out_dir, device,
     model = build_model(cfg.model, bundle.enc_in, bundle.seq_len,
                         bundle.pred_len, device=device).to(device)
     optimizer = Adam(model.parameters(), lr=t_cfg['lr'])
+    if ctx is not None:             # arms that select nothing may pass none
+        ctx.optimizer = optimizer
     scheduler = OneCycleLR(optimizer, max_lr=t_cfg['lr'],
                            steps_per_epoch=len(train_loader),
                            epochs=t_cfg['epochs'])

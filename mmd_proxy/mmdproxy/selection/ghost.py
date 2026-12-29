@@ -21,7 +21,13 @@ for every pair, without ever materialising a per-sample gradient. That is the
 
 A window's score is the mean of its row of S: the average alignment between the
 update it would produce and the update the target wants. Keeping the top-k by
-that score is GREATS.
+that score is first-order GREATS, the variant used by default here. The full
+second-order rule adds the diversity term below.
+
+The method is GREATS (Wang et al., NeurIPS 2024). GhostSuite, by the same
+authors (https://github.com/Jiachen-T-Wang/GhostSuite), is the reference this
+was checked against. Its engine is not used directly because it assumes every
+scored layer's input has a batch axis, which CATS's learned queries do not.
 
 Diversity
 ---------
@@ -32,7 +38,8 @@ remaining scores by their gradient similarity to what was already taken:
     score  <-  lr * S_tr_guide.mean(1)
     after picking i:  score -= diversity_weight * lr^2 * S_tr_tr[i]
 
-which is the same shape of correction the repulsion term makes in kernel
+with `lr` the current step's learning rate, as in GhostSuite. This is the same
+shape of correction the repulsion term makes in kernel
 herding — worth knowing, since the two sides of this experiment then differ in
 what they measure similarity *in*, not in the structure of the selection rule.
 """
@@ -185,7 +192,8 @@ def self_scores(caches, B_tr, B_gu, n_vars):
 @torch.no_grad()
 def greedy_diverse_topk(row_scores, S_tr_tr, k, lr, diversity_weight):
     """Top-k with each pick discounting its neighbours' scores. See the module
-    docstring: `diversity_weight=1.0` is the original GhostSuite rule."""
+    docstring: `diversity_weight=1.0` is GhostSuite's `greedy_selection` applied to
+    (lr * scores, lr^2 * Gram)."""
     scores = (lr * row_scores).clone()
     mask = torch.ones(len(scores), dtype=torch.bool, device=scores.device)
     penalty = diversity_weight * (lr ** 2)

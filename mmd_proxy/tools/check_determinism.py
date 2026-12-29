@@ -43,7 +43,7 @@ from mmdproxy.experiment import io, sweep             # noqa: E402
 # every step and `mmd_val` chooses its subset against val, so their trajectories
 # differing across val blocks is the experiment working, not a fault.
 VAL_INDEPENDENT = ('full', 'random')
-VAL_GUIDED = ('greats', 'mmd_val', 'mmd_batch')
+VAL_GUIDED = ('greats', 'opus', 'mmd_val', 'mmd_batch')
 
 
 def collect(doc, metric='mse'):

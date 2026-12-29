@@ -123,6 +123,7 @@ def time_two_epochs(cfg, bundle, arm, seed, device, pool_positions=None,
     model = build_model(cfg.model, bundle.enc_in, bundle.seq_len,
                         bundle.pred_len, device=device).to(device)
     optimizer = Adam(model.parameters(), lr=t_cfg['lr'])
+    ctx.optimizer = optimizer
     # These are the first two epochs of the configured run, not a new two-epoch
     # LR schedule. That distinction matters for OneCycleLR.
     scheduler = OneCycleLR(optimizer, max_lr=t_cfg['lr'],

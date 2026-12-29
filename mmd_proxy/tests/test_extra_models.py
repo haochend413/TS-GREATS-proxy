@@ -21,7 +21,7 @@ from mmdproxy.experiment.sweep import cells
 
 
 class ExtraModelTests(unittest.TestCase):
-    def test_four_selectors_training_and_last_checkpoint(self):
+    def test_selectors_training_and_last_checkpoint(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root/'csv'
@@ -30,7 +30,7 @@ class ExtraModelTests(unittest.TestCase):
             for i, name in enumerate(('A', 'B')):
                 pd.DataFrame({'date': pd.date_range('2020-01-01', periods=1600, freq='h'),
                               'x': np.sin(x/(11+i))+.001*x}).to_csv(source/f'{name}.csv', index=False)
-            arms = ['random', 'greats', 'mmd_val', 'wasserstein_val']
+            arms = ['random', 'greats', 'opus', 'mmd_val', 'wasserstein_val']
             doc = {'sweep': {'train': [['A', 'x', '0:2']], 'val': [['B', 'x', '2:3']]},
                    'study': {'test': ['A', 'x', '3:4']},
                    'data': {'path': str(source), 'n_blocks': 4, 'seq_len': 96,
@@ -40,7 +40,8 @@ class ExtraModelTests(unittest.TestCase):
                    'training': {'epochs': 1, 'batch_size': 8, 'seeds': [0],
                                 'keep_checkpoints': 'last'},
                    'selection': {'arms': arms, 'ratio': .5, 'record': False,
-                                 'options': {'greats': {'start_step': 0, 'guiding_size': 4}}},
+                                 'options': {'greats': {'start_step': 0, 'guiding_size': 4},
+                                             'opus': {'start_step': 0, 'guiding_size': 4}}},
                    'distance': {'gamma': .01, 'pool': 16, 'n_samples': 8, 'repeats': 1}}
             artifact = root/'prepared'
             manifest = prepare_grid(doc, artifact)
@@ -59,7 +60,7 @@ class ExtraModelTests(unittest.TestCase):
                     self.assertEqual(result['meta']['prepared_dataset_id'], manifest['dataset_id'])
                     for run in result['runs']:
                         self.assertTrue(np.isfinite(run['summary']['selected_test_mse']))
-                        if run['arm'] == 'greats':
+                        if run['arm'] in ('greats', 'opus'):
                             self.assertGreater(run['selector']['active_steps'], 0)
                             self.assertEqual(run['selector']['fallback_steps'], 0)
                     # Force a real checkpoint reload rather than reusing the
@@ -70,7 +71,7 @@ class ExtraModelTests(unittest.TestCase):
                     io.write(cfg.out_dir, 'results.json', result)
                     final = last_eval.run(cfg, bundle, cfg.out_dir, device='cpu')
                     self.assertTrue(all(np.isfinite(r['summary']['last_test_mse']) for r in final['runs']))
-                    self.assertEqual(final['posthoc_summary']['new_checkpoint_evaluations'], 4)
+                    self.assertEqual(final['posthoc_summary']['new_checkpoint_evaluations'], len(arms))
 
 
 if __name__ == '__main__':

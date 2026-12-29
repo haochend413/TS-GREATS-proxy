@@ -19,7 +19,7 @@ C = {'wasserstein_val': '#3266B0', 'wasserstein_batch': '#8A4EA8',
      'mmd_val_no_window_norm': '#C17C16',
      'mmd_val_history_norm': '#008B8B',
      'wasserstein_val_history_norm': '#CC79A7',
-     'greats': '#C44E52', 'mmd_val': '#2E7D32',
+     'greats': '#C44E52', 'opus': '#E17C05', 'mmd_val': '#2E7D32',
      'mmd_batch': '#DDA15E', 'attr_val': '#8FBF8F',
      'random': '#999999', 'full': '#555555', 'pool': '#333333'}
 
