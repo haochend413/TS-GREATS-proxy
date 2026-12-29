@@ -39,7 +39,24 @@ def kept_overlap(a, b):
     return same / sum(len(a['kept'][e]) for e in a['epochs'])
 
 
-def compare(old_root, new_root):
+def differences(a, b, prefix=''):
+    """{dotted setting: (a's value, b's value)} for every setting that differs."""
+    out = {}
+    for k in sorted(set(a) | set(b)):
+        x, y = a.get(k), b.get(k)
+        if isinstance(x, dict) and isinstance(y, dict):
+            out.update(differences(x, y, f'{prefix}{k}.'))
+        elif x != y:
+            out[prefix + k] = (x, y)
+    return out
+
+
+def compare(old_root, new_root, reuse_shared_data=False):
+    """Paired rows, and what was left out and why.
+
+    `reuse_shared_data` accepts a different prepared-data ID, as in
+    train_grid.py. Runs made on both sides by the `random` arm test that claim:
+    on the same data they have the same MSE."""
     rows, skipped = [], []
     for new_path in sorted(new_root.glob('*/*/results_last.json')):
         rel = new_path.relative_to(new_root)
@@ -48,11 +65,16 @@ def compare(old_root, new_root):
             skipped.append(f'{rel.parent}: no old results_last.json')
             continue
         (new, new_id), (old, old_id) = load(new_path), load(old_path)
-        if new_id != old_id:
-            differ = sorted(k for k in set(new_id) | set(old_id)
-                            if new_id.get(k) != old_id.get(k))
-            raise SystemExit(f'{rel.parent}: old and new runs differ in {differ}, '
-                             'not only in selector options')
+        differ = differences(old_id, new_id)
+        other_data = differ.pop('data.prepared_id', None)
+        if differ or (other_data and not reuse_shared_data):
+            if other_data:
+                differ['data.prepared_id'] = other_data
+            lines = ''.join(f'\n  {k}: old {x}, new {y}' for k, (x, y) in differ.items())
+            hint = ('\nOnly the prepared-data ID differs. If both runs used the same data, '
+                    'add --reuse-shared-data.' if set(differ) == {'data.prepared_id'} else '')
+            raise SystemExit(f'{rel.parent}: old and new runs differ in more than '
+                             f'selector options{lines}{hint}')
         for seed in sorted({s for _, s in new}):
             runs = {'random': old.get(('random', seed)),
                     'greats_old': old.get(('greats', seed)),
@@ -63,7 +85,10 @@ def compare(old_root, new_root):
             if missing:
                 skipped.append(f'{rel.parent} seed {seed}: missing {", ".join(missing)}')
                 continue
-            row = {'cell': rel.parts[0], 'model': rel.parts[1], 'seed': seed}
+            row = {'cell': rel.parts[0], 'model': rel.parts[1], 'seed': seed,
+                   'other_data_id': bool(other_data)}
+            again = (new.get(('random', seed)) or {}).get('summary') or {}
+            row['random_again'] = again.get(KEY)
             row.update({k: r['summary'][KEY] for k, r in runs.items()})
 
             def record(root, arm):
@@ -80,8 +105,10 @@ def main(argv=None):
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--old', type=Path, required=True, help='Root with random and first-order GREATS')
     p.add_argument('--new', type=Path, required=True, help='Root with second-order GREATS and OPUS')
+    p.add_argument('--reuse-shared-data', action='store_true',
+                   help='Accept a different prepared-data ID; asserts that the data are the same')
     args = p.parse_args(argv)
-    rows, skipped = compare(args.old, args.new)
+    rows, skipped = compare(args.old, args.new, args.reuse_shared_data)
     for s in skipped:
         print(f'skipped  {s}')
     if not rows:
@@ -95,6 +122,16 @@ def main(argv=None):
         print(f'{r["model"]:<9}{r["random"]:>9.4f}{r["greats_old"]:>9.4f}'
               f'{r["greats_new"]:>9.4f}{r["opus"]:>9.4f}{r["new_vs_old_kept"]:>10.3f}'
               f'{r["opus_vs_old_kept"]:>10.3f}  {r["cell"]} seed {r["seed"]}')
+
+    relabelled = sum(r['other_data_id'] for r in rows)
+    if relabelled:
+        print(f'\nWARNING {relabelled} of {len(rows)} pairs have a different '
+              'prepared-data ID; they are comparable only if the data are the same.')
+    checks = [r for r in rows if r['random_again'] is not None]
+    if checks:
+        print('\nData check: the random arm, old run against new run')
+        for r in checks:
+            print(f'{r["model"]:<9}{r["random"]:>10.6f}{r["random_again"]:>10.6f}  {r["cell"]}')
 
     by_model = defaultdict(list)
     for r in rows:

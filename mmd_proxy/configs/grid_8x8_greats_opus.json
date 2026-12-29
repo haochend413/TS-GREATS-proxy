@@ -1,9 +1,29 @@
 {
-  "_comment": "Second-order GREATS and OPUS on the prepared 8x8 grid. Separate out_dir because the selector options differ from grid_8x8_training.json; random and the offline arms are unaffected by them and are read from that run.",
+  "_comment": "Second-order GREATS and OPUS on the paper's 7x7 grid: the prepared 8x8 grid without the PSM clock, timestamp_(min), on either axis. Cell numbers therefore differ from the 8x8 configs. Separate out_dir because the selector options differ from grid_8x8_training.json; random and the offline arms are unaffected by them and are read from that run.",
   "data": {
     "prepared_root": "../../prepared_data/grid_8x8_4536_504_504"
   },
   "out_dir": "../../results/grid_8x8_greats_opus_4536_504_504",
+  "sweep": {
+    "train": [
+      ["ETTh1", "OT", "0:8"],
+      ["monash_oikolab_weather", "T6", "0:8"],
+      ["PSM-data", "feature_0", "0:8"],
+      ["electricity", "187", "0:8"],
+      ["PSM-data", "feature_2", "0:8"],
+      ["PSM-data", "feature_1", "0:8"],
+      ["exchange_rate", "5", "0:8"]
+    ],
+    "val": [
+      ["monash_oikolab_weather", "T2", "8:9"],
+      ["traffic", "790", "8:9"],
+      ["PSM-data", "feature_0", "8:9"],
+      ["electricity", "187", "8:9"],
+      ["monash_wind_farms", "T11", "8:9"],
+      ["SWaT", "FIT504", "8:9"],
+      ["SWaT", "LIT301", "8:9"]
+    ]
+  },
   "model": {
     "name": "cats"
   },

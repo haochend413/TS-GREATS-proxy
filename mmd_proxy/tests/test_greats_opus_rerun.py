@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from mmdproxy.experiment import sweep
 from mmdproxy.models import build_model
 from mmdproxy.selection import ghost
 from mmdproxy.selection.base import Context
@@ -73,9 +74,20 @@ class RerunConfigTests(unittest.TestCase):
         for key in ('epochs', 'batch_size', 'lr'):
             self.assertEqual(doc['training'][key], old['training'][key])
 
+    def test_grid_is_the_8x8_without_the_clock(self):
+        new, old = (json.loads((ROOT/'configs'/f'{n}.json').read_text())
+                    for n in ('grid_8x8_greats_opus', 'grid_8x8_proxy'))
+        for axis in ('train', 'val'):
+            self.assertEqual(new['sweep'][axis], [s for s in old['sweep'][axis]
+                                                  if s[1] != 'timestamp_(min)'])
+            self.assertEqual(len(new['sweep'][axis]), 7)
+        # Dropping the clock must not change any scaler.
+        self.assertEqual(sweep.grid_held_out(dict(old, sweep=new['sweep'])),
+                         sweep.grid_held_out(old))
+
 
 class CompareTests(unittest.TestCase):
-    def write(self, root, runs, lr=1e-4):
+    def write(self, root, runs, lr=1e-4, data='a'):
         cell = root/'cell'/'cats'
         for arm, mse, kept in runs:
             d = cell/'runs'/f'{arm}_seed0'
@@ -83,7 +95,8 @@ class CompareTests(unittest.TestCase):
             np.savez(d/'selection.npz', epochs=np.array([1]), n_pool=np.array(8),
                      kept1=np.array(kept))
         (cell/'results_last.json').write_text(json.dumps({
-            'source_fingerprint': {'training': {'lr': lr}, 'selection_options': str(root)},
+            'source_fingerprint': {'training': {'lr': lr}, 'data': {'prepared_id': data},
+                                   'selection_options': str(root)},
             'runs': [{'arm': a, 'seed': 0, 'summary': {'last_test_mse': m}}
                      for a, m, _ in runs]}))
 
@@ -100,8 +113,27 @@ class CompareTests(unittest.TestCase):
             self.assertEqual((row['random'], row['greats_old'], row['greats_new'], row['opus']),
                              (2.0, 1.0, 1.5, 0.5))
             self.assertEqual((row['new_vs_old_kept'], row['opus_vs_old_kept']), (1.0, 0.5))
-            with self.assertRaisesRegex(SystemExit, 'training'):
-                cmp.compare(old, bad)
+            for reuse in (False, True):          # the flag excuses the data ID only
+                with self.assertRaisesRegex(SystemExit, r'training\.lr: old 0.0001, new 0.001'):
+                    cmp.compare(old, bad, reuse)
+
+    def test_a_different_data_id_needs_the_flag(self):
+        cmp = tool('compare_greats_opus')
+        with tempfile.TemporaryDirectory() as tmp:
+            old, new = Path(tmp)/'old', Path(tmp)/'new'
+            kept = [0, 1, 2, 3]
+            self.write(old, [('random', 2.0, kept), ('greats', 1.0, kept)])
+            self.write(new, [('random', 2.0, kept), ('greats', 1.5, kept), ('opus', 0.5, kept)],
+                       data='b')
+            args = ['--old', str(old), '--new', str(new)]
+            with self.assertRaisesRegex(SystemExit, '--reuse-shared-data'):
+                cmp.main(args)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                (row,) = cmp.main(args + ['--reuse-shared-data'])
+            self.assertEqual((row['random'], row['random_again']), (2.0, 2.0))
+            self.assertIn('WARNING 1 of 1', out.getvalue())
+            self.assertIn('Data check', out.getvalue())
 
 
 if __name__ == '__main__':

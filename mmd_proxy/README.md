@@ -76,17 +76,18 @@ fingerprint cannot tell them apart: do not `--resume` an old diversity run.
 
 ### Rerun: second-order GREATS and OPUS
 
-`configs/grid_8x8_greats_opus.json` trains both arms on the prepared 8x8 grid,
-all seven backbones, seed 0, with 100 random warmup steps. It writes to its own
+`configs/grid_8x8_greats_opus.json` trains both arms on the paper's 7x7 grid
+(the prepared 8x8 data without the PSM clock on either axis; no regeneration
+needed), all seven backbones, seed 0, with 100 random warmup steps. It writes to its own
 results root. The pilot is a subset of the same experiment, so the full run
 reuses it. From the repository root:
 
 ```bash
 # pilot: 4 cells x 2 models x 2 arms = 16 runs
 python mmd_proxy/tools/train_grid.py --config mmd_proxy/configs/grid_8x8_greats_opus.json \
-  --models cats dlinear --cells 0 6 24 30 --stages train last_eval --resume
+  --models cats dlinear --cells 0 6 21 27 --stages train last_eval --resume
 
-# full grid: 64 cells x 7 models x 2 arms = 896 runs
+# full grid: 49 cells x 7 models x 2 arms = 686 runs
 python mmd_proxy/tools/train_grid.py --config mmd_proxy/configs/grid_8x8_greats_opus.json \
   --stages train last_eval --resume
 
@@ -97,6 +98,9 @@ python mmd_proxy/tools/compare_greats_opus.py \
 ```
 
 The comparison uses final-epoch test MSE, so the old root needs `last_eval` too.
+If it stops because the prepared-data ID differs, rerun the `random` arm into the
+new root (`--arms random`) and add `--reuse-shared-data` to the comparison: it
+then prints old and new random MSE, which match only if the data are the same.
 
 ## OPUS
 
