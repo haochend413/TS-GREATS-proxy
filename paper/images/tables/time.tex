@@ -1,13 +1,10 @@
-\pgfplotstabletypeset[
-  paper table,
-  fixed, fixed zerofill, precision=3, empty cells with={---},
-  columns/method/.style={string type,column type=l,column name=Method},
-  columns/runtime/.style={column name=Run time},
-  columns/subset/.style={column name=Subset},
-  columns/total/.style={column name=With random},
-]{
-method,runtime,subset,total
-GREATS,11.214,,17.188
-MMD-Val,7.362,0.012,13.349
-Wasserstein-Val,7.319,0.116,13.408
-}
+\begin{tabular}{lrrr}
+\toprule
+Method & Run time & Subset & With random \\
+\midrule
+GREATS & $8.749$ & --- & $13.276$ \\
+OPUS & $8.708$ & --- & $13.235$ \\
+MMD-Val & $5.623$ & $0.011$ & $10.161$ \\
+Wasserstein-Val & $5.602$ & $0.065$ & $10.194$ \\
+\bottomrule
+\end{tabular}

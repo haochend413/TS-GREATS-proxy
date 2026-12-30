@@ -1,14 +1,12 @@
-\pgfplotstabletypeset[
-  paper table,
-  fixed, fixed zerofill, precision=3, showpos,
-  columns/source/.style={string type,column type=l,column name=Source},
-  columns/distance/.style={string type,column type=l,column name=Distance},
-  columns/full/.style={column name={$8\times8$}},
-  columns/reduced/.style={column name={$7\times7$}},
-]{
-source,distance,full,reduced
-Training,MMD$^2$,+0.675,+0.519
-Training,$W_2$,+0.490,+0.391
-Guide,MMD$^2$,-0.484,-0.492
-Guide,$W_2$,-0.102,-0.006
-}
+\begin{tabular}{lllrr}
+\toprule
+Source & Distance & Outcome & Pearson & Spearman \\
+\midrule
+Training & MMD$^2$ & Random MSE & $+0.467$ & $+0.519$ \\
+Training & $W_2$ & Random MSE & $+0.359$ & $+0.391$ \\
+Guide & MMD$^2$ & GREATS benefit & $-0.572$ & $-0.496$ \\
+Guide & $W_2$ & GREATS benefit & $-0.079$ & $-0.012$ \\
+Guide & MMD$^2$ & OPUS benefit & $-0.552$ & $-0.393$ \\
+Guide & $W_2$ & OPUS benefit & $-0.032$ & $+0.016$ \\
+\bottomrule
+\end{tabular}

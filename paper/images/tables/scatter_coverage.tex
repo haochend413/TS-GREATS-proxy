@@ -1,18 +1,17 @@
-\pgfplotstabletypeset[
-  paper table,
-  every last row/.style={before row=\midrule,after row=\bottomrule},
-  columns/model/.style={string type,column type=l,column name=Model},
-  columns/total/.style={column name=Total},
-  columns/central/.style={column name=Central view},
-  columns/inset/.style={column name=Inset only},
-]{
-model,total,central,inset
-CATS,64,55,9
-DLinear,64,60,4
-LSINet,64,58,6
-SEMixer,64,57,7
-TimeXer,64,56,8
-MLF,64,54,10
-PDF,64,56,8
-All models,448,396,52
-}
+\begin{tabular}{lrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{GREATS} & \multicolumn{2}{c}{OPUS} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Model & Total & MMD-Val & Wasserstein-Val & MMD-Val & Wasserstein-Val \\
+\midrule
+CATS & $49$ & $4$ & $5$ & $4$ & $5$ \\
+DLinear & $49$ & $1$ & $1$ & $0$ & $0$ \\
+LSINet & $49$ & $3$ & $3$ & $2$ & $1$ \\
+SEMixer & $49$ & $4$ & $4$ & $4$ & $4$ \\
+TimeXer & $49$ & $5$ & $4$ & $5$ & $4$ \\
+MLF & $49$ & $5$ & $5$ & $3$ & $3$ \\
+PDF & $49$ & $4$ & $4$ & $3$ & $2$ \\
+\midrule
+All models & $343$ & $26$ & $26$ & $21$ & $19$ \\
+\bottomrule
+\end{tabular}

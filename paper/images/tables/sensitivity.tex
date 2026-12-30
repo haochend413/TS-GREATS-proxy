@@ -1,26 +1,19 @@
-\pgfplotstabletypeset[
-  paper table,
-  fixed, fixed zerofill, precision=3,
-  every head row/.style={
-    before row={\toprule
-      & \multicolumn{3}{c}{MMD-Val} & \multicolumn{3}{c}{Wasserstein-Val} \\
-      \cmidrule(lr){2-4}\cmidrule(lr){5-7}},
-    after row=\midrule,
-  },
-  columns/model/.style={string type,column type=l,column name=Model},
-  columns/mAll/.style={column name=All},
-  columns/mClock/.style={column name=No clock},
-  columns/mBoth/.style={column name={No clock / LIT301}},
-  columns/wAll/.style={column name=All},
-  columns/wClock/.style={column name=No clock},
-  columns/wBoth/.style={column name={No clock / LIT301}},
-]{
-model,mAll,mClock,mBoth,wAll,wClock,wBoth
-CATS,0.532,0.626,0.530,0.418,0.549,0.519
-DLinear,0.317,0.360,0.283,0.472,0.520,0.524
-LSINet,0.515,0.481,0.341,0.456,0.386,0.323
-SEMixer,0.578,0.612,0.488,0.681,0.656,0.588
-TimeXer,0.614,0.680,0.644,0.591,0.620,0.551
-MLF,0.427,0.324,0.172,0.561,0.421,0.413
-PDF,0.409,0.336,0.130,0.519,0.460,0.371
-}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{GREATS} & \multicolumn{4}{c}{OPUS} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & \multicolumn{2}{c}{MMD-Val} & \multicolumn{2}{c}{Wasserstein-Val} & \multicolumn{2}{c}{MMD-Val} & \multicolumn{2}{c}{Wasserstein-Val} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Model & All & No LIT301 & All & No LIT301 & All & No LIT301 & All & No LIT301 \\
+\midrule
+CATS & $0.622$ & $0.535$ & $0.552$ & $0.525$ & $0.601$ & $0.525$ & $0.572$ & $0.550$ \\
+DLinear & $0.361$ & $0.286$ & $0.533$ & $0.540$ & $0.251$ & $0.183$ & $0.514$ & $0.494$ \\
+LSINet & $0.489$ & $0.339$ & $0.382$ & $0.324$ & $0.397$ & $0.293$ & $0.362$ & $0.289$ \\
+SEMixer & $0.604$ & $0.477$ & $0.642$ & $0.572$ & $0.543$ & $0.457$ & $0.651$ & $0.597$ \\
+TimeXer & $0.669$ & $0.636$ & $0.608$ & $0.541$ & $0.616$ & $0.579$ & $0.619$ & $0.556$ \\
+MLF & $0.289$ & $0.127$ & $0.369$ & $0.346$ & $0.223$ & $0.126$ & $0.500$ & $0.464$ \\
+PDF & $0.343$ & $0.141$ & $0.482$ & $0.401$ & $0.264$ & $0.089$ & $0.351$ & $0.276$ \\
+\midrule
+All models & $0.481$ & $0.367$ & $0.477$ & $0.418$ & $0.412$ & $0.328$ & $0.480$ & $0.423$ \\
+\bottomrule
+\end{tabular}
