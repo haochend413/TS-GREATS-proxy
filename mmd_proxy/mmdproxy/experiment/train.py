@@ -21,12 +21,15 @@ import torch
 from ..selection.base import Context
 from ..selection.selectors import MMDPoolSelector, build_selector
 from ..training.loop import train_arm
+from ..selection.stepwise import StepwisePoolSelector
 from ..selection.wasserstein import WassersteinPoolSelector
 from . import io, subset as subset_stage
 
 
 def _selector_for(arm, cfg, seed, out_dir, bundle=None):
     sel = build_selector(arm, cfg.selection['ratio'], seed, cfg.arm_options(arm))
+    if isinstance(sel, StepwisePoolSelector):
+        sel.preset(subset_stage.ensure_stepwise(cfg, bundle, arm)['positions'])
     if isinstance(sel, WassersteinPoolSelector):
         row = subset_stage.ensure_wasserstein(cfg, bundle, arm=arm)
         sel.preset(row['positions'], row)

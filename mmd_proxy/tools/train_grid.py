@@ -33,6 +33,9 @@ def parser():
     p.add_argument('--methods', '--arms', dest='arms', nargs='+', choices=sorted(ARMS),
                    help='Selection methods; default selection.arms from config')
     p.add_argument('--epochs', type=int)
+    p.add_argument('--select-batch', type=int,
+                   help='Stepwise offline arms: windows considered at a time (default 32). '
+                        'Results at another size need their own --output')
     p.add_argument('--gpu', type=int, help='CUDA device index; normal CPU/MPS fallback applies without CUDA')
     p.add_argument('--cells', type=int, nargs='+', help='Grid cell IDs from --dry-run')
     p.add_argument('--trains', nargs='+', help='Training-source name filters, matching the existing sweep')
@@ -105,6 +108,12 @@ def main(argv=None):
     doc['training']['seeds'] = list(dict.fromkeys(effective_seeds))
     if args.arms is not None:
         doc.setdefault('selection', {})['arms'] = list(dict.fromkeys(args.arms))
+    if args.select_batch is not None:
+        if args.select_batch < 4:
+            p.error('--select-batch must be at least 4')
+        for arm in ('mmd_val_stepwise', 'wasserstein_val_stepwise'):
+            doc.setdefault('selection', {}).setdefault('options', {}).setdefault(
+                arm, {})['select_batch'] = args.select_batch
     methods = doc['selection']['arms']
     if not isinstance(methods, list) or not methods or any(a not in ARMS for a in methods):
         p.error('selection.arms must be a nonempty list of known selection methods')

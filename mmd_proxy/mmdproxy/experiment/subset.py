@@ -172,6 +172,35 @@ def _ensure_variants(cfg, bundle, out_dir, doc, force=False):
             ensure_mmd(cfg, bundle, arm, out_dir, doc, force)
         elif arm in ('wasserstein_val_no_window_norm', 'wasserstein_val_history_norm'):
             ensure_wasserstein(cfg, bundle, out_dir, doc, force, arm=arm)
+        elif arm in ('mmd_val_stepwise', 'wasserstein_val_stepwise'):
+            ensure_stepwise(cfg, bundle, arm, out_dir, doc, force)
+
+
+def ensure_stepwise(cfg, bundle, arm, out_dir=None, doc=None, force=False):
+    """Cache a batch-by-batch subset, redoing it if its settings changed."""
+    from ..selection.selectors import build_selector
+    from .train import make_context
+    out_dir = out_dir or cfg.shared_dir
+    io.ensure(out_dir)
+    if doc is None:
+        doc = io.check_fingerprint(out_dir, 'subsets.json', cfg, 'data_fingerprint')
+    if doc is None:
+        doc = {'fingerprint': cfg.data_fingerprint(), 'subsets': {}}
+    selector = build_selector(arm, cfg.selection['ratio'], options=cfg.arm_options(arm))
+    ctx = make_context(cfg, bundle, 'cpu', 0, out_dir)
+    signature = selector.signature(ctx)
+    previous = doc['subsets'].get(arm)
+    if not force and previous and previous.get('selection_signature') == signature:
+        return previous
+    start = time.time()
+    positions, _ = selector.select_pool(ctx)
+    row = dict(selector.info(), against='val', n_pool=len(ctx.pool_repr()[0]),
+               n_selected=len(positions), positions=positions.tolist(),
+               selection_signature=signature, seconds=round(time.time() - start, 3))
+    doc['subsets'][arm] = row
+    io.write(out_dir, 'subsets.json', doc)
+    print(f'  {arm}: {len(positions)} windows, {selector.select_batch} at a time', flush=True)
+    return row
 
 
 def ensure_mmd(cfg, bundle, arm, out_dir=None, doc=None, force=False):

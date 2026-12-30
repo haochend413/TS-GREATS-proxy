@@ -20,6 +20,9 @@ windows, which is the whole experiment. Reading them as a ladder:
                 that minimises MMD^2 to the val block, then trains on all of it.
                 This is the proxy under test — it aims at the same target
                 `greats` aims at, sees no model, and is computed once.
+    mmd_val_stepwise, wasserstein_val_stepwise
+                offline, distribution-based, but chosen one random batch at a
+                time instead of from the whole corpus. See `stepwise.py`.
     mmd_batch   online, distribution-based: kernel herding applied to each batch
                 against val. The apples-to-apples partner for `greats` — same
                 schedule, same batches, same budget per step, differing only in
@@ -39,6 +42,7 @@ import torch
 from ..distance import finite_rows, herding_rank, represent, select as herd_select
 from .base import BatchSelector, PoolSelector, Selector
 from .ghost import select as ghost_select
+from .stepwise import StepwisePoolSelector
 from .wasserstein import (WassersteinBatchSelector, WassersteinPoolSelector,
                           WassersteinNoWindowNormSelector, WassersteinHistoryNormSelector)
 
@@ -349,6 +353,8 @@ ARMS = {
     'mmd_val': lambda ratio, seed, **kw: MMDPoolSelector(ratio, 'val', seed=seed, **kw),
     'mmd_val_no_window_norm': lambda ratio, seed, **kw: MMDNoWindowNormSelector(ratio, 'val', seed=seed, **kw),
     'mmd_val_history_norm': lambda ratio, seed, **kw: MMDHistoryNormSelector(ratio, 'val', seed=seed, **kw),
+    'mmd_val_stepwise': lambda ratio, seed, **kw: StepwisePoolSelector('mmd', ratio, seed=seed, **kw),
+    'wasserstein_val_stepwise': lambda ratio, seed, **kw: StepwisePoolSelector('wasserstein', ratio, seed=seed, **kw),
     'mmd_batch': lambda ratio, seed, **kw: MMDBatchSelector(ratio, seed=seed, **kw),
 }
 
