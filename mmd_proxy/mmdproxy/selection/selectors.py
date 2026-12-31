@@ -341,7 +341,17 @@ def _opus(ratio, seed, **kw):
     return OpusSelector(ratio, seed=seed, **kw)
 
 
+def _online_mmd(weight):
+    def build(ratio, seed, **kw):
+        from .online_mmd import OnlineMMDSelector      # likewise
+        return OnlineMMDSelector(weight, ratio, seed=seed, **kw)
+    return build
+
+
 ARMS = {
+    'mmd_online': _online_mmd('none'),
+    'mmd_online_guide': _online_mmd('guide'),
+    'mmd_online_both': _online_mmd('both'),
     'wasserstein_val': lambda ratio, seed, **kw: WassersteinPoolSelector(ratio, seed=seed, **kw),
     'wasserstein_val_no_window_norm': lambda ratio, seed, **kw: WassersteinNoWindowNormSelector(ratio, seed=seed, **kw),
     'wasserstein_val_history_norm': lambda ratio, seed, **kw: WassersteinHistoryNormSelector(ratio, seed=seed, **kw),

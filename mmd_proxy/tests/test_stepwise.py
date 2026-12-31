@@ -57,5 +57,30 @@ class StepwiseTests(unittest.TestCase):
         self.assertEqual(base, build_selector(ARMS[0], .5, seed=5).signature(ctx))
 
 
+    def test_flat_guide_windows_are_ignored_only_when_asked(self):
+        ctx, windows, target = context(64)
+        moving = target.copy()
+        flat = np.concatenate([np.full((30, 3, 1), .5), np.random.default_rng(3).normal(size=(30, 3, 1))], 1)
+        def serve(guide):
+            def windows_(role, on='xy', **_):
+                w = windows if role == 'train' else guide
+                return w[:, :3] if on == 'x' else w
+            c, *_ = context(64)
+            c.bundle.windows.side_effect = windows_
+            return c
+        drop = {'drop_flat_guide': True}
+        for arm in ARMS:
+            with self.subTest(arm=arm):
+                pick = lambda guide, **o: build_selector(arm, .5, options=o).select_pool(serve(guide))[0]
+                mixed = np.concatenate([moving, flat])
+                np.testing.assert_array_equal(pick(mixed, **drop), pick(moving))
+                self.assertFalse(np.array_equal(pick(mixed), pick(moving)))
+                np.testing.assert_array_equal(pick(moving, **drop), pick(moving))
+                np.testing.assert_array_equal(pick(flat, **drop), pick(flat))
+        base = build_selector(ARMS[0], .5).signature(ctx)
+        self.assertNotIn('drop_flat_guide', base)
+        self.assertNotEqual(base, build_selector(ARMS[0], .5, options=drop).signature(ctx))
+
+
 if __name__ == '__main__':
     unittest.main()

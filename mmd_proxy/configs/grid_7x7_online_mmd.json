@@ -1,0 +1,45 @@
+{
+  "_comment": "Online MMD on the paper's 7x7 grid: each step matches a random validation batch, the same ones GREATS sees, with flat guide windows left out. mmd_online has no weights; _guide and _both weight windows by the live model's forecast error.",
+  "data": {
+    "prepared_root": "../../prepared_data/grid_8x8_4536_504_504"
+  },
+  "out_dir": "../../results/grid_7x7_online_mmd_4536_504_504",
+  "sweep": {
+    "train": [
+      ["ETTh1", "OT", "0:8"],
+      ["monash_oikolab_weather", "T6", "0:8"],
+      ["PSM-data", "feature_0", "0:8"],
+      ["electricity", "187", "0:8"],
+      ["PSM-data", "feature_2", "0:8"],
+      ["PSM-data", "feature_1", "0:8"],
+      ["exchange_rate", "5", "0:8"]
+    ],
+    "val": [
+      ["monash_oikolab_weather", "T2", "8:9"],
+      ["traffic", "790", "8:9"],
+      ["PSM-data", "feature_0", "8:9"],
+      ["electricity", "187", "8:9"],
+      ["monash_wind_farms", "T11", "8:9"],
+      ["SWaT", "FIT504", "8:9"],
+      ["SWaT", "LIT301", "8:9"]
+    ]
+  },
+  "model": {
+    "name": "cats"
+  },
+  "training": {
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seeds": [0],
+    "gpu": 0
+  },
+  "selection": {
+    "arms": ["mmd_online", "mmd_online_guide", "mmd_online_both"],
+    "options": {
+      "mmd_online": {"guiding_size": 32, "start_step": 100, "guide_mode": "random"},
+      "mmd_online_guide": {"guiding_size": 32, "start_step": 100, "guide_mode": "random"},
+      "mmd_online_both": {"guiding_size": 32, "start_step": 100, "guide_mode": "random"}
+    }
+  }
+}
