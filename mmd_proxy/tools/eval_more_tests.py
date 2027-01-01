@@ -51,6 +51,16 @@ def load_config(doc):
     return Config(doc)
 
 
+def read_config(path):
+    """config.json, ignoring leftover text after the complete document.
+
+    Two processes resuming one grid at the same moment could write this file
+    over each other, leaving the tail of the longer version behind.
+    """
+    doc, _ = json.JSONDecoder().raw_decode(path.read_text())
+    return doc
+
+
 def find_runs(root, args):
     """Finished runs with a final checkpoint, and how many lack one."""
     found, missing = [], 0
@@ -60,7 +70,7 @@ def find_runs(root, args):
         if arm not in args.arms or int(seed) not in args.seeds or (args.models and model not in args.models):
             continue
         run = json.loads(path.read_text())
-        cfg_doc = json.loads((path.parents[2]/'config.json').read_text())
+        cfg_doc = read_config(path.parents[2]/'config.json')
         epochs = int(cfg_doc['training']['epochs'])
         if len(run.get('epochs') or []) != epochs:
             continue
