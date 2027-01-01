@@ -1,0 +1,209 @@
+{
+  "_comment": "Half-size grid: 8 training sources x 14 guides, 2268 train / 252 guide / 252 test windows of 96+96 steps. The first 7 of each are the paper's; the rest were chosen from shape and MMD to test before any training. The PSM clock (last on both axes) is the far-end reference: a straight line. Trained once against ETTh1 OT; other test sets are scored from the saved final checkpoints.",
+  "name": "grid-8x14-half",
+  "out_dir": "../../results/grid_8x14_2268_252_252",
+  "sweep": {
+    "train": [
+      [
+        "ETTh1",
+        "OT",
+        "0:8"
+      ],
+      [
+        "monash_oikolab_weather",
+        "T6",
+        "0:8"
+      ],
+      [
+        "PSM-data",
+        "feature_0",
+        "0:8"
+      ],
+      [
+        "electricity",
+        "187",
+        "0:8"
+      ],
+      [
+        "PSM-data",
+        "feature_2",
+        "0:8"
+      ],
+      [
+        "PSM-data",
+        "feature_1",
+        "0:8"
+      ],
+      [
+        "exchange_rate",
+        "5",
+        "0:8"
+      ],
+      [
+        "PSM-data",
+        "timestamp_(min)",
+        "0:8"
+      ]
+    ],
+    "val": [
+      [
+        "monash_oikolab_weather",
+        "T2",
+        "8:9"
+      ],
+      [
+        "traffic",
+        "790",
+        "8:9"
+      ],
+      [
+        "PSM-data",
+        "feature_0",
+        "8:9"
+      ],
+      [
+        "electricity",
+        "187",
+        "8:9"
+      ],
+      [
+        "monash_wind_farms",
+        "T11",
+        "8:9"
+      ],
+      [
+        "SWaT",
+        "FIT504",
+        "8:9"
+      ],
+      [
+        "SWaT",
+        "LIT301",
+        "8:9"
+      ],
+      [
+        "weather",
+        "rain (mm)",
+        "8:9"
+      ],
+      [
+        "monash_solar_4_seconds",
+        "T1",
+        "8:9"
+      ],
+      [
+        "monash_pedestrian_counts",
+        "T9",
+        "8:9"
+      ],
+      [
+        "monash_london_smart_meters",
+        "T1006",
+        "8:9"
+      ],
+      [
+        "PSM-data",
+        "feature_3",
+        "8:9"
+      ],
+      [
+        "PSM-data",
+        "feature_1",
+        "8:9"
+      ],
+      [
+        "PSM-data",
+        "timestamp_(min)",
+        "8:9"
+      ]
+    ]
+  },
+  "study": {
+    "test": [
+      "ETTh1",
+      "OT",
+      "9:10"
+    ]
+  },
+  "data": {
+    "path": "../demos/local_data",
+    "n_blocks": 10,
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "budget": 2268,
+    "val_budget": 252,
+    "test_budget": 252,
+    "budget_mode": "even",
+    "budget_seed": 0,
+    "overlap": "truncate",
+    "scale": "self"
+  },
+  "model": {
+    "name": "cats",
+    "d_model": 256,
+    "d_ff": 256,
+    "n_heads": 16,
+    "d_layers": 3,
+    "patch_len": 24,
+    "stride": 24,
+    "dropout": 0.2
+  },
+  "training": {
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0001,
+    "seeds": [
+      0
+    ],
+    "gpu": 0,
+    "keep_checkpoints": "last"
+  },
+  "selection": {
+    "ratio": 0.5,
+    "arms": [
+      "random",
+      "mmd_val_stepwise",
+      "greats",
+      "opus"
+    ],
+    "options": {
+      "mmd_val_stepwise": {
+        "select_batch": 32,
+        "partition_seed": 0,
+        "drop_flat_guide": true
+      },
+      "greats": {
+        "guiding_size": 32,
+        "start_step": 100,
+        "guide_mode": "random",
+        "diversity_weight": 1.0
+      },
+      "opus": {
+        "guiding_size": 32,
+        "start_step": 100,
+        "guide_mode": "random",
+        "method": "stochastic",
+        "temperature": 0.9,
+        "temperature_unit": "score_std",
+        "preconditioner": "adamw_scalar"
+      }
+    },
+    "record": true
+  },
+  "distance": {
+    "repr": "revin",
+    "on": "xy",
+    "metric": "mmd2",
+    "extra_metrics": false,
+    "pool": 2000,
+    "n_samples": 500,
+    "repeats": 8,
+    "c2st": false,
+    "gamma": 0.002754022885868292
+  },
+  "report": {
+    "metric": "mse",
+    "summary": "selected"
+  }
+}
