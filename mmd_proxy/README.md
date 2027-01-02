@@ -46,6 +46,7 @@ windows, which is the whole experiment.
 | `greats` | per batch | gradient utility against a val guiding batch | val |
 | `opus` | per batch | optimizer-weighted gradient utility, sampled with a redundancy discount | val |
 | `mmd_batch` | per batch | kernel herding against val | val |
+| `mmd_planned` | every batch, decided before training | MMD to the same validation batches `greats` uses | val |
 | `mmd_val` | once, offline | MMD²-minimum subset of the corpus vs val | val |
 | `wasserstein_val` | once, offline | balanced-target Wasserstein-2 matching | val |
 | `wasserstein_batch` | per batch | balanced-target Wasserstein-2 matching | val |

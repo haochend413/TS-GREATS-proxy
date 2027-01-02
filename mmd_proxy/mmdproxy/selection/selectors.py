@@ -348,8 +348,14 @@ def _online_mmd(weight):
     return build
 
 
+def _planned_mmd(ratio, seed, **kw):
+    from .planned import PlannedMMDSelector      # likewise
+    return PlannedMMDSelector(ratio, seed=seed, **kw)
+
+
 ARMS = {
     'mmd_online': _online_mmd('none'),
+    'mmd_planned': _planned_mmd,
     'mmd_online_guide': _online_mmd('guide'),
     'mmd_online_both': _online_mmd('both'),
     'wasserstein_val': lambda ratio, seed, **kw: WassersteinPoolSelector(ratio, seed=seed, **kw),
